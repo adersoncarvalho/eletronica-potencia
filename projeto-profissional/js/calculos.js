@@ -3976,6 +3976,8 @@ Rload out 0 ${R.toFixed(3)}
           let dv_inst = 0;
 
           v_in_val = V_g;
+          v_mod_val = D;
+          v_tri_val = t_cycle / Ts_sec;
           if (t_cycle < ton) {
             gate_val = 10;
             v_d_val = V_g - V_o;
@@ -4023,6 +4025,8 @@ Rload out 0 ${R.toFixed(3)}
           const t_cycle = t_sec % Ts_sec;
 
           v_in_val = V_g;
+          v_mod_val = D;
+          v_tri_val = t_cycle / Ts_sec;
           if (t_cycle < ton) {
             gate_val = 10;
             v_d_val = V_g - V_o;
@@ -4097,6 +4101,8 @@ Rload out 0 ${R.toFixed(3)}
           const ton = D * Ts_sec;
 
           v_in_val = V_g;
+          v_mod_val = D;
+          v_tri_val = t_cycle / Ts_sec;
           if (t_cycle < ton) {
             gate_val = 10;
             v_d_val = V_g;
@@ -4147,6 +4153,8 @@ Rload out 0 ${R.toFixed(3)}
           const ton = D * Ts_sec;
 
           v_in_val = V_g;
+          v_mod_val = D;
+          v_tri_val = t_cycle / Ts_sec;
           if (t_cycle < ton) {
             gate_val = 10;
             v_d_val = V_g;

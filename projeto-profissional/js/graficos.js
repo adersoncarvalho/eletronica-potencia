@@ -7,6 +7,7 @@
     let chartVlinhaInst = null;
     let chartVoInst = null;
     let chartIoInst = null;
+    let chartPWMInst = null;
     let chartGateInst = null;
     let chartVDInst = null;
     let chartID1Inst = null;
@@ -888,6 +889,7 @@
       if (chartVlinhaInst) chartVlinhaInst.destroy();
       if (chartVoInst) chartVoInst.destroy();
       if (chartIoInst) chartIoInst.destroy();
+      if (chartPWMInst) chartPWMInst.destroy();
       if (chartGateInst) chartGateInst.destroy();
       if (chartVDInst) chartVDInst.destroy();
       if (chartID1Inst) chartID1Inst.destroy();
@@ -948,6 +950,19 @@
         chartIoInst = criarSubplot("chartIo", labelIo, plotData.i_carga, titleIo, false, plotData, "#e3b341");
       } else {
         if (boxIo) boxIo.style.display = "none";
+      }
+
+      const boxPWM = document.getElementById("box-chartPWM");
+      if (boxPWM) {
+        if (plotData.is_dcdc && plotData.v_mod && plotData.v_tri && plotData.v_mod.length > 0) {
+          boxPWM.style.display = "block";
+          chartPWMInst = criarSubplotMulti("chartPWM", [
+            { label: "V_ref (Referência = D)", data: plotData.v_mod, color: "#da3633", borderWidth: 2 },
+            { label: "V_rampa (Portadora 0→1 V)", data: plotData.v_tri, color: "#58a6ff", borderWidth: 1.5 }
+          ], "Comparador PWM: V_ref vs Rampa (V)", false, plotData);
+        } else {
+          boxPWM.style.display = "none";
+        }
       }
 
       const boxGate = document.getElementById("box-chartGate");
@@ -1119,7 +1134,7 @@
 
         const titleFonteEl = document.getElementById("title-measure-fonte");
         if (titleFonteEl) {
-          titleFonteEl.innerText = plotData.is_inversor
+          titleFonteEl.innerText = (plotData.is_inversor || plotData.is_dcdc)
             ? "A.2 Formas de Onda na Fonte CC (Tensão e Corrente com Janela Measure):"
             : (plotData.is_trifasico
                 ? "A.2 Formas de Onda na Fonte CA (Tensão e Corrente de Fase A com Janela Measure):"
@@ -1142,6 +1157,7 @@
         vlinha: document.getElementById("box-chartVlinha"),
         vo: document.getElementById("box-chartVo"),
         io: document.getElementById("box-chartIo"),
+        pwm: document.getElementById("box-chartPWM"),
         gate: document.getElementById("box-chartGate"),
         vd: document.getElementById("box-chartVD"),
         id1: document.getElementById("box-chartID1"),
@@ -1163,6 +1179,7 @@
         boxes.vlinha.style.display = ultimoPlotData.tem_vlinha ? "block" : "none";
         boxes.vo.style.display = "block";
         if (boxes.io) boxes.io.style.display = ultimoPlotData.tem_io ? "block" : "none";
+        if (boxes.pwm) boxes.pwm.style.display = ultimoPlotData.is_dcdc ? "block" : "none";
         boxes.gate.style.display = ultimoPlotData.tem_gate ? "block" : "none";
         boxes.vd.style.display = ultimoPlotData.tem_vd ? "block" : "none";
         boxes.id1.style.display = ultimoPlotData.tem_diodos ? "block" : "none";
@@ -1181,6 +1198,7 @@
         boxes.vlinha.style.display = "none";
         boxes.vo.style.display = "block";
         if (boxes.io) boxes.io.style.display = ultimoPlotData.tem_io ? "block" : "none";
+        if (boxes.pwm) boxes.pwm.style.display = "none";
         boxes.gate.style.display = "none";
         boxes.vd.style.display = "none";
         boxes.id1.style.display = "none";
@@ -1199,6 +1217,7 @@
         boxes.vlinha.style.display = "none";
         boxes.vo.style.display = "none";
         if (boxes.io) boxes.io.style.display = "none";
+        if (boxes.pwm) boxes.pwm.style.display = ultimoPlotData.is_dcdc ? "block" : "none";
         boxes.gate.style.display = ultimoPlotData.tem_gate ? "block" : "none";
         boxes.vd.style.display = ultimoPlotData.tem_vd ? "block" : "none";
         boxes.id1.style.display = ultimoPlotData.tem_diodos ? "block" : "none";
@@ -1215,6 +1234,7 @@
         boxes.vlinha.style.display = ultimoPlotData.tem_vlinha ? "block" : "none";
         boxes.vo.style.display = "none";
         if (boxes.io) boxes.io.style.display = "none";
+        if (boxes.pwm) boxes.pwm.style.display = "none";
         boxes.gate.style.display = "none";
         boxes.vd.style.display = "none";
         boxes.id1.style.display = "none";
