@@ -1197,8 +1197,8 @@ const EXERCICIOS_LISTA1_P2 = [
           <p>3. Substituímos os valores da Etapa 1: a tensão é \\(v_L = V_g - V_o\\) (do item b), a variação da corrente é \\(\\Delta i_L = I_{L,\\text{máx}} - I_{L,\\text{mín}}\\), e o tempo de duração da subida é \\(\\Delta t = DT - 0 = DT\\):</p>
         </div>
         <div class="math-block">\\[ v_L = L\\frac{\\Delta i_L}{\\Delta t} \\implies V_g - V_o = L\\frac{\\Delta i_L}{DT} \\]</div>
-        <div class="step-desc"><p>4. Agora isolamos \\(\\Delta i_L\\) (passa \\(DT\\) multiplicando e \\(L\\) dividindo):</p></div>
-        <div class="math-block">\\[ \\Delta i_L = \\frac{(V_g - V_o)\\cdot DT}{L} \\]</div>
+        <div class="step-desc"><p>4. Isolando \\(\\Delta i_L\\) passo a passo (primeiro multiplica os dois lados por \\(DT\\), depois divide os dois lados por \\(L\\)):</p></div>
+        <div class="math-block">\\[ (V_g - V_o)\\cdot DT = L\\cdot \\Delta i_L \\implies \\Delta i_L = \\frac{(V_g - V_o)\\cdot DT}{L} \\]</div>
       </div>
       <div class="step-box">
         <div class="step-title">Item f) Valor médio de iL pela LKC no nó de saída</div>
@@ -1222,12 +1222,16 @@ const EXERCICIOS_LISTA1_P2 = [
           <p>1. Escrevemos a média de \\(v_L(t)\\) em um período \\(T\\) somando as áreas dos dois retângulos do gráfico do item c) e igualando a zero:</p>
         </div>
         <div class="math-block">\\[ \\langle v_L \\rangle = \\frac{1}{T}\\Big[ \\underbrace{(V_g - V_o)\\cdot DT}_{\\text{área positiva (Etapa 1)}} + \\underbrace{(-V_o)\\cdot (1 - D)T}_{\\text{área negativa (Etapa 2)}} \\Big] = 0 \\]</div>
-        <div class="step-desc"><p>2. Como \\(T\\) multiplica tudo e divide tudo (\\(\\frac{T}{T} = 1\\)), o período \\(T\\) cancela direto:</p></div>
-        <div class="math-block">\\[ (V_g - V_o)\\cdot D + (-V_o)\\cdot (1 - D) = 0 \\]</div>
-        <div class="step-desc"><p>3. Fazemos a distributiva termo por termo:</p></div>
+        <div class="step-desc"><p>2. <strong>Cortando o período \\(T\\):</strong> colocamos \\(T\\) em evidência dentro dos colchetes e cortamos com o \\(1/T\\) de fora (\\(T/T = 1\\)):</p></div>
+        <div class="math-block">\\[ \\frac{T}{T}\\Big[ (V_g - V_o)\\cdot D - V_o\\cdot (1 - D) \\Big] = 0 \\implies (V_g - V_o)D - V_o(1 - D) = 0 \\]</div>
+        <div class="step-desc"><p>3. <strong>Distributiva (chuveirinho) nos dois parênteses:</strong> no primeiro, \\((V_g - V_o)D = V_g D - V_o D\\); no segundo, cuidado com o sinal de menos multiplicando menos: \\(-V_o(1 - D) = -V_o \\cdot 1 - V_o \\cdot (-D) = -V_o + V_o D\\):</p></div>
         <div class="math-block">\\[ V_g D - V_o D - V_o + V_o D = 0 \\]</div>
-        <div class="step-desc"><p>4. Os termos \\(-V_o D\\) e \\(+V_o D\\) se cancelam, sobrando apenas:</p></div>
-        <div class="math-block">\\[ V_g D - V_o = 0 \\implies V_o = D\\cdot V_g \\implies M = \\frac{V_o}{V_g} = D \\]</div>
+        <div class="step-desc"><p>4. <strong>Cancelando termos opostos:</strong> \\(-V_o D\\) e \\(+V_o D\\) se anulam (somam zero):</p></div>
+        <div class="math-block">\\[ V_g D - V_o = 0 \\]</div>
+        <div class="step-desc"><p>5. <strong>Isolando \\(V_o\\):</strong> passa \\(-V_o\\) para o outro lado com sinal positivo:</p></div>
+        <div class="math-block">\\[ V_g D = V_o \\implies V_o = D\\cdot V_g \\]</div>
+        <div class="step-desc"><p>6. <strong>Calculando o ganho \\(M = V_o / V_g\\):</strong> divide os dois lados por \\(V_g\\):</p></div>
+        <div class="math-block">\\[ M = \\frac{V_o}{V_g} = D \\]</div>
       </div>
       <div class="step-box">
         <div class="step-title">Item h) Por que o Buck é abaixador e faixa possível de Vo</div>
@@ -1468,8 +1472,12 @@ const EXERCICIOS_LISTA1_P2 = [
           <p>1. Montando a média das duas etapas no período \\(T\\) e cancelando \\(T\\):</p>
         </div>
         <div class="math-block">\\[ \\frac{1}{T}\\Big[ V_g \\cdot DT + (V_g - V_o)\\cdot (1 - D)T \\Big] = 0 \\implies V_g D + (V_g - V_o)(1 - D) = 0 \\]</div>
-        <div class="step-desc"><p>2. Fazendo a distributiva e cancelando \\(+V_g D\\) com \\(-V_g D\\):</p></div>
-        <div class="math-block">\\[ V_g D + V_g - V_g D - V_o(1 - D) = 0 \\implies V_g = V_o(1 - D) \\implies M = \\frac{V_o}{V_g} = \\frac{1}{1 - D} \\]</div>
+        <div class="step-desc"><p>2. <strong>Distributiva no segundo termo:</strong> separamos \\(V_g(1 - D) = V_g - V_g D\\) e mantemos \\(-V_o(1 - D)\\):</p></div>
+        <div class="math-block">\\[ V_g D + V_g - V_g D - V_o(1 - D) = 0 \\]</div>
+        <div class="step-desc"><p>3. <strong>Cancelando termos opostos:</strong> \\(+V_g D\\) e \\(-V_g D\\) se anulam:</p></div>
+        <div class="math-block">\\[ V_g - V_o(1 - D) = 0 \\]</div>
+        <div class="step-desc"><p>4. <strong>Isolando \\(M = V_o / V_g\\):</strong> passa \\(-V_o(1 - D)\\) para o outro lado somando, depois divide os dois lados por \\(V_g\\) e por \\((1 - D)\\):</p></div>
+        <div class="math-block">\\[ V_g = V_o(1 - D) \\implies M = \\frac{V_o}{V_g} = \\frac{1}{1 - D} \\]</div>
       </div>
       <div class="step-box">
         <div class="step-title">Item h) Por que é elevador e comportamento quando D → 1</div>
@@ -1710,8 +1718,10 @@ const EXERCICIOS_LISTA1_P2 = [
           <p>1. Montando a média no período \\(T\\) (usando \\(v_L = V_g\\) em \\(DT\\) e \\(v_L = V_o\\) em \\((1-D)T\\)) e cancelando \\(T\\):</p>
         </div>
         <div class="math-block">\\[ \\frac{1}{T}\\Big[ V_g \\cdot DT + V_o \\cdot (1 - D)T \\Big] = 0 \\implies V_g D + V_o(1 - D) = 0 \\]</div>
-        <div class="step-desc"><p>2. Isolando \\(V_o / V_g\\):</p></div>
-        <div class="math-block">\\[ V_o(1 - D) = -V_g D \\implies M = \\frac{V_o}{V_g} = -\\frac{D}{1 - D} \\]</div>
+        <div class="step-desc"><p>2. <strong>Passando \\(V_g D\\) para o outro lado</strong> com sinal negativo:</p></div>
+        <div class="math-block">\\[ V_o(1 - D) = -V_g D \\]</div>
+        <div class="step-desc"><p>3. <strong>Isolando \\(M = V_o / V_g\\):</strong> divide os dois lados por \\(V_g\\) e por \\((1 - D)\\):</p></div>
+        <div class="math-block">\\[ M = \\frac{V_o}{V_g} = -\\frac{D}{1 - D} \\]</div>
       </div>
       <div class="step-box">
         <div class="step-title">Item h) Inversão de polaridade e faixas de D (abaixador / elevador)</div>
