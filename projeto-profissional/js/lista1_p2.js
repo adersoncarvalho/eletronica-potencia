@@ -548,6 +548,205 @@ export const SVGS_LISTA1_P2 = {
     </svg>
   `,
 
+  buck_onda_il_iq1_id1: `
+    <svg viewBox="0 0 540 198" class="study-svg" role="img" aria-label="Formas de onda alinhadas iL, iQ1 e iD1 no Buck">
+      <!-- iL(t) -->
+      <text x="10" y="20" fill="#2ea043" font-size="11" font-weight="bold">iL(t)</text>
+      <line x1="65" y1="84" x2="512" y2="84" stroke="var(--text-muted)" stroke-width="1.1"/>
+      <line x1="65" y1="14" x2="65" y2="84" stroke="var(--text-muted)" stroke-width="1.1"/>
+      <line x1="65" y1="48" x2="510" y2="48" stroke="#e3b341" stroke-width="1.1" stroke-dasharray="4,4"/>
+      <polyline points="65,64 185,30 335,64 455,30 510,47" fill="none" stroke="#2ea043" stroke-width="2.4"/>
+      <text x="60" y="34" fill="#2ea043" font-size="9" font-weight="bold" text-anchor="end">ILmax</text>
+      <text x="60" y="51" fill="#e3b341" font-size="9" text-anchor="end">IL=Io</text>
+      <text x="60" y="67" fill="#2ea043" font-size="9" font-weight="bold" text-anchor="end">ILmin</text>
+      <text x="60" y="86" fill="var(--text-muted)" font-size="9" text-anchor="end">0</text>
+
+      <!-- iQ1(t) e iD1(t) -->
+      <text x="10" y="114" fill="#f0883e" font-size="10.5" font-weight="bold">iQ1 / iD1</text>
+      <line x1="65" y1="176" x2="512" y2="176" stroke="var(--text-muted)" stroke-width="1.1"/>
+      <line x1="65" y1="104" x2="65" y2="176" stroke="var(--text-muted)" stroke-width="1.1"/>
+      <polyline points="65,176 65,154 185,122 185,176 335,176 335,154 455,122 455,176" fill="none" stroke="#f0883e" stroke-width="2.4"/>
+      <polyline points="65,176 185,176 185,122 335,154 335,176 455,176 455,122 510,136" fill="none" stroke="#e3b341" stroke-width="2.3" stroke-dasharray="5,2"/>
+      <text x="60" y="126" fill="#f0883e" font-size="9" text-anchor="end">ILmax</text>
+      <text x="60" y="157" fill="#e3b341" font-size="9" text-anchor="end">ILmin</text>
+      <text x="60" y="178" fill="var(--text-muted)" font-size="9" text-anchor="end">0</text>
+      <text x="125" y="116" fill="#f0883e" font-size="9.5" font-weight="bold" text-anchor="middle">iQ1 (0 a DT)</text>
+      <text x="260" y="116" fill="#e3b341" font-size="9.5" font-weight="bold" text-anchor="middle">iD1 (DT a T)</text>
+
+      <!-- Guias verticais -->
+      <line x1="185" y1="16" x2="185" y2="178" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <line x1="335" y1="16" x2="335" y2="178" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <line x1="455" y1="16" x2="455" y2="178" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <text x="65" y="191" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">0</text>
+      <text x="185" y="191" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">DT</text>
+      <text x="335" y="191" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T</text>
+      <text x="455" y="191" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T+DT</text>
+      <text x="512" y="191" fill="var(--text-muted)" font-size="9.5" text-anchor="end">t</text>
+    </svg>
+  `,
+
+  buck_onda_ic_alinhada: `
+    <svg viewBox="0 0 540 198" class="study-svg" role="img" aria-label="Formas de onda alinhadas iL e iC no Buck">
+      <!-- iL(t) de referência -->
+      <text x="10" y="20" fill="#2ea043" font-size="11" font-weight="bold">iL(t)</text>
+      <line x1="68" y1="82" x2="512" y2="82" stroke="var(--text-muted)" stroke-width="1.1"/>
+      <line x1="68" y1="14" x2="68" y2="82" stroke="var(--text-muted)" stroke-width="1.1"/>
+      <line x1="68" y1="48" x2="510" y2="48" stroke="#e3b341" stroke-width="1.2" stroke-dasharray="4,4"/>
+      <polyline points="68,66 188,30 338,66 458,30 510,48" fill="none" stroke="#2ea043" stroke-width="2.3"/>
+      <text x="62" y="34" fill="#2ea043" font-size="9" text-anchor="end">ILmax</text>
+      <text x="62" y="51" fill="#e3b341" font-size="9" font-weight="bold" text-anchor="end">Io</text>
+      <text x="62" y="69" fill="#2ea043" font-size="9" text-anchor="end">ILmin</text>
+
+      <!-- iC(t) = iL(t) - Io -->
+      <text x="10" y="114" fill="#a371f7" font-size="11" font-weight="bold">iC(t)</text>
+      <line x1="68" y1="140" x2="512" y2="140" stroke="var(--text-muted)" stroke-width="1.1" stroke-dasharray="3,3"/>
+      <line x1="68" y1="102" x2="68" y2="178" stroke="var(--text-muted)" stroke-width="1.1"/>
+      <polyline points="68,166 188,114 338,166 458,114 510,140" fill="none" stroke="#a371f7" stroke-width="2.6"/>
+      <text x="62" y="118" fill="#a371f7" font-size="9.5" font-weight="bold" text-anchor="end">+ΔiL/2</text>
+      <text x="62" y="143" fill="var(--text-muted)" font-size="9" text-anchor="end">0</text>
+      <text x="62" y="169" fill="#a371f7" font-size="9.5" font-weight="bold" text-anchor="end">−ΔiL/2</text>
+
+      <!-- Guias verticais -->
+      <line x1="188" y1="16" x2="188" y2="178" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <line x1="338" y1="16" x2="338" y2="178" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <line x1="458" y1="16" x2="458" y2="178" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <text x="68" y="191" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">0</text>
+      <text x="188" y="191" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">DT</text>
+      <text x="338" y="191" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T</text>
+      <text x="458" y="191" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T+DT</text>
+      <text x="512" y="191" fill="var(--text-muted)" font-size="9.5" text-anchor="end">t</text>
+    </svg>
+  `,
+
+  buck_onda_vc_alinhada: `
+    <svg viewBox="0 0 540 205" class="study-svg" role="img" aria-label="Formas de onda alinhadas iC e vC no Buck">
+      <!-- iC(t) de referência -->
+      <text x="10" y="20" fill="#a371f7" font-size="11" font-weight="bold">iC(t)</text>
+      <line x1="72" y1="50" x2="512" y2="50" stroke="var(--text-muted)" stroke-width="1.1" stroke-dasharray="3,3"/>
+      <line x1="72" y1="14" x2="72" y2="86" stroke="var(--text-muted)" stroke-width="1.1"/>
+      <polyline points="72,74 192,26 342,74 462,26 510,50" fill="none" stroke="#a371f7" stroke-width="2.3"/>
+      <text x="66" y="30" fill="#a371f7" font-size="9" text-anchor="end">+ΔiL/2</text>
+      <text x="66" y="53" fill="var(--text-muted)" font-size="9" text-anchor="end">0</text>
+      <text x="66" y="77" fill="#a371f7" font-size="9" text-anchor="end">−ΔiL/2</text>
+      <!-- Pontos de cruzamento por zero -->
+      <circle cx="132" cy="50" r="3.5" fill="#f59e0b"/>
+      <circle cx="267" cy="50" r="3.5" fill="#f59e0b"/>
+      <circle cx="402" cy="50" r="3.5" fill="#f59e0b"/>
+
+      <!-- vC(t) = vo(t) (parábolas) -->
+      <text x="10" y="114" fill="#2ea043" font-size="11" font-weight="bold">vC(t)</text>
+      <line x1="72" y1="144" x2="512" y2="144" stroke="var(--text-muted)" stroke-width="1.1" stroke-dasharray="3,3"/>
+      <line x1="72" y1="104" x2="72" y2="182" stroke="var(--text-muted)" stroke-width="1.1"/>
+      <path d="M72,144 Q132,178 192,144 Q267,110 342,144 Q402,178 462,144 Q486,128 510,129" fill="none" stroke="#2ea043" stroke-width="2.6"/>
+      <circle cx="132" cy="161" r="3.5" fill="#f85149"/>
+      <circle cx="267" cy="127" r="3.5" fill="#10b981"/>
+      <text x="66" y="128" fill="#10b981" font-size="8.5" text-anchor="end">Vo+ΔVo/2</text>
+      <text x="66" y="147" fill="var(--text-muted)" font-size="9.5" font-weight="bold" text-anchor="end">Vo</text>
+      <text x="66" y="166" fill="#f85149" font-size="8.5" text-anchor="end">Vo−ΔVo/2</text>
+      <text x="132" y="177" fill="#f85149" font-size="9" font-weight="bold" text-anchor="middle">Mín (DT/2)</text>
+      <text x="267" y="117" fill="#10b981" font-size="9" font-weight="bold" text-anchor="middle">Máx ((1+D)T/2)</text>
+
+      <!-- Guias de cruzamento por zero (DT/2 e (1+D)T/2) -->
+      <line x1="132" y1="50" x2="132" y2="161" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="3,2"/>
+      <line x1="267" y1="50" x2="267" y2="127" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="3,2"/>
+      <!-- Guias de período -->
+      <line x1="192" y1="16" x2="192" y2="184" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <line x1="342" y1="16" x2="342" y2="184" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <line x1="462" y1="16" x2="462" y2="184" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <text x="72" y="198" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">0</text>
+      <text x="192" y="198" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">DT</text>
+      <text x="342" y="198" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T</text>
+      <text x="462" y="198" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T+DT</text>
+      <text x="512" y="198" fill="var(--text-muted)" font-size="9.5" text-anchor="end">t</text>
+    </svg>
+  `,
+
+  boost_onda_il_iq1_id1: `
+    <svg viewBox="0 0 540 198" class="study-svg" role="img" aria-label="Formas de onda alinhadas iL, iQ1 e iD1">
+      <!-- iL(t) -->
+      <text x="10" y="20" fill="#2ea043" font-size="11" font-weight="bold">iL(t)</text>
+      <line x1="68" y1="84" x2="512" y2="84" stroke="var(--text-muted)" stroke-width="1.1"/>
+      <line x1="68" y1="14" x2="68" y2="84" stroke="var(--text-muted)" stroke-width="1.1"/>
+      <line x1="68" y1="48" x2="510" y2="48" stroke="#e3b341" stroke-width="1.1" stroke-dasharray="4,4"/>
+      <polyline points="68,64 208,30 332,64 472,30 510,41" fill="none" stroke="#2ea043" stroke-width="2.4"/>
+      <text x="62" y="34" fill="#2ea043" font-size="9" font-weight="bold" text-anchor="end">ILmax</text>
+      <text x="62" y="51" fill="#e3b341" font-size="9" text-anchor="end">IL</text>
+      <text x="62" y="67" fill="#2ea043" font-size="9" font-weight="bold" text-anchor="end">ILmin</text>
+      <text x="62" y="86" fill="var(--text-muted)" font-size="9" text-anchor="end">0</text>
+
+      <!-- iQ1(t) e iD1(t) -->
+      <text x="10" y="114" fill="#f0883e" font-size="10.5" font-weight="bold">iQ1 / iD1</text>
+      <line x1="68" y1="176" x2="512" y2="176" stroke="var(--text-muted)" stroke-width="1.1"/>
+      <line x1="68" y1="104" x2="68" y2="176" stroke="var(--text-muted)" stroke-width="1.1"/>
+      <polyline points="68,176 68,154 208,122 208,176 332,176 332,154 472,122 472,176" fill="none" stroke="#f0883e" stroke-width="2.4"/>
+      <polyline points="68,176 208,176 208,122 332,154 332,176 472,176 472,122 510,132" fill="none" stroke="#e3b341" stroke-width="2.3" stroke-dasharray="5,2"/>
+      <text x="62" y="126" fill="#f0883e" font-size="9" text-anchor="end">ILmax</text>
+      <text x="62" y="157" fill="#e3b341" font-size="9" text-anchor="end">ILmin</text>
+      <text x="62" y="178" fill="var(--text-muted)" font-size="9" text-anchor="end">0</text>
+      <text x="138" y="116" fill="#f0883e" font-size="9.5" font-weight="bold" text-anchor="middle">iQ1 (0 a DT)</text>
+      <text x="270" y="116" fill="#e3b341" font-size="9.5" font-weight="bold" text-anchor="middle">iD1 (DT a T) → saída</text>
+
+      <line x1="208" y1="16" x2="208" y2="178" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <line x1="332" y1="16" x2="332" y2="178" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <line x1="472" y1="16" x2="472" y2="178" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <text x="68" y="191" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">0</text>
+      <text x="208" y="191" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">DT</text>
+      <text x="332" y="191" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T</text>
+      <text x="472" y="191" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T+DT</text>
+      <text x="512" y="191" fill="var(--text-muted)" font-size="9.5" text-anchor="end">t</text>
+    </svg>
+  `,
+
+  boost_onda_ic: `
+    <svg viewBox="0 0 540 132" class="study-svg" role="img" aria-label="Forma de onda de iC(t) no Boost e Buck-Boost">
+      <text x="10" y="22" fill="#a371f7" font-size="11.5" font-weight="bold">iC(t)</text>
+      <line x1="78" y1="68" x2="512" y2="68" stroke="var(--text-muted)" stroke-width="1.1" stroke-dasharray="3,3"/>
+      <line x1="78" y1="14" x2="78" y2="108" stroke="var(--text-muted)" stroke-width="1.1"/>
+      <line x1="212" y1="16" x2="212" y2="108" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <line x1="336" y1="16" x2="336" y2="108" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <line x1="470" y1="16" x2="470" y2="108" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <polyline points="78,94 212,94 212,26 336,46 336,94 470,94 470,26 510,33" fill="none" stroke="#a371f7" stroke-width="2.6"/>
+      <text x="72" y="30" fill="#a371f7" font-size="9" font-weight="bold" text-anchor="end">ILmax−Io</text>
+      <text x="72" y="50" fill="#a371f7" font-size="9" text-anchor="end">ILmin−Io</text>
+      <text x="72" y="71" fill="var(--text-muted)" font-size="9.5" text-anchor="end">0</text>
+      <text x="72" y="97" fill="#f85149" font-size="9.5" font-weight="bold" text-anchor="end">−Io</text>
+      <text x="145" y="106" fill="#f85149" font-size="8.8" text-anchor="middle">Descarrega (constante)</text>
+      <text x="274" y="21" fill="#a371f7" font-size="8.8" text-anchor="middle">Carrega (linear)</text>
+      <text x="78" y="123" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">0</text>
+      <text x="212" y="123" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">DT</text>
+      <text x="336" y="123" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T</text>
+      <text x="470" y="123" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T+DT</text>
+      <text x="512" y="123" fill="var(--text-muted)" font-size="9.5" text-anchor="end">t</text>
+    </svg>
+  `,
+
+  boost_onda_vc: `
+    <svg viewBox="0 0 540 132" class="study-svg" role="img" aria-label="Forma de onda de vC(t) no Boost e Buck-Boost">
+      <text x="10" y="22" fill="#2ea043" font-size="11.5" font-weight="bold">vC(t)</text>
+      <line x1="72" y1="62" x2="512" y2="62" stroke="var(--text-muted)" stroke-width="1.1" stroke-dasharray="3,3"/>
+      <line x1="72" y1="14" x2="72" y2="108" stroke="var(--text-muted)" stroke-width="1.1"/>
+      <line x1="212" y1="16" x2="212" y2="108" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <line x1="336" y1="16" x2="336" y2="108" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <line x1="470" y1="16" x2="470" y2="108" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <path d="M72,34 L212,90 Q274,44 336,34 L470,90 Q490,72 510,58" fill="none" stroke="#2ea043" stroke-width="2.6"/>
+      <circle cx="72" cy="34" r="3.5" fill="#10b981"/>
+      <circle cx="212" cy="90" r="3.5" fill="#f85149"/>
+      <circle cx="336" cy="34" r="3.5" fill="#10b981"/>
+      <text x="66" y="37" fill="#10b981" font-size="9.5" font-weight="bold" text-anchor="end">Máx</text>
+      <text x="66" y="65" fill="var(--text-muted)" font-size="9.5" text-anchor="end">|Vo|</text>
+      <text x="66" y="93" fill="#f85149" font-size="9.5" font-weight="bold" text-anchor="end">Mín</text>
+      <text x="142" y="52" fill="var(--text-muted)" font-size="9" font-weight="bold" text-anchor="middle">Reta (0 a DT)</text>
+      <text x="274" y="29" fill="var(--text-muted)" font-size="9" font-weight="bold" text-anchor="middle">Parábola (DT a T)</text>
+      <text x="212" y="105" fill="#f85149" font-size="8.5" text-anchor="middle">Mín em DT</text>
+      <text x="336" y="25" fill="#10b981" font-size="8.5" text-anchor="middle">Máx em T</text>
+      <text x="72" y="123" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">0</text>
+      <text x="212" y="123" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">DT</text>
+      <text x="336" y="123" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T</text>
+      <text x="470" y="123" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T+DT</text>
+      <text x="512" y="123" fill="var(--text-muted)" font-size="9.5" text-anchor="end">t</text>
+    </svg>
+  `,
+
   buck_ondas_cap: `
     <svg viewBox="0 0 540 250" class="study-svg" role="img" aria-label="Formas de onda iQ1, iD1, iC e vC no Buck">
       <!-- iQ1 e iD1 -->
@@ -1393,7 +1592,7 @@ const EXERCICIOS_LISTA1_P2 = [
       <div class="step-box">
         <div class="step-title">Item a) Correntes iL, iQ1 e iD1 alinhadas</div>
         <div class="step-desc"><p>Na Etapa 1 (\\(0\\) a \\(DT\\)), a chave \\(Q_1\\) conduz toda a corrente do indutor (\\(i_{Q1} = i_L\\), subindo de \\(I_{L,\\text{mín}}\\) até \\(I_{L,\\text{máx}}\\)) enquanto \\(i_{D1} = 0\\). Na comutação em \\(t = DT\\), \\(i_{Q1}\\) cai em degrau para zero e \\(i_{D1}\\) sobe em degrau para \\(I_{L,\\text{máx}}\\), decrescendo até \\(I_{L,\\text{mín}}\\) em \\(t = T\\).</p></div>
-        ${SVGS_LISTA1_P2.buck_ondas_cap}
+        ${SVGS_LISTA1_P2.buck_onda_il_iq1_id1}
       </div>
       <div class="step-box">
         <div class="step-title">Item b) Equação de iC e justificativa pela reatância capacitiva</div>
@@ -1415,12 +1614,14 @@ const EXERCICIOS_LISTA1_P2 = [
         <div class="math-block">\\[ i_C(t) = i_L(t) - I_o \\]</div>
       </div>
       <div class="step-box">
-        <div class="step-title">Item c) Forma de onda de iC(t)</div>
-        <div class="step-desc"><p>Como \\(i_L\\) oscila simetricamente em torno de \\(I_L = I_o\\), a corrente \\(i_C = i_L - I_o\\) (desenhada no gráfico acima) tem formato triangular centrado em zero, com pico positivo \\(+\\Delta i_L/2\\) em \\(t = DT\\) e pico negativo \\(-\\Delta i_L/2\\) em \\(t = 0\\) e \\(t = T\\).</p></div>
+        <div class="step-title">Item c) Forma de onda de iC(t) alinhada a iL(t)</div>
+        <div class="step-desc"><p>Como \\(i_L\\) oscila simetricamente em torno de \\(I_L = I_o\\), a corrente \\(i_C = i_L - I_o\\) tem formato triangular centrado em zero, com pico positivo \\(+\\Delta i_L/2\\) em \\(t = DT\\) e pico negativo \\(-\\Delta i_L/2\\) em \\(t = 0\\) e \\(t = T\\):</p></div>
+        ${SVGS_LISTA1_P2.buck_onda_ic_alinhada}
       </div>
       <div class="step-box">
-        <div class="step-title">Item d) Forma de onda de vC(t) = vo(t)</div>
-        <div class="step-desc"><p>A tensão \\(v_C\\) (última curva do gráfico acima) oscila em torno de \\(V_o\\) entre \\(V_o - \\Delta V_o/2\\) e \\(V_o + \\Delta V_o/2\\). O mínimo ocorre em \\(t = DT/2\\) e o máximo em \\(t = (1 + D)T/2\\), exatamente nos instantes em que \\(i_C\\) cruza o zero.</p></div>
+        <div class="step-title">Item d) Forma de onda de vC(t) = vo(t) alinhada a iC(t)</div>
+        <div class="step-desc"><p>A tensão \\(v_C\\) oscila em torno de \\(V_o\\) entre \\(V_o - \\Delta V_o/2\\) e \\(V_o + \\Delta V_o/2\\). O mínimo ocorre em \\(t = DT/2\\) e o máximo em \\(t = (1 + D)T/2\\), exatamente nos instantes em que \\(i_C\\) cruza o zero:</p></div>
+        ${SVGS_LISTA1_P2.buck_onda_vc_alinhada}
       </div>
       <div class="step-box">
         <div class="step-title">Item e) Formato de vC em cada trecho</div>
@@ -1652,7 +1853,7 @@ const EXERCICIOS_LISTA1_P2 = [
       <div class="step-box">
         <div class="step-title">Item a) Correntes iL, iQ1 e iD1 — qual vai ao nó de saída</div>
         <div class="step-desc"><p>Na Etapa 1 (\\(0\\) a \\(DT\\)), \\(i_{Q1} = i_L\\) e \\(i_{D1} = 0\\); na Etapa 2 (\\(DT\\) a \\(T\\)), \\(i_{Q1} = 0\\) e \\(i_{D1} = i_L\\). A corrente entregue ao nó de saída (\\(C \\parallel R_o\\)) é a corrente pulsada do diodo \\(i_{D1}\\).</p></div>
-        ${SVGS_LISTA1_P2.boost_ondas_cap}
+        ${SVGS_LISTA1_P2.boost_onda_il_iq1_id1}
       </div>
       <div class="step-box">
         <div class="step-title">Item b) Equação de iC e etapa em que o capacitor alimenta a carga sozinho</div>
@@ -1667,11 +1868,13 @@ const EXERCICIOS_LISTA1_P2 = [
       </div>
       <div class="step-box">
         <div class="step-title">Item c) Forma de onda de iC(t)</div>
-        <div class="step-desc"><p>Conforme o gráfico acima, \\(i_C\\) vale \\(-I_o\\) constante durante \\(0\\) a \\(DT\\). Em \\(t = DT\\) salta para \\(I_{L,\\text{máx}} - I_o\\) e decresce linearmente até \\(I_{L,\\text{mín}} - I_o\\) em \\(t = T\\).</p></div>
+        <div class="step-desc"><p>Durante \\(0\\) a \\(DT\\), \\(i_C\\) vale \\(-I_o\\) constante. Em \\(t = DT\\) salta para \\(I_{L,\\text{máx}} - I_o\\) e decresce linearmente até \\(I_{L,\\text{mín}} - I_o\\) em \\(t = T\\):</p></div>
+        ${SVGS_LISTA1_P2.boost_onda_ic}
       </div>
       <div class="step-box">
         <div class="step-title">Item d) Forma de onda de vC(t) = vo(t)</div>
-        <div class="step-desc"><p>Na última curva acima, \\(v_C\\) atinge seu máximo em \\(t = 0\\) e \\(t = T\\), descarregando até o mínimo em \\(t = DT\\), e recarrega de \\(DT\\) até \\(T\\).</p></div>
+        <div class="step-desc"><p>A tensão \\(v_C\\) atinge seu máximo em \\(t = 0\\) e \\(t = T\\), descarregando em linha reta até o mínimo em \\(t = DT\\), e recarrega em parábola de \\(DT\\) até \\(T\\):</p></div>
+        ${SVGS_LISTA1_P2.boost_onda_vc}
       </div>
       <div class="step-box">
         <div class="step-title">Item e) Formato de vC em cada etapa e comparação com o Buck</div>
@@ -1902,7 +2105,7 @@ const EXERCICIOS_LISTA1_P2 = [
       <div class="step-box">
         <div class="step-title">Item a) Correntes iL, iQ1 e iD1 — entrada e saída pulsadas</div>
         <div class="step-desc"><p>A corrente puxada da fonte é \\(i_{Q1}\\) (conduz só em \\(0\\) a \\(DT\\)) e a entregue ao nó de saída é \\(i_{D1}\\) (conduz só em \\(DT\\) a \\(T\\)). Portanto, tanto a entrada quanto a saída são pulsadas.</p></div>
-        ${SVGS_LISTA1_P2.boost_ondas_cap}
+        ${SVGS_LISTA1_P2.boost_onda_il_iq1_id1}
       </div>
       <div class="step-box">
         <div class="step-title">Item b) Equação de iC e etapa em que o capacitor alimenta a carga sozinho</div>
@@ -1917,11 +2120,13 @@ const EXERCICIOS_LISTA1_P2 = [
       </div>
       <div class="step-box">
         <div class="step-title">Item c) Forma de onda de iC(t)</div>
-        <div class="step-desc"><p>Conforme o gráfico acima, \\(i_C = -I_o\\) constante em \\([0, DT]\\), salta para \\(I_{L,\\text{máx}} - I_o\\) em \\(t = DT\\) e decresce linearmente até \\(I_{L,\\text{mín}} - I_o\\) em \\(t = T\\).</p></div>
+        <div class="step-desc"><p>Em \\([0, DT]\\), \\(i_C = -I_o\\) constante; em \\(t = DT\\), salta para \\(I_{L,\\text{máx}} - I_o\\) e decresce linearmente até \\(I_{L,\\text{mín}} - I_o\\) em \\(t = T\\):</p></div>
+        ${SVGS_LISTA1_P2.boost_onda_ic}
       </div>
       <div class="step-box">
         <div class="step-title">Item d) Forma de onda de |vC(t)|</div>
-        <div class="step-desc"><p>O módulo da tensão \\(|v_C|\\) é máximo em \\(t = 0\\) e \\(t = T\\), caindo até o mínimo em \\(t = DT\\) e recarregando entre \\(DT\\) e \\(T\\).</p></div>
+        <div class="step-desc"><p>O módulo da tensão \\(|v_C|\\) é máximo em \\(t = 0\\) e \\(t = T\\), caindo em reta até o mínimo em \\(t = DT\\) e recarregando em parábola entre \\(DT\\) e \\(T\\):</p></div>
+        ${SVGS_LISTA1_P2.boost_onda_vc}
       </div>
       <div class="step-box">
         <div class="step-title">Item e) Formato de vC e comparação com Buck e Boost</div>
