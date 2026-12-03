@@ -1063,6 +1063,38 @@ body.light-mode .study-memorial-box {
   border-color: rgba(9, 105, 218, 0.3);
 }
 
+.study-memorize-box {
+  margin-top: 10px;
+  background: rgba(210, 153, 34, 0.09);
+  border: 1px solid rgba(210, 153, 34, 0.38);
+  border-left: 4px solid var(--warning);
+  border-radius: 6px;
+  padding: 10px 14px;
+}
+
+.study-memorize-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.45px;
+  color: var(--warning);
+  margin-bottom: 6px;
+}
+
+.study-memorize-list {
+  margin: 0 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.86rem;
+  color: var(--text-title);
+}
+
+body.light-mode .study-memorize-box {
+  background: rgba(154, 103, 0, 0.06);
+  border-color: rgba(154, 103, 0, 0.3);
+}
+
 .study-items {
   margin: 8px 0 0 20px;
   display: flex;

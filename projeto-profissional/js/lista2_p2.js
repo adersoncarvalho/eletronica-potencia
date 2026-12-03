@@ -30,8 +30,15 @@ const EXERCICIOS_LISTA2_P2 = [
       <div class="step-box">
         <div class="step-title">1. Origem Topológica e Isolamento Galvânico (Indutor Acoplado)</div>
         <div class="step-desc">
-          <p>O conversor Flyback nasce diretamente do Buck-Boost quando trocamos o indutor simples por um transformador de alta frequência com indutor acoplado (enrolamentos \\(N_1\\) e \\(N_2\\) com pontos de polaridade invertidos). Na prática, um transformador ideal só repassa potência sem armazenar energia e um indutor comum não isola a entrada da saída; por isso o Flyback usa um núcleo de ferrite com entreferro, que funciona ao mesmo tempo como reservatório magnético (indutância magnetizante \\(L\\)) e barreira de isolamento galvânico.</p>
-          <p>Por ser simples, barato e isolado, ele é o padrão em fontes chaveadas de baixa e média potência (10 W a 150 W), como carregadores de celular e notebook, drivers de LED e fontes auxiliares com uma ou várias saídas isoladas.</p>
+          <p>O Flyback é um Buck-Boost isolado que usa um transformador de alta frequência com indutor acoplado (\\(N_1 : N_2\\) com polaridades invertidas) e entreferro no núcleo. Assim, ele armazena energia magnética na indutância \\(L\\) e ainda garante isolamento galvânico entre entrada e saída, sendo muito usado em fontes chaveadas de 10 W a 150 W (carregadores, drivers de LED e fontes auxiliares).</p>
+        </div>
+        <div class="study-memorize-box">
+          <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
+          <ol class="study-memorize-list">
+            <li><strong>Origem:</strong> Derivado do Buck-Boost com trafo de indutor acoplado (\\(N_1 : N_2\\) invertido).</li>
+            <li><strong>Por que entreferro:</strong> Permite armazenar energia no núcleo sem saturar + dar isolamento galvânico.</li>
+            <li><strong>Onde usa:</strong> Fontes isoladas de baixa/média potência (10 W a 150 W), carregadores e múltiplas saídas.</li>
+          </ol>
         </div>
       </div>
 
@@ -39,28 +46,38 @@ const EXERCICIOS_LISTA2_P2 = [
         <div class="step-title">2. Etapas de Operação em MCC e Balanço Volt-Segundo</div>
         ${SVGS_LISTA1_P2.flyback_etapas}
         <div class="step-desc">
-          <p>Na primeira etapa (\\(t_{\\text{on}} = D T_s\\)), a chave \\(Q_1\\) fecha e liga a fonte \\(V_G\\) diretamente no primário (\\(v_{L1} = V_G\\)). Como os enrolamentos têm polaridades invertidas, o diodo \\(D\\) fica reversamente polarizado e nada passa para o secundário nesse instante: a corrente magnetizante \\(i_L\\) cresce linearmente armazenando energia no núcleo enquanto o capacitor \\(C\\) sustenta a carga sozinho (\\(i_C = -I_o\\)).</p>
-          <p>Na segunda etapa (\\(t_{\\text{off}} = (1 - D) T_s\\)), ao abrir \\(Q_1\\), o campo magnético tenta manter a corrente circulando e inverte a polaridade nos enrolamentos (efeito flyback). O diodo \\(D\\) entra em condução, a energia do núcleo é transferida para o capacitor e para a carga (\\(i_C = i_D - I_o\\)) e a tensão de saída aparece refletida no primário como \\(v_{L1} = -\\frac{N_1}{N_2}V_o\\). Como a tensão média no primário em um ciclo precisa ser zero (balanço volt-segundo), chegamos ao ganho estático:</p>
+          <p>Com \\(Q_1\\) fechada (\\(t_{\\text{on}}\\)), a fonte aplica \\(V_G\\) no primário, o diodo \\(D\\) bloqueia pela inversão de pontos, o núcleo armazena energia (\\(i_L\\) sobe) e \\(C\\) segura a carga sozinho. Com \\(Q_1\\) aberta (\\(t_{\\text{off}}\\)), a polaridade inverte, \\(D\\) conduz transferindo a energia para a saída e \\(V_o\\) reflete no primário como \\(-\\frac{N_1}{N_2}V_o\\). Pelo balanço volt-segundo:</p>
         </div>
         <div class="math-block">\\[ \\overline{v_{L1}} = \\frac{V_G \\cdot D T_s - \\frac{N_1}{N_2} V_o (1 - D) T_s}{T_s} = 0 \\implies \\frac{V_o}{V_G} = \\frac{N_2}{N_1} \\cdot \\frac{D}{1 - D} \\]</div>
+        <div class="study-memorize-box">
+          <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
+          <ol class="study-memorize-list">
+            <li><strong>Chave fechada (ton):</strong> \\(v_{L1} = V_G\\), \\(D\\) bloqueia, núcleo carrega (\\(i_L\\) sobe) e \\(C\\) segura a carga.</li>
+            <li><strong>Chave aberta (toff):</strong> Polaridade inverte, \\(D\\) conduz, \\(v_{L1} = -\\frac{N_1}{N_2}V_o\\) e energia vai pra saída.</li>
+            <li><strong>Ganho MCC:</strong> \\(\\frac{V_o}{V_G} = \\frac{N_2}{N_1}\\cdot\\frac{D}{1-D}\\) (igual ao Buck-Boost multiplicado por \\(N_2/N_1\\)).</li>
+          </ol>
+        </div>
       </div>
 
       <div class="step-box">
         <div class="step-title">3. Dedução das Equações de Indutância (L), Capacitância (C) e Formas de Onda</div>
-        <div class="step-desc"><p>As equações de dimensionamento de \\(L\\) e \\(C\\) saem direto da primeira etapa (\\(dt = D T_s\\)), onde o primário recebe \\(V_G\\) e o capacitor descarrega com corrente constante \\(I_o\\):</p></div>
-        <div class="math-block">\\[ V_G = L\\frac{\\Delta i_L}{D T_s} \\implies L = \\frac{V_G \\cdot D \\cdot T_s}{\\Delta i_L} = \\frac{V_G \\cdot D}{f_s \\cdot \\Delta i_L} \\]</div>
-        <div class="math-block">\\[ I_o = C\\frac{\\Delta V_o}{D T_s} \\implies C = \\frac{I_o \\cdot D \\cdot T_s}{\\Delta V_o} = \\frac{I_o \\cdot D}{f_s \\cdot \\Delta V_o} \\]</div>
-        <div class="step-desc">
-          <p>Pela lógica física das duas etapas em MCC, \\(v_{L1}\\) alterna entre dois degraus (\\(+V_G\\) em \\(t_{\\text{on}}\\) e \\(-\\frac{N_1}{N_2}V_o\\) em \\(t_{\\text{off}}\\)), o que faz \\(i_L\\) subir e descer em formato triangular sempre acima de zero. A chave \\(Q_1\\) conduz essa corrente apenas em \\(t_{\\text{on}}\\) e o diodo \\(D\\) conduz a corrente refletida \\(\\frac{N_1}{N_2}i_L\\) apenas em \\(t_{\\text{off}}\\). No capacitor, \\(i_C = -I_o\\) constante em \\(t_{\\text{on}}\\) faz \\(v_C\\) cair em linha reta, enquanto \\(i_C = i_D - I_o\\) decrescente em \\(t_{\\text{off}}\\) faz \\(v_C\\) recarregar em parábola.</p>
-        </div>
+        <div class="step-desc"><p>Da primeira etapa (\\(dt = D T_s\\)), saem direto \\(L\\) e \\(C\\). Em MCC, \\(v_{L1}\\) é retangular, \\(i_L\\) é triangular positiva, \\(i_Q\\) conduz em \\(t_{\\text{on}}\\), \\(i_D\\) conduz em \\(t_{\\text{off}}\\) e \\(v_C\\) cai em reta (\\(t_{\\text{on}}\\)) e sobe em parábola (\\(t_{\\text{off}}\\)):</p></div>
+        <div class="math-block">\\[ L = \\frac{V_G \\cdot D}{f_s \\cdot \\Delta i_L} \\qquad C = \\frac{I_o \\cdot D}{f_s \\cdot \\Delta V_o} \\]</div>
         ${SVGS_LISTA1_P2.flyback_formas_onda}
       </div>
 
       <div class="step-box">
         <div class="step-title">4. MCC vs MCD, Esforços nos Semicondutores e Snubber RCD</div>
         <div class="step-desc">
-          <p>O Flyback trabalha em MCC quando \\(L \\ge L_{\\text{crít}} = (N_1/N_2)^2 (1-D)^2 R / (2 f_s)\\), o que reduz picos de corrente e perdas (bom para potências maiores), mas torna a malha de controle mais difícil por causa de um zero no semiplano direito. Em MCD, o núcleo descarrega completamente antes do fim do ciclo, facilitando o controle e diminuindo o transformador, porém aumentando os picos de corrente nos semicondutores.</p>
-          <p>Nos esforços de tensão, quando \\(Q_1\\) abre ela precisa suportar a fonte somada à tensão refletida do secundário (\\(V_{Q1,\\text{máx}} = V_G + (N_1/N_2)V_o = V_G/(1-D)\\)), e quando \\(Q_1\\) fecha o diodo bloqueia a saída somada à entrada refletida (\\(V_{D,\\text{máx}} = V_o + (N_2/N_1)V_G = V_o/D\\)). Na prática, parte do fluxo não acopla entre primário e secundário (indutância de dispersão \\(L_{lk}\\)), gerando um pico de sobretensão ao abrir \\(Q_1\\); por isso coloca-se um snubber RCD em paralelo com o primário para absorver essa energia e proteger o MOSFET.</p>
+          <p>Em MCC (\\(L \\ge L_{\\text{crít}}\\)) há menores picos de corrente, mas o controle é mais difícil; em MCD o núcleo zera a corrente antes do fim do ciclo, facilitando o controle porém aumentando picos e perdas. A chave \\(Q_1\\) bloqueia \\(V_G/(1-D)\\), o diodo bloqueia \\(V_o/D\\), e usa-se um snubber RCD no primário para absorver o pico de sobretensão da indutância de dispersão ao abrir \\(Q_1\\).</p>
+        </div>
+        <div class="study-memorize-box">
+          <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
+          <ol class="study-memorize-list">
+            <li><strong>MCC vs MCD:</strong> MCC = menor pico de corrente; MCD = núcleo zera, controle mais simples.</li>
+            <li><strong>Esforços de tensão:</strong> \\(V_{Q1,\\text{máx}} = \\frac{V_G}{1-D}\\) e \\(V_{D,\\text{máx}} = \\frac{V_o}{D}\\).</li>
+            <li><strong>Snubber RCD:</strong> Protege o MOSFET contra picos de tensão da indutância de dispersão.</li>
+          </ol>
         </div>
       </div>
     `

@@ -643,7 +643,15 @@ const EXERCICIOS_LISTA1_P2 = [
     passos: `
       <div class="step-box">
         <div class="step-title">Item a) Região de Operação do TBJ</div>
-        <div class="step-desc"><p>O TBJ trabalha na região ativa (linear). Na prática, ele funciona como uma válvula ou resistor variável em série com a carga: para manter a saída em \\(V_o\\) menor que \\(V_g\\), o transistor segura sobre si a diferença de tensão \\(V_{CE} = V_g - V_o\\) enquanto deixa passar toda a corrente da carga. Como há tensão e corrente simultaneamente no componente, essa energia excedente vira calor, explicando o baixo rendimento da fonte linear.</p></div>
+        <div class="step-desc"><p>O TBJ trabalha na região ativa (linear), funcionando como um resistor variável em série com a carga. Ele segura a diferença de tensão \\(V_{CE} = V_g - V_o\\) enquanto conduz a corrente da carga, dissipando o excesso de potência em calor.</p></div>
+        <div class="study-memorize-box">
+          <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
+          <ol class="study-memorize-list">
+            <li><strong>Região:</strong> Ativa (linear), diferente do chaveado (corte e saturação).</li>
+            <li><strong>O que o TBJ faz:</strong> Segura \\(V_{CE} = V_g - V_o\\) em série com a carga.</li>
+            <li><strong>Consequência:</strong> Perde potência em calor (\\(P_T = V_{CE} I_o\\)) e tem rendimento \\(\\eta = V_o / V_g\\).</li>
+          </ol>
+        </div>
       </div>
       <div class="step-box">
         <div class="step-title">Item b) Corrente, Potências e Rendimento (Vo = 24 V)</div>
@@ -685,8 +693,16 @@ const EXERCICIOS_LISTA1_P2 = [
       <div class="step-box">
         <div class="step-title">Item b) Princípio de Funcionamento, Relação Vo/Vg e Polaridade</div>
         <div class="step-desc">
-          <p>O conversor Buck reduz a tensão usando a chave \\(Q_1\\) em alta frequência com razão cíclica \\(D = t_{on}/T\\), enquanto o indutor \\(L\\) e o capacitor \\(C\\) suavizam a corrente e a tensão entregues à carga. Quando \\(Q_1\\) fecha, o diodo \\(D_1\\) fica reversamente polarizado e a fonte \\(V_g\\) alimenta a carga ao mesmo tempo em que armazena energia magnética no indutor \\(L\\), fazendo a corrente \\(i_L\\) subir linearmente. Quando \\(Q_1\\) abre, o indutor impede que a corrente caia a zero bruscamente e força o diodo \\(D_1\\) a conduzir em roda livre, liberando sua energia para manter a corrente circulando na carga enquanto \\(i_L\\) desce linearmente.</p>
-          <p>Na saída, a tensão média é dada por \\(V_o = D \\cdot V_g\\). Como a razão cíclica \\(D\\) fica entre 0 e 1, a tensão de saída é sempre menor ou igual à entrada (\\(0 \\le V_o \\le V_g\\)), caracterizando um conversor abaixador e não inversor, pois mantém a mesma polaridade da fonte.</p>
+          <p>A chave \\(Q_1\\) comuta em alta frequência com razão cíclica \\(D\\), enquanto \\(L\\) e \\(C\\) suavizam a corrente e a tensão na carga. Com \\(Q_1\\) fechada, \\(D_1\\) bloqueia e a fonte alimenta a carga carregando o indutor (\\(i_L\\) sobe). Com \\(Q_1\\) aberta, \\(D_1\\) conduz em roda livre e o indutor descarrega na carga (\\(i_L\\) desce). A saída é \\(V_o = D \\cdot V_g\\), sempre menor ou igual à entrada e com a mesma polaridade.</p>
+        </div>
+        <div class="study-memorize-box">
+          <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
+          <ol class="study-memorize-list">
+            <li><strong>O que a chave faz:</strong> \\(Q_1\\) fatia \\(V_g\\) em pulsos e \\(L\\) e \\(C\\) suavizam a saída.</li>
+            <li><strong>Chave fechada:</strong> \\(D_1\\) bloqueia; fonte alimenta a carga e carrega \\(L\\) (\\(i_L\\) sobe).</li>
+            <li><strong>Chave aberta:</strong> \\(L\\) descarrega na carga pelo diodo \\(D_1\\) em roda livre (\\(i_L\\) desce).</li>
+            <li><strong>Resultado:</strong> Abaixador (\\(V_o = D \\cdot V_g\\)) com a mesma polaridade da entrada.</li>
+          </ol>
         </div>
       </div>
     `
@@ -733,17 +749,23 @@ const EXERCICIOS_LISTA1_P2 = [
         ${SVGS_LISTA1_P2.buck_ondas_vl_il}
         <div class="step-desc"><p>Aplicando \\(v_L = L\\frac{di_L}{dt}\\), obtêm-se as inclinações de corrente em cada etapa:</p></div>
         <div class="math-block">\\[ \\text{Etapa 1: } \\frac{di_L}{dt} = \\frac{V_g - V_o}{L} > 0\\;(\\text{crescente}) \\qquad \\text{Etapa 2: } \\frac{di_L}{dt} = \\frac{-V_o}{L} < 0\\;(\\text{decrescente}) \\]</div>
-        <div class="step-desc"><p>Como a tensão sobre o indutor permanece constante em cada etapa (\\(V_g - V_o\\) na Etapa 1 e \\(-V_o\\) na Etapa 2) e \\(v_L = L\\frac{di_L}{dt}\\), a taxa de variação da corrente também é constante. Por isso a corrente \\(i_L\\) sobe e desce em linha reta, nunca em exponencial. Aplicando essa relação na Etapa 1, onde a corrente sobe \\(\\Delta i_L\\) durante o tempo \\(DT\\), chega-se à ondulação de corrente:</p></div>
+        <div class="step-desc"><p>Como \\(v_L\\) é constante em cada etapa e \\(v_L = L\\frac{di_L}{dt}\\), a corrente \\(i_L\\) varia em linha reta (cresce na Etapa 1 e decresce na Etapa 2). Pela Etapa 1 (\\(\\Delta t = DT\\)), obtém-se \\(\\Delta i_L\\):</p></div>
         <div class="math-block">\\[ V_g - V_o = L\\frac{\\Delta i_L}{DT} \\implies \\Delta i_L = \\frac{(V_g - V_o)\\cdot DT}{L} \\]</div>
       </div>
       <div class="step-box">
         <div class="step-title">f, g, h, i) Corrente Média IL, Balanço Volt-Segundo e Fórmula de L</div>
-        <div class="step-desc"><p>Pela LKC no nó de saída, a corrente do indutor se divide entre o capacitor e a carga (\\(i_L = i_C + i_o\\)). Em regime permanente, tudo o que entra de carga elétrica no capacitor precisa sair no mesmo período, então a corrente média no capacitor é zero e toda a corrente média do indutor vai para a carga:</p></div>
-        <div class="math-block">\\[ I_L = \\langle i_L \\rangle = \\langle i_C \\rangle + \\langle i_o \\rangle = 0 + I_o = I_o \\]</div>
-        <div class="step-desc"><p>Da mesma forma, pelo balanço volt-segundo, a tensão média no indutor em um período precisa ser nula para que a corrente comece e termine no mesmo valor a cada ciclo:</p></div>
-        <div class="math-block">\\[ \\frac{1}{T}\\left[(V_g - V_o)DT + (-V_o)(1 - D)T\\right] = 0 \\implies V_g D - V_o D - V_o + V_o D = 0 \\implies M = \\frac{V_o}{V_g} = D \\]</div>
-        <div class="step-desc"><p>Como a chave só pode ficar ligada entre 0% e 100% do período (\\(0 \\le D \\le 1\\)), o ganho \\(M = D\\) nunca passa de 1, garantindo que o Buck seja sempre abaixador com saída entre \\(0\\) e \\(V_g\\). Isolando \\(L\\) e usando \\(T = 1/f_s\\), obtém-se a equação de dimensionamento do indutor:</p></div>
-        <div class="math-block">\\[ L = \\frac{(V_g - V_o)\\cdot D}{f_s \\cdot \\Delta i_L} \\]</div>
+        <div class="step-desc"><p>Pela LKC no nó de saída (\\(i_L = i_C + i_o\\)) e sabendo que a corrente média no capacitor é nula em regime permanente, tem-se \\(I_L = I_o\\). Pelo balanço volt-segundo (\\(\\langle v_L \\rangle = 0\\)), encontra-se \\(M = V_o/V_g = D\\):</p></div>
+        <div class="math-block">\\[ \\frac{1}{T}\\left[(V_g - V_o)DT + (-V_o)(1 - D)T\\right] = 0 \\implies M = \\frac{V_o}{V_g} = D \\qquad L = \\frac{(V_g - V_o)\\cdot D}{f_s \\cdot \\Delta i_L} \\]</div>
+        <div class="step-desc"><p>Como \\(0 \\le D \\le 1\\), \\(V_o\\) fica sempre entre \\(0\\) e \\(V_g\\) (abaixador).</p></div>
+        <div class="study-memorize-box">
+          <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
+          <ol class="study-memorize-list">
+            <li><strong>Chave fechada:</strong> \\(v_L = V_g - V_o > 0\\) (\\(i_L\\) sobe em reta).</li>
+            <li><strong>Chave aberta:</strong> \\(v_L = -V_o < 0\\) (\\(i_L\\) desce em reta).</li>
+            <li><strong>Média no nó de saída:</strong> \\(\\langle i_C \\rangle = 0 \\Rightarrow I_L = I_o\\).</li>
+            <li><strong>Balanço volt-segundo:</strong> \\(\\langle v_L \\rangle = 0 \\Rightarrow V_o / V_g = D\\) e \\(L = \\frac{(V_g - V_o)D}{f_s \\Delta i_L}\\).</li>
+          </ol>
+        </div>
       </div>
     `
   },
@@ -775,11 +797,18 @@ const EXERCICIOS_LISTA1_P2 = [
       </div>
       <div class="step-box">
         <div class="step-title">b, e) Equação de iC, Justificativa de Reatância e Formato de vC</div>
-        <div class="step-desc"><p>Pela LKC no nó de saída, a corrente no capacitor é a diferença entre a corrente do indutor e a corrente contínua da carga:</p></div>
         <div class="math-block">\\[ i_C(t) = i_L(t) - I_o \\]</div>
         <div class="step-desc">
-          <p>Na frequência de comutação \\(f_s\\), o capacitor oferece um caminho muito mais fácil para a corrente alternada do que a carga, porque sua reatância capacitiva \\(X_C = \\frac{1}{2\\pi f_s C}\\) é muito menor que \\(R_o\\). Assim, praticamente toda a ondulação \\(\\Delta i_L\\) é absorvida pelo capacitor, deixando a carga receber apenas a corrente contínua \\(I_o\\).</p>
-          <p>Por isso, \\(i_C\\) tem o mesmo formato triangular de \\(i_L\\), mas centralizado em zero, com picos de \\(+\\Delta i_L / 2\\) em \\(t = DT\\) e \\(-\\Delta i_L / 2\\) em \\(t = 0\\) e \\(T\\). Como a tensão \\(v_C\\) é a integral da corrente \\(i_C\\) dividida por \\(C\\), e a integral de uma reta é uma curva do segundo grau, a tensão no capacitor tem formato de parábolas nas duas etapas. O capacitor descarrega enquanto \\(i_C < 0\\) e carrega enquanto \\(i_C > 0\\), atingindo o mínimo em \\(t = DT/2\\) e o máximo em \\(t = (1+D)T/2\\).</p>
+          <p>Em alta frequência \\(f_s\\), a reatância capacitiva \\(X_C = \\frac{1}{2\\pi f_s C}\\) é muito menor que \\(R_o\\), então toda a ondulação \\(\\Delta i_L\\) passa pelo capacitor e só a corrente contínua \\(I_o\\) vai para a carga. Como \\(i_C\\) é triangular (linear nas duas etapas) com picos \\(\\pm\\Delta i_L/2\\), sua integral gera parábolas em \\(v_C\\) nos dois trechos, com mínimo em \\(DT/2\\) e máximo em \\((1+D)T/2\\).</p>
+        </div>
+        <div class="study-memorize-box">
+          <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
+          <ol class="study-memorize-list">
+            <li><strong>Equação no nó:</strong> \\(i_C = i_L - I_o\\) (porque \\(X_C \\ll R_o\\) desvia a ondulação para \\(C\\)).</li>
+            <li><strong>Formato de \\(i_C\\):</strong> Triangular centrada em zero, picos \\(+\\Delta i_L/2\\) e \\(-\\Delta i_L/2\\).</li>
+            <li><strong>Formato de \\(v_C\\):</strong> Parábola nos dois trechos (integral de reta = parábola).</li>
+            <li><strong>Extremos de \\(v_C\\):</strong> Mínimo em \\(DT/2\\) e máximo em \\((1+D)T/2\\) (onde \\(i_C = 0\\)).</li>
+          </ol>
         </div>
       </div>
     `
@@ -863,8 +892,16 @@ const EXERCICIOS_LISTA1_P2 = [
       <div class="step-box">
         <div class="step-title">Item b) Funcionamento, Relação Vo/Vg e Comparação com o Buck</div>
         <div class="step-desc">
-          <p>O conversor Boost eleva a tensão armazenando energia primeiro no indutor e depois somando essa tensão induzida à própria fonte de entrada. Na Etapa 1, quando \\(Q_1\\) fecha, o indutor \\(L\\) fica ligado diretamente na fonte \\(V_g\\) carregando energia magnética, enquanto o diodo \\(D_1\\) bloqueia e o capacitor \\(C\\) segura a alimentação da carga sozinho. Na Etapa 2, quando \\(Q_1\\) abre, o indutor tenta manter a corrente circulando, inverte sua tensão para empurrar o diodo \\(D_1\\) à condução e soma sua tensão com \\(V_g\\), entregando na saída uma tensão maior que a da fonte.</p>
-          <p>Seu ganho estático é \\(V_o = V_g / (1 - D)\\), garantindo sempre \\(V_o \\ge V_g\\) com a mesma polaridade da entrada (elevador não inversor). Comparando com o Buck, a diferença prática está na posição do indutor: no Buck o indutor fica na saída e mantém a corrente na carga contínua, enquanto no Boost o indutor fica na entrada, deixando a corrente da fonte contínua e a corrente que chega ao nó de saída (via diodo) pulsada.</p>
+          <p>Com \\(Q_1\\) fechada, \\(D_1\\) bloqueia e a fonte carrega o indutor \\(L\\) enquanto \\(C\\) sustenta a carga sozinho. Com \\(Q_1\\) aberta, \\(D_1\\) conduz e a tensão do indutor soma-se em série com \\(V_g\\), entregando uma saída maior que a entrada (\\(V_o = V_g / (1 - D) \\ge V_g\\)) com a mesma polaridade. Diferente do Buck (indutor na saída), no Boost o indutor fica na entrada, mantendo a corrente de entrada contínua e a de saída pulsada.</p>
+        </div>
+        <div class="study-memorize-box">
+          <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
+          <ol class="study-memorize-list">
+            <li><strong>Chave fechada:</strong> \\(D_1\\) bloqueia; fonte carrega \\(L\\) (\\(i_L\\) sobe) e \\(C\\) segura a carga sozinho.</li>
+            <li><strong>Chave aberta:</strong> \\(D_1\\) conduz; \\(L\\) soma sua tensão com \\(V_g\\) e entrega à saída (\\(i_L\\) desce).</li>
+            <li><strong>Resultado:</strong> Elevador (\\(V_o = \\frac{V_g}{1-D} \\ge V_g\\)) com a mesma polaridade.</li>
+            <li><strong>Diferença pro Buck:</strong> Indutor na entrada \\(\\Rightarrow\\) entrada contínua, saída (\\(i_{D1}\\)) pulsada.</li>
+          </ol>
         </div>
       </div>
     `
@@ -907,8 +944,17 @@ const EXERCICIOS_LISTA1_P2 = [
       <div class="step-box">
         <div class="step-title">g, h, i) Balanço Volt-Segundo, Comportamento D → 1 e Fórmula de L</div>
         <div class="math-block">\\[ \\langle v_L \\rangle = V_g D + (V_g - V_o)(1 - D) = 0 \\implies V_g = V_o(1 - D) \\implies M = \\frac{V_o}{V_g} = \\frac{1}{1 - D} \\]</div>
-        <div class="step-desc"><p>Para \\(0 \\le D < 1\\), o ganho \\(M\\) é sempre maior ou igual a 1, caracterizando um conversor elevador. No modelo ideal, quando \\(D\\) tende a 1 a tensão de saída tende ao infinito, porém na prática as resistências parasitas provocam perdas crescentes que limitam o ganho e fazem \\(V_o\\) cair próximo a \\(D = 1\\). Com \\(T = 1/f_s\\), a indutância é dada por:</p></div>
+        <div class="step-desc"><p>Como \\(0 \\le D < 1\\), \\(M \\ge 1\\) (elevador). Idealmente \\(V_o \\to \\infty\\) quando \\(D \\to 1\\), mas na prática as perdas nas resistências parasitas derrubam a tensão perto de \\(D = 1\\). Com \\(T = 1/f_s\\), tem-se:</p></div>
         <div class="math-block">\\[ L = \\frac{V_g \\cdot D}{f_s \\cdot \\Delta i_L} \\]</div>
+        <div class="study-memorize-box">
+          <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
+          <ol class="study-memorize-list">
+            <li><strong>Chave fechada:</strong> \\(v_L = V_g > 0\\) (\\(i_L\\) sobe em reta) \\(\\Rightarrow \\Delta i_L = \\frac{V_g DT}{L}\\).</li>
+            <li><strong>Chave aberta:</strong> \\(v_L = V_g - V_o < 0\\) (\\(i_L\\) desce em reta).</li>
+            <li><strong>Corrente média:</strong> \\(I_L = I_g = \\frac{I_o}{1 - D} = \\frac{P_o}{V_g}\\).</li>
+            <li><strong>Ganho e limite:</strong> \\(M = \\frac{1}{1 - D} \\ge 1\\); para \\(D \\to 1\\), ideal vai ao infinito, real cai pelas perdas.</li>
+          </ol>
+        </div>
       </div>
     `
   },
@@ -941,8 +987,16 @@ const EXERCICIOS_LISTA1_P2 = [
         <div class="step-title">b, e) Equação de iC e Análise do Formato de vC vs Buck</div>
         <div class="math-block">\\[ i_C(t) = i_{D1}(t) - I_o \\]</div>
         <div class="step-desc">
-          <p>Na Etapa 1 (\\(0 \\le t < DT\\)), como o diodo \\(D_1\\) está aberto, toda a corrente da carga sai diretamente do capacitor, que descarrega com corrente constante \\(i_C = -I_o\\). Como a taxa de descarga é constante, a tensão \\(v_C\\) cai em linha reta do máximo (em \\(t = 0\\)) até o mínimo (em \\(t = DT\\)). Na Etapa 2 (\\(DT \\le t < T\\)), o diodo conduz e entrega a rampa decrescente de \\(i_L\\) ao nó de saída; assim, \\(i_C = i_L - I_o\\) varia linearmente e sua integral faz \\(v_C\\) recarregar em formato de parábola até voltar ao máximo em \\(t = T\\).</p>
-          <p>A diferença para o Buck é simples de lembrar na prova: no Buck o indutor está ligado direto na saída, então \\(i_C\\) é triangular nos dois trechos e gera duas parábolas em \\(v_C\\); já no Boost a corrente \\(i_{D1}\\) é pulsada, deixando o capacitor sozinho na Etapa 1 (reta) e recarregando com corrente linear na Etapa 2 (parábola).</p>
+          <p>Na Etapa 1, \\(D_1\\) bloqueia e o capacitor alimenta a carga sozinho (\\(i_C = -I_o\\) constante), fazendo \\(v_C\\) cair em linha reta do máximo (em \\(0\\)) até o mínimo (em \\(DT\\)). Na Etapa 2, \\(D_1\\) conduz \\(i_L\\) e \\(i_C = i_L - I_o\\) varia linearmente, fazendo \\(v_C\\) recarregar em parábola até \\(T\\). Diferente do Buck (duas parábolas), no Boost temos reta na Etapa 1 e parábola na Etapa 2.</p>
+        </div>
+        <div class="study-memorize-box">
+          <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
+          <ol class="study-memorize-list">
+            <li><strong>Quem vai pra saída:</strong> \\(i_{D1}\\) (pulsada) \\(\\Rightarrow i_C = i_{D1} - I_o\\).</li>
+            <li><strong>Chave fechada (0 a DT):</strong> \\(D_1\\) aberto, \\(C\\) segura a carga sozinho (\\(i_C = -I_o\\)) \\(\\Rightarrow v_C\\) cai em <strong>reta</strong>.</li>
+            <li><strong>Chave aberta (DT a T):</strong> \\(D_1\\) conduz \\(i_L\\) linear \\(\\Rightarrow v_C\\) sobe em <strong>parábola</strong>.</li>
+            <li><strong>Comparação com o Buck:</strong> Buck = 2 parábolas; Boost = reta + parábola.</li>
+          </ol>
         </div>
       </div>
     `
@@ -1026,8 +1080,16 @@ const EXERCICIOS_LISTA1_P2 = [
       <div class="step-box">
         <div class="step-title">Item b) Funcionamento, Relação Vo/Vg e Transferência Indireta</div>
         <div class="step-desc">
-          <p>O Buck-Boost funciona por transferência indireta de energia usando o indutor \\(L\\) como reservatório intermediário. Na Etapa 1, quando \\(Q_1\\) fecha, o diodo \\(D_1\\) bloqueia e a fonte \\(V_g\\) carrega apenas o indutor \\(L\\), enquanto o capacitor \\(C\\) sustenta a carga sozinho. Na Etapa 2, quando \\(Q_1\\) abre, a fonte fica totalmente desconectada e o indutor descarrega sua energia através de \\(D_1\\) para a saída, entrando pelo terminal inferior da carga e invertendo a polaridade de \\(V_o\\).</p>
-          <p>A relação estática é \\(V_o/V_g = -D/(1-D)\\): para \\(D < 0{,}5\\) ele abaixa a tensão, para \\(D > 0{,}5\\) ele eleva, sempre com sinal negativo na saída. A fonte nunca entrega energia diretamente à carga porque a chave \\(Q_1\\) e o diodo \\(D_1\\) nunca conduzem ao mesmo tempo, obrigando toda a potência a passar primeiro pelo campo magnético do indutor.</p>
+          <p>Com \\(Q_1\\) fechada, \\(D_1\\) bloqueia e a fonte carrega apenas o indutor \\(L\\), enquanto \\(C\\) sustenta a carga sozinho. Com \\(Q_1\\) aberta, a fonte se desconecta e \\(L\\) descarrega por \\(D_1\\) na saída com polaridade invertida. O ganho é \\(V_o/V_g = -D/(1-D)\\) (abaixa para \\(D < 0{,}5\\) e eleva para \\(D > 0{,}5\\)). A fonte nunca alimenta a carga diretamente porque \\(Q_1\\) e \\(D_1\\) nunca conduzem juntos.</p>
+        </div>
+        <div class="study-memorize-box">
+          <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
+          <ol class="study-memorize-list">
+            <li><strong>Chave fechada:</strong> \\(D_1\\) bloqueia; fonte carrega só o indutor \\(L\\) e \\(C\\) segura a carga.</li>
+            <li><strong>Chave aberta:</strong> Fonte isolada; \\(L\\) descarrega na carga por \\(D_1\\) invertendo a polaridade.</li>
+            <li><strong>Resultado:</strong> \\(V_o/V_g = -\\frac{D}{1-D}\\) (\\(D < 0{,}5\\) abaixa, \\(D > 0{,}5\\) eleva, sempre invertido).</li>
+            <li><strong>Transferência indireta:</strong> \\(Q_1\\) e \\(D_1\\) nunca ligam juntos \\(\\Rightarrow\\) toda energia passa antes por \\(L\\).</li>
+          </ol>
         </div>
       </div>
     `
@@ -1071,8 +1133,17 @@ const EXERCICIOS_LISTA1_P2 = [
       <div class="step-box">
         <div class="step-title">g, h, i) Balanço Volt-Segundo, Regimes de D e Fórmula de L</div>
         <div class="math-block">\\[ \\langle v_L \\rangle = V_g D + V_o(1 - D) = 0 \\implies M = \\frac{V_o}{V_g} = -\\frac{D}{1 - D} \\]</div>
-        <div class="step-desc"><p>O sinal negativo indica polaridade invertida na saída, pois na Etapa 2 a corrente do indutor entra pelo terminal inferior da carga. Para \\(0 < D < 0{,}5\\) o conversor atua como abaixador, para \\(D = 0{,}5\\) apresenta ganho unitário invertido e para \\(0{,}5 < D < 1\\) atua como elevador. Substituindo \\(T = 1/f_s\\), obtém-se a indutância:</p></div>
+        <div class="step-desc"><p>O sinal negativo indica polaridade invertida na saída (\\(D < 0{,}5\\) abaixador; \\(D > 0{,}5\\) elevador). Com \\(T = 1/f_s\\), obtém-se:</p></div>
         <div class="math-block">\\[ L = \\frac{V_g \\cdot D}{f_s \\cdot \\Delta i_L} \\]</div>
+        <div class="study-memorize-box">
+          <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
+          <ol class="study-memorize-list">
+            <li><strong>Chave fechada:</strong> \\(v_L = V_g > 0\\) (\\(i_L\\) sobe) \\(\\Rightarrow \\Delta i_L = \\frac{V_g DT}{L}\\).</li>
+            <li><strong>Chave aberta:</strong> \\(v_L = V_o = -|V_o| < 0\\) (\\(i_L\\) desce).</li>
+            <li><strong>Truque do professor:</strong> \\(I_L = I_g + I_o = \\frac{I_o}{1 - D}\\).</li>
+            <li><strong>Ganho e regimes:</strong> \\(M = -\\frac{D}{1-D}\\) (\\(D<0{,}5\\) abaixa, \\(D=0{,}5\\) iguala, \\(D>0{,}5\\) eleva).</li>
+          </ol>
+        </div>
       </div>
     `
   },
@@ -1104,8 +1175,16 @@ const EXERCICIOS_LISTA1_P2 = [
       <div class="step-box">
         <div class="step-title">b, e) Análise Completa e Comparação com Buck e Boost</div>
         <div class="step-desc">
-          <p>No Buck-Boost, a corrente puxada da fonte é \\(i_{Q1}\\) (só existe enquanto a chave está fechada, em \\([0, DT]\\)) e a corrente entregue ao nó de saída é \\(i_{D1}\\) (só existe enquanto o diodo conduz, em \\([DT, T]\\)). Por isso, tanto a corrente de entrada quanto a de saída são pulsadas, e pela LKC no nó de saída temos \\(i_C = i_{D1} - I_o\\).</p>
-          <p>Na Etapa 1, o diodo bloqueia e o capacitor alimenta a carga sozinho com corrente constante \\(i_C = -I_o\\), fazendo \\(|v_C|\\) cair em linha reta do máximo (em \\(t = 0\\)) até o mínimo (em \\(t = DT\\)). Na Etapa 2, o diodo descarrega \\(i_L\\) na saída e \\(i_C\\) varia linearmente, fazendo \\(|v_C|\\) subir em parábola até \\(t = T\\). Assim, o capacitor se comporta exatamente igual ao Boost (reta na Etapa 1 e parábola na Etapa 2) e diferente do Buck (parábolas nas duas etapas).</p>
+          <p>A corrente de entrada é \\(i_{Q1}\\) e a entregue à saída é \\(i_{D1}\\), ambas pulsadas, com \\(i_C = i_{D1} - I_o\\). Na Etapa 1, \\(D_1\\) bloqueia e o capacitor sustenta a carga sozinho (\\(i_C = -I_o\\)), fazendo \\(|v_C|\\) cair em reta de \\(0\\) até \\(DT\\). Na Etapa 2, \\(D_1\\) conduz \\(i_L\\) linear e \\(|v_C|\\) recarrega em parábola até \\(T\\) — igual ao Boost e diferente do Buck (duas parábolas).</p>
+        </div>
+        <div class="study-memorize-box">
+          <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
+          <ol class="study-memorize-list">
+            <li><strong>Entrada e saída:</strong> \\(i_{Q1}\\) (entrada) e \\(i_{D1}\\) (saída) são <strong>ambas pulsadas</strong>.</li>
+            <li><strong>Chave fechada (0 a DT):</strong> \\(D_1\\) aberto, \\(C\\) sustenta a carga (\\(i_C = -I_o\\)) \\(\\Rightarrow |v_C|\\) cai em <strong>reta</strong>.</li>
+            <li><strong>Chave aberta (DT a T):</strong> \\(D_1\\) conduz \\(i_L\\) \\(\\Rightarrow |v_C|\\) sobe em <strong>parábola</strong>.</li>
+            <li><strong>Comparação:</strong> Igual ao Boost (reta + parábola) e diferente do Buck (2 parábolas).</li>
+          </ol>
         </div>
       </div>
     `
