@@ -43,57 +43,97 @@ export const SVGS_LISTA1_P2 = {
   `,
 
   buck_circuito: `
-    <svg viewBox="0 0 500 185" class="study-svg" role="img" aria-label="Circuito do Conversor Buck">
-      <!-- Fonte Vg -->
-      <circle cx="48" cy="95" r="20" fill="none" stroke="var(--accent)" stroke-width="2"/>
-      <text x="48" y="90" fill="var(--accent)" font-size="13" font-weight="bold" text-anchor="middle">+</text>
-      <text x="48" y="107" fill="var(--accent)" font-size="13" font-weight="bold" text-anchor="middle">−</text>
-      <text x="16" y="99" fill="var(--text-title)" font-size="11" font-weight="bold" text-anchor="middle">Vg</text>
-      <!-- Malha superior/inferior -->
-      <line x1="48" y1="75" x2="48" y2="40" stroke="var(--text-main)" stroke-width="2"/>
-      <line x1="48" y1="40" x2="115" y2="40" stroke="var(--text-main)" stroke-width="2"/>
-      <line x1="48" y1="115" x2="48" y2="152" stroke="var(--text-main)" stroke-width="2"/>
-      <line x1="48" y1="152" x2="420" y2="152" stroke="var(--text-main)" stroke-width="2"/>
-      <!-- Chave Q1 -->
-      <circle cx="115" cy="40" r="3" fill="#f0883e"/>
-      <line x1="115" y1="40" x2="155" y2="22" stroke="#f0883e" stroke-width="2.4"/>
-      <circle cx="160" cy="40" r="3" fill="#f0883e"/>
-      <text x="137" y="16" fill="#f0883e" font-size="11" font-weight="bold" text-anchor="middle">Q1</text>
-      <text x="90" y="32" fill="#f0883e" font-size="10" text-anchor="middle">iQ1 →</text>
-      <!-- Nó Q1-D1-L -->
-      <line x1="160" y1="40" x2="225" y2="40" stroke="var(--text-main)" stroke-width="2"/>
-      <circle cx="190" cy="40" r="3.5" fill="var(--text-title)"/>
-      <!-- Diodo D1 (catodo em cima) -->
-      <line x1="190" y1="40" x2="190" y2="78" stroke="var(--text-main)" stroke-width="2"/>
-      <line x1="178" y1="78" x2="202" y2="78" stroke="#e3b341" stroke-width="2.2"/>
-      <polygon points="190,78 178,104 202,104" fill="none" stroke="#e3b341" stroke-width="2"/>
-      <line x1="190" y1="104" x2="190" y2="152" stroke="var(--text-main)" stroke-width="2"/>
-      <text x="166" y="96" fill="#e3b341" font-size="11" font-weight="bold" text-anchor="end">D1</text>
-      <text x="206" y="124" fill="#e3b341" font-size="10">↑ iD1</text>
-      <!-- Indutor L -->
-      <path d="M225,40 Q235,20 245,40 Q255,20 265,40 Q275,20 285,40 Q295,20 305,40" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
-      <text x="265" y="18" fill="#58a6ff" font-size="11" font-weight="bold" text-anchor="middle">L</text>
-      <text x="265" y="56" fill="#58a6ff" font-size="10" text-anchor="middle">iL →</text>
-      <line x1="305" y1="40" x2="420" y2="40" stroke="var(--text-main)" stroke-width="2"/>
-      <!-- Capacitor C -->
-      <circle cx="345" cy="40" r="3.5" fill="var(--text-title)"/>
-      <line x1="345" y1="40" x2="345" y2="86" stroke="var(--text-main)" stroke-width="2"/>
-      <line x1="330" y1="86" x2="360" y2="86" stroke="#a371f7" stroke-width="2.4"/>
-      <line x1="330" y1="98" x2="360" y2="98" stroke="#a371f7" stroke-width="2.4"/>
-      <line x1="345" y1="98" x2="345" y2="152" stroke="var(--text-main)" stroke-width="2"/>
-      <text x="323" y="96" fill="#a371f7" font-size="11" font-weight="bold" text-anchor="end">C</text>
-      <text x="352" y="70" fill="#a371f7" font-size="10">↓ iC</text>
-      <!-- Carga Ro -->
-      <line x1="420" y1="40" x2="420" y2="66" stroke="var(--text-main)" stroke-width="2"/>
-      <polyline points="420,66 412,72 428,80 412,88 428,96 412,104 428,112 420,118" fill="none" stroke="#2ea043" stroke-width="2"/>
-      <line x1="420" y1="118" x2="420" y2="152" stroke="var(--text-main)" stroke-width="2"/>
-      <text x="444" y="96" fill="#2ea043" font-size="11" font-weight="bold">Ro</text>
-      <text x="430" y="60" fill="#2ea043" font-size="10">↓ Io</text>
-      <!-- Polaridade Vo -->
-      <text x="470" y="55" fill="var(--text-title)" font-size="12" font-weight="bold">+</text>
-      <text x="470" y="98" fill="var(--text-title)" font-size="11" font-weight="bold">Vo</text>
-      <text x="470" y="142" fill="var(--text-title)" font-size="12" font-weight="bold">−</text>
-    </svg>
+    <div class="flyback-interactive-wrap" data-fb-widget
+         data-status-on="1ª Etapa (Q1 FECHADA): D1 bloqueado • Fonte Vg alimenta a carga e carrega L (iL sobe, vL = Vg − Vo)."
+         data-status-off="2ª Etapa (Q1 ABERTA): Fonte isolada • D1 conduz em roda livre e L descarrega na carga (iL desce, vL = −Vo).">
+      <div class="flyback-controls">
+        <button type="button" class="btn-fb-state active-on" data-fb-btn="on" onclick="setEstadoChaveFlyback(this, 'on')">&#9679; Q1 Fechada (ton)</button>
+        <button type="button" class="btn-fb-state" data-fb-btn="off" onclick="setEstadoChaveFlyback(this, 'off')">&#9675; Q1 Aberta (toff)</button>
+        <button type="button" class="btn-fb-state" data-fb-btn="auto" onclick="toggleAnimacaoFlyback(this)">&#9654; Animar Ciclo</button>
+      </div>
+      <svg viewBox="0 0 500 192" class="study-svg fb-svg" data-state="on" role="img" aria-label="Circuito Interativo do Conversor Buck">
+        <!-- Fonte Vg (apaga em toff) -->
+        <g class="fb-dim-when-off">
+          <circle cx="48" cy="95" r="20" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <text x="48" y="90" fill="var(--accent)" font-size="13" font-weight="bold" text-anchor="middle">+</text>
+          <text x="48" y="107" fill="var(--accent)" font-size="13" font-weight="bold" text-anchor="middle">−</text>
+          <text x="16" y="99" fill="var(--text-title)" font-size="11" font-weight="bold" text-anchor="middle">Vg</text>
+          <line x1="48" y1="75" x2="48" y2="40" stroke="var(--text-main)" stroke-width="2"/>
+          <line x1="48" y1="40" x2="115" y2="40" stroke="var(--text-main)" stroke-width="2"/>
+          <line x1="48" y1="115" x2="48" y2="152" stroke="var(--text-main)" stroke-width="2"/>
+          <line x1="48" y1="152" x2="190" y2="152" stroke="var(--text-main)" stroke-width="2"/>
+        </g>
+
+        <!-- Malha principal direita -->
+        <line x1="160" y1="40" x2="225" y2="40" stroke="var(--text-main)" stroke-width="2"/>
+        <line x1="305" y1="40" x2="420" y2="40" stroke="var(--text-main)" stroke-width="2"/>
+        <line x1="190" y1="152" x2="420" y2="152" stroke="var(--text-main)" stroke-width="2"/>
+        <circle cx="190" cy="40" r="3.5" fill="var(--text-title)"/>
+        <circle cx="190" cy="152" r="3" fill="var(--text-title)"/>
+
+        <!-- Fluxo animado Q1 FECHADA (ton): Vg -> Q1 -> L -> C||Ro -> Vg -->
+        <g class="fb-on-only">
+          <path d="M48,75 L48,40 L225,40" fill="none" stroke="#10b981" stroke-width="3.2" class="fb-flow"/>
+          <path d="M305,40 L420,40 L420,66" fill="none" stroke="#10b981" stroke-width="3.2" class="fb-flow"/>
+          <path d="M420,118 L420,152 L48,152 L48,115" fill="none" stroke="#10b981" stroke-width="3.2" class="fb-flow"/>
+          <text x="86" y="30" fill="#10b981" font-size="10" font-weight="bold" text-anchor="middle">iQ1 = iL &rarr;</text>
+        </g>
+
+        <!-- Fluxo animado Q1 ABERTA (toff): L -> C||Ro -> D1 (roda livre) -> L -->
+        <g class="fb-off-only">
+          <path d="M305,40 L420,40 L420,66" fill="none" stroke="#f59e0b" stroke-width="3.2" class="fb-flow"/>
+          <path d="M420,118 L420,152 L190,152 L190,40 L225,40" fill="none" stroke="#f59e0b" stroke-width="3.2" class="fb-flow"/>
+        </g>
+
+        <!-- Chave Q1 clicável -->
+        <g class="fb-q1-hitbox" onclick="setEstadoChaveFlyback(this, 'toggle')" title="Clique para abrir ou fechar Q1">
+          <rect x="108" y="16" width="60" height="36" fill="transparent"/>
+          <line x1="115" y1="40" x2="160" y2="40" stroke="#10b981" stroke-width="3.2" class="fb-on-only"/>
+          <line x1="115" y1="40" x2="155" y2="21" stroke="#f59e0b" stroke-width="2.6" class="fb-off-only"/>
+          <circle cx="115" cy="40" r="3.2" fill="#f0883e"/>
+          <circle cx="160" cy="40" r="3.2" fill="#f0883e"/>
+          <text x="137" y="14" fill="#f0883e" font-size="11" font-weight="bold" text-anchor="middle">Q1</text>
+        </g>
+
+        <!-- Diodo D1 (catodo em cima, apaga em ton) -->
+        <g class="fb-dim-when-on">
+          <line x1="190" y1="40" x2="190" y2="78" stroke="var(--text-main)" stroke-width="2"/>
+          <line x1="178" y1="78" x2="202" y2="78" stroke="#e3b341" stroke-width="2.4"/>
+          <polygon points="190,78 178,104 202,104" fill="none" stroke="#e3b341" stroke-width="2.2"/>
+          <line x1="190" y1="104" x2="190" y2="152" stroke="var(--text-main)" stroke-width="2"/>
+          <text x="168" y="96" fill="#e3b341" font-size="11" font-weight="bold" text-anchor="end">D1</text>
+        </g>
+        <text x="206" y="102" fill="#f85149" font-size="9.5" font-weight="bold" class="fb-on-only">D1 bloqueado</text>
+        <text x="206" y="102" fill="#10b981" font-size="9.5" font-weight="bold" class="fb-off-only">&uarr; iD1 (conduz)</text>
+
+        <!-- Indutor L -->
+        <path d="M225,40 Q235,20 245,40 Q255,20 265,40 Q275,20 285,40 Q295,20 305,40" fill="none" stroke="#58a6ff" stroke-width="2.5"/>
+        <text x="265" y="18" fill="#58a6ff" font-size="11" font-weight="bold" text-anchor="middle">L</text>
+        <text x="265" y="56" fill="#58a6ff" font-size="10" font-weight="bold" text-anchor="middle">iL &rarr;</text>
+
+        <!-- Capacitor C -->
+        <circle cx="345" cy="40" r="3.5" fill="var(--text-title)"/>
+        <circle cx="345" cy="152" r="3" fill="var(--text-title)"/>
+        <line x1="345" y1="40" x2="345" y2="86" stroke="var(--text-main)" stroke-width="2"/>
+        <line x1="330" y1="86" x2="360" y2="86" stroke="#a371f7" stroke-width="2.4"/>
+        <line x1="330" y1="98" x2="360" y2="98" stroke="#a371f7" stroke-width="2.4"/>
+        <line x1="345" y1="98" x2="345" y2="152" stroke="var(--text-main)" stroke-width="2"/>
+        <text x="323" y="96" fill="#a371f7" font-size="11" font-weight="bold" text-anchor="end">C</text>
+
+        <!-- Carga Ro -->
+        <line x1="420" y1="40" x2="420" y2="66" stroke="var(--text-main)" stroke-width="2"/>
+        <polyline points="420,66 412,72 428,80 412,88 428,96 412,104 428,112 420,118" fill="none" stroke="#2ea043" stroke-width="2"/>
+        <line x1="420" y1="118" x2="420" y2="152" stroke="var(--text-main)" stroke-width="2"/>
+        <text x="444" y="96" fill="#2ea043" font-size="11" font-weight="bold">Ro</text>
+        <text x="470" y="55" fill="#2ea043" font-size="12" font-weight="bold">+</text>
+        <text x="470" y="98" fill="var(--text-title)" font-size="11" font-weight="bold">Vo</text>
+        <text x="470" y="142" fill="#f85149" font-size="12" font-weight="bold">−</text>
+        <text x="250" y="182" fill="var(--text-muted)" font-size="9.5" font-weight="bold" text-anchor="middle">Dica: clique diretamente na chave Q1 ou use os botões acima</text>
+      </svg>
+      <div class="flyback-live-status state-on" data-fb-status>
+        1ª Etapa (Q1 FECHADA): D1 bloqueado • Fonte Vg alimenta a carga e carrega L (iL sobe, vL = Vg − Vo).
+      </div>
+    </div>
   `,
 
   buck_etapas: `
@@ -205,54 +245,97 @@ export const SVGS_LISTA1_P2 = {
   `,
 
   boost_circuito: `
-    <svg viewBox="0 0 500 185" class="study-svg" role="img" aria-label="Circuito do Conversor Boost">
-      <!-- Fonte Vg -->
-      <circle cx="48" cy="95" r="20" fill="none" stroke="var(--accent)" stroke-width="2"/>
-      <text x="48" y="90" fill="var(--accent)" font-size="13" font-weight="bold" text-anchor="middle">+</text>
-      <text x="48" y="107" fill="var(--accent)" font-size="13" font-weight="bold" text-anchor="middle">−</text>
-      <text x="16" y="99" fill="var(--text-title)" font-size="11" font-weight="bold" text-anchor="middle">Vg</text>
-      <line x1="48" y1="75" x2="48" y2="40" stroke="var(--text-main)" stroke-width="2"/>
-      <line x1="48" y1="40" x2="95" y2="40" stroke="var(--text-main)" stroke-width="2"/>
-      <line x1="48" y1="115" x2="48" y2="152" stroke="var(--text-main)" stroke-width="2"/>
-      <line x1="48" y1="152" x2="420" y2="152" stroke="var(--text-main)" stroke-width="2"/>
-      <!-- Indutor L na entrada -->
-      <path d="M95,40 Q105,20 115,40 Q125,20 135,40 Q145,20 155,40 Q165,20 175,40" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
-      <text x="135" y="18" fill="#58a6ff" font-size="11" font-weight="bold" text-anchor="middle">L</text>
-      <text x="135" y="56" fill="#58a6ff" font-size="10" text-anchor="middle">iL = ig →</text>
-      <line x1="175" y1="40" x2="235" y2="40" stroke="var(--text-main)" stroke-width="2"/>
-      <!-- Chave Q1 para terra -->
-      <circle cx="205" cy="40" r="3.5" fill="var(--text-title)"/>
-      <line x1="205" y1="40" x2="205" y2="75" stroke="var(--text-main)" stroke-width="2"/>
-      <circle cx="205" cy="75" r="3" fill="#f0883e"/>
-      <line x1="205" y1="75" x2="188" y2="112" stroke="#f0883e" stroke-width="2.4"/>
-      <circle cx="205" cy="115" r="3" fill="#f0883e"/>
-      <line x1="205" y1="115" x2="205" y2="152" stroke="var(--text-main)" stroke-width="2"/>
-      <text x="180" y="98" fill="#f0883e" font-size="11" font-weight="bold" text-anchor="end">Q1</text>
-      <text x="215" y="100" fill="#f0883e" font-size="10">↓ iQ1</text>
-      <!-- Diodo D1 em série -->
-      <polygon points="235,28 235,52 262,40" fill="none" stroke="#e3b341" stroke-width="2.2"/>
-      <line x1="262" y1="28" x2="262" y2="52" stroke="#e3b341" stroke-width="2.2"/>
-      <text x="248" y="18" fill="#e3b341" font-size="11" font-weight="bold" text-anchor="middle">D1</text>
-      <text x="292" y="32" fill="#e3b341" font-size="10" text-anchor="middle">iD1 →</text>
-      <line x1="262" y1="40" x2="420" y2="40" stroke="var(--text-main)" stroke-width="2"/>
-      <!-- Capacitor C -->
-      <circle cx="345" cy="40" r="3.5" fill="var(--text-title)"/>
-      <line x1="345" y1="40" x2="345" y2="86" stroke="var(--text-main)" stroke-width="2"/>
-      <line x1="330" y1="86" x2="360" y2="86" stroke="#a371f7" stroke-width="2.4"/>
-      <line x1="330" y1="98" x2="360" y2="98" stroke="#a371f7" stroke-width="2.4"/>
-      <line x1="345" y1="98" x2="345" y2="152" stroke="var(--text-main)" stroke-width="2"/>
-      <text x="323" y="96" fill="#a371f7" font-size="11" font-weight="bold" text-anchor="end">C</text>
-      <text x="352" y="70" fill="#a371f7" font-size="10">↓ iC</text>
-      <!-- Carga Ro -->
-      <line x1="420" y1="40" x2="420" y2="66" stroke="var(--text-main)" stroke-width="2"/>
-      <polyline points="420,66 412,72 428,80 412,88 428,96 412,104 428,112 420,118" fill="none" stroke="#2ea043" stroke-width="2"/>
-      <line x1="420" y1="118" x2="420" y2="152" stroke="var(--text-main)" stroke-width="2"/>
-      <text x="444" y="96" fill="#2ea043" font-size="11" font-weight="bold">Ro</text>
-      <text x="430" y="60" fill="#2ea043" font-size="10">↓ Io</text>
-      <text x="470" y="55" fill="var(--text-title)" font-size="12" font-weight="bold">+</text>
-      <text x="470" y="98" fill="var(--text-title)" font-size="11" font-weight="bold">Vo</text>
-      <text x="470" y="142" fill="var(--text-title)" font-size="12" font-weight="bold">−</text>
-    </svg>
+    <div class="flyback-interactive-wrap" data-fb-widget
+         data-status-on="1ª Etapa (Q1 FECHADA): D1 bloqueado • Fonte Vg carrega L (iL sobe, vL = Vg) • Capacitor C alimenta Ro sozinho."
+         data-status-off="2ª Etapa (Q1 ABERTA): D1 conduz • Vg + L transferem energia para C e Ro (Vo > Vg, iL desce, vL = Vg − Vo).">
+      <div class="flyback-controls">
+        <button type="button" class="btn-fb-state active-on" data-fb-btn="on" onclick="setEstadoChaveFlyback(this, 'on')">&#9679; Q1 Fechada (ton)</button>
+        <button type="button" class="btn-fb-state" data-fb-btn="off" onclick="setEstadoChaveFlyback(this, 'off')">&#9675; Q1 Aberta (toff)</button>
+        <button type="button" class="btn-fb-state" data-fb-btn="auto" onclick="toggleAnimacaoFlyback(this)">&#9654; Animar Ciclo</button>
+      </div>
+      <svg viewBox="0 0 500 192" class="study-svg fb-svg" data-state="on" role="img" aria-label="Circuito Interativo do Conversor Boost">
+        <!-- Fonte Vg -->
+        <circle cx="48" cy="95" r="20" fill="none" stroke="var(--accent)" stroke-width="2"/>
+        <text x="48" y="90" fill="var(--accent)" font-size="13" font-weight="bold" text-anchor="middle">+</text>
+        <text x="48" y="107" fill="var(--accent)" font-size="13" font-weight="bold" text-anchor="middle">−</text>
+        <text x="16" y="99" fill="var(--text-title)" font-size="11" font-weight="bold" text-anchor="middle">Vg</text>
+        <line x1="48" y1="75" x2="48" y2="40" stroke="var(--text-main)" stroke-width="2"/>
+        <line x1="48" y1="40" x2="95" y2="40" stroke="var(--text-main)" stroke-width="2"/>
+        <line x1="48" y1="115" x2="48" y2="152" stroke="var(--text-main)" stroke-width="2"/>
+        <line x1="48" y1="152" x2="420" y2="152" stroke="var(--text-main)" stroke-width="2"/>
+
+        <!-- Indutor L na entrada -->
+        <path d="M95,40 Q105,20 115,40 Q125,20 135,40 Q145,20 155,40 Q165,20 175,40" fill="none" stroke="#58a6ff" stroke-width="2.5"/>
+        <text x="135" y="18" fill="#58a6ff" font-size="11" font-weight="bold" text-anchor="middle">L</text>
+        <text x="135" y="56" fill="#58a6ff" font-size="10" font-weight="bold" text-anchor="middle">iL = ig &rarr;</text>
+        <line x1="175" y1="40" x2="235" y2="40" stroke="var(--text-main)" stroke-width="2"/>
+        <circle cx="205" cy="40" r="3.5" fill="var(--text-title)"/>
+        <circle cx="205" cy="152" r="3" fill="var(--text-title)"/>
+
+        <!-- Fluxo animado Q1 FECHADA (ton): Vg -> L -> Q1 -> Vg (verde) + C -> Ro (azul) -->
+        <g class="fb-on-only">
+          <path d="M48,75 L48,40 L95,40" fill="none" stroke="#10b981" stroke-width="3.2" class="fb-flow"/>
+          <path d="M175,40 L205,40 L205,152 L48,152 L48,115" fill="none" stroke="#10b981" stroke-width="3.2" class="fb-flow"/>
+          <path d="M345,84 L345,40 L420,40 L420,66" fill="none" stroke="#38bdf8" stroke-width="3" class="fb-flow"/>
+          <path d="M420,118 L420,152 L345,152 L345,100" fill="none" stroke="#38bdf8" stroke-width="3" class="fb-flow"/>
+          <text x="383" y="30" fill="#38bdf8" font-size="9.5" font-weight="bold" text-anchor="middle">C &rarr; Ro</text>
+        </g>
+
+        <!-- Fluxo animado Q1 ABERTA (toff): Vg -> L -> D1 -> C || Ro -> Vg (âmbar) -->
+        <g class="fb-off-only">
+          <path d="M48,75 L48,40 L95,40" fill="none" stroke="#f59e0b" stroke-width="3.2" class="fb-flow"/>
+          <path d="M175,40 L420,40 L420,66" fill="none" stroke="#f59e0b" stroke-width="3.2" class="fb-flow"/>
+          <path d="M420,118 L420,152 L48,152 L48,115" fill="none" stroke="#f59e0b" stroke-width="3.2" class="fb-flow"/>
+          <path d="M345,40 L345,84" fill="none" stroke="#38bdf8" stroke-width="2.5" class="fb-flow"/>
+          <path d="M345,100 L345,152" fill="none" stroke="#38bdf8" stroke-width="2.5" class="fb-flow"/>
+          <text x="383" y="30" fill="#f59e0b" font-size="9.5" font-weight="bold" text-anchor="middle">Recarrega C + Ro</text>
+        </g>
+
+        <!-- Chave Q1 clicável para o terra -->
+        <g class="fb-q1-hitbox" onclick="setEstadoChaveFlyback(this, 'toggle')" title="Clique para abrir ou fechar Q1">
+          <rect x="176" y="68" width="46" height="54" fill="transparent"/>
+          <line x1="205" y1="40" x2="205" y2="75" stroke="var(--text-main)" stroke-width="2"/>
+          <line x1="205" y1="115" x2="205" y2="152" stroke="var(--text-main)" stroke-width="2"/>
+          <line x1="205" y1="75" x2="205" y2="115" stroke="#10b981" stroke-width="3.2" class="fb-on-only"/>
+          <line x1="205" y1="75" x2="188" y2="112" stroke="#f59e0b" stroke-width="2.6" class="fb-off-only"/>
+          <circle cx="205" cy="75" r="3.2" fill="#f0883e"/>
+          <circle cx="205" cy="115" r="3.2" fill="#f0883e"/>
+          <text x="180" y="98" fill="#f0883e" font-size="11" font-weight="bold" text-anchor="end">Q1</text>
+        </g>
+
+        <!-- Diodo D1 em série (apaga em ton) -->
+        <g class="fb-dim-when-on">
+          <polygon points="235,28 235,52 262,40" fill="none" stroke="#e3b341" stroke-width="2.2"/>
+          <line x1="262" y1="28" x2="262" y2="52" stroke="#e3b341" stroke-width="2.4"/>
+          <line x1="262" y1="40" x2="345" y2="40" stroke="var(--text-main)" stroke-width="2"/>
+          <text x="248" y="18" fill="#e3b341" font-size="11" font-weight="bold" text-anchor="middle">D1</text>
+        </g>
+        <text x="260" y="66" fill="#f85149" font-size="9.5" font-weight="bold" text-anchor="middle" class="fb-on-only">D1 bloqueado</text>
+        <text x="260" y="66" fill="#10b981" font-size="9.5" font-weight="bold" text-anchor="middle" class="fb-off-only">D1 conduz &rarr;</text>
+
+        <!-- Saída C || Ro -->
+        <line x1="345" y1="40" x2="420" y2="40" stroke="var(--text-main)" stroke-width="2"/>
+        <circle cx="345" cy="40" r="3.5" fill="var(--text-title)"/>
+        <circle cx="345" cy="152" r="3" fill="var(--text-title)"/>
+        <line x1="345" y1="40" x2="345" y2="86" stroke="var(--text-main)" stroke-width="2"/>
+        <line x1="330" y1="86" x2="360" y2="86" stroke="#a371f7" stroke-width="2.4"/>
+        <line x1="330" y1="98" x2="360" y2="98" stroke="#a371f7" stroke-width="2.4"/>
+        <line x1="345" y1="98" x2="345" y2="152" stroke="var(--text-main)" stroke-width="2"/>
+        <text x="323" y="96" fill="#a371f7" font-size="11" font-weight="bold" text-anchor="end">C</text>
+
+        <line x1="420" y1="40" x2="420" y2="66" stroke="var(--text-main)" stroke-width="2"/>
+        <polyline points="420,66 412,72 428,80 412,88 428,96 412,104 428,112 420,118" fill="none" stroke="#2ea043" stroke-width="2"/>
+        <line x1="420" y1="118" x2="420" y2="152" stroke="var(--text-main)" stroke-width="2"/>
+        <text x="444" y="96" fill="#2ea043" font-size="11" font-weight="bold">Ro</text>
+        <text x="470" y="55" fill="#2ea043" font-size="12" font-weight="bold">+</text>
+        <text x="470" y="98" fill="var(--text-title)" font-size="11" font-weight="bold">Vo</text>
+        <text x="470" y="142" fill="#f85149" font-size="12" font-weight="bold">−</text>
+        <text x="250" y="182" fill="var(--text-muted)" font-size="9.5" font-weight="bold" text-anchor="middle">Dica: clique diretamente na chave Q1 ou use os botões acima</text>
+      </svg>
+      <div class="flyback-live-status state-on" data-fb-status>
+        1ª Etapa (Q1 FECHADA): D1 bloqueado • Fonte Vg carrega L (iL sobe, vL = Vg) • Capacitor C alimenta Ro sozinho.
+      </div>
+    </div>
   `,
 
   boost_etapas: `
@@ -334,55 +417,101 @@ export const SVGS_LISTA1_P2 = {
   `,
 
   buckboost_circuito: `
-    <svg viewBox="0 0 500 185" class="study-svg" role="img" aria-label="Circuito do Conversor Buck-Boost">
-      <!-- Fonte Vg -->
-      <circle cx="48" cy="95" r="20" fill="none" stroke="var(--accent)" stroke-width="2"/>
-      <text x="48" y="90" fill="var(--accent)" font-size="13" font-weight="bold" text-anchor="middle">+</text>
-      <text x="48" y="107" fill="var(--accent)" font-size="13" font-weight="bold" text-anchor="middle">−</text>
-      <text x="16" y="99" fill="var(--text-title)" font-size="11" font-weight="bold" text-anchor="middle">Vg</text>
-      <line x1="48" y1="75" x2="48" y2="40" stroke="var(--text-main)" stroke-width="2"/>
-      <line x1="48" y1="40" x2="108" y2="40" stroke="var(--text-main)" stroke-width="2"/>
-      <line x1="48" y1="115" x2="48" y2="152" stroke="var(--text-main)" stroke-width="2"/>
-      <line x1="48" y1="152" x2="420" y2="152" stroke="var(--text-main)" stroke-width="2"/>
-      <!-- Chave Q1 -->
-      <circle cx="108" cy="40" r="3" fill="#f0883e"/>
-      <line x1="108" y1="40" x2="148" y2="22" stroke="#f0883e" stroke-width="2.4"/>
-      <circle cx="152" cy="40" r="3" fill="#f0883e"/>
-      <text x="130" y="16" fill="#f0883e" font-size="11" font-weight="bold" text-anchor="middle">Q1</text>
-      <text x="82" y="32" fill="#f0883e" font-size="10" text-anchor="middle">iQ1 →</text>
-      <line x1="152" y1="40" x2="232" y2="40" stroke="var(--text-main)" stroke-width="2"/>
-      <!-- Indutor L em derivação para terra -->
-      <circle cx="192" cy="40" r="3.5" fill="var(--text-title)"/>
-      <line x1="192" y1="40" x2="192" y2="62" stroke="var(--text-main)" stroke-width="2"/>
-      <path d="M192,62 Q210,70 192,78 Q210,86 192,94 Q210,102 192,110 Q210,118 192,126" fill="none" stroke="#58a6ff" stroke-width="2.4"/>
-      <line x1="192" y1="126" x2="192" y2="152" stroke="var(--text-main)" stroke-width="2"/>
-      <text x="174" y="98" fill="#58a6ff" font-size="11" font-weight="bold" text-anchor="end">L</text>
-      <text x="212" y="98" fill="#58a6ff" font-size="10">↓ iL</text>
-      <!-- Diodo D1 apontando para a esquerda -->
-      <line x1="232" y1="28" x2="232" y2="52" stroke="#e3b341" stroke-width="2.2"/>
-      <polygon points="232,40 260,28 260,52" fill="none" stroke="#e3b341" stroke-width="2.2"/>
-      <text x="246" y="18" fill="#e3b341" font-size="11" font-weight="bold" text-anchor="middle">D1</text>
-      <text x="292" y="32" fill="#e3b341" font-size="10" text-anchor="middle">← iD1</text>
-      <line x1="260" y1="40" x2="420" y2="40" stroke="var(--text-main)" stroke-width="2"/>
-      <!-- Capacitor C -->
-      <circle cx="345" cy="40" r="3.5" fill="var(--text-title)"/>
-      <line x1="345" y1="40" x2="345" y2="86" stroke="var(--text-main)" stroke-width="2"/>
-      <line x1="330" y1="86" x2="360" y2="86" stroke="#a371f7" stroke-width="2.4"/>
-      <line x1="330" y1="98" x2="360" y2="98" stroke="#a371f7" stroke-width="2.4"/>
-      <line x1="345" y1="98" x2="345" y2="152" stroke="var(--text-main)" stroke-width="2"/>
-      <text x="323" y="96" fill="#a371f7" font-size="11" font-weight="bold" text-anchor="end">C</text>
-      <text x="352" y="72" fill="#a371f7" font-size="10">↑ iC</text>
-      <!-- Carga Ro -->
-      <line x1="420" y1="40" x2="420" y2="66" stroke="var(--text-main)" stroke-width="2"/>
-      <polyline points="420,66 412,72 428,80 412,88 428,96 412,104 428,112 420,118" fill="none" stroke="#2ea043" stroke-width="2"/>
-      <line x1="420" y1="118" x2="420" y2="152" stroke="var(--text-main)" stroke-width="2"/>
-      <text x="444" y="96" fill="#2ea043" font-size="11" font-weight="bold">Ro</text>
-      <text x="430" y="60" fill="#2ea043" font-size="10">↑ Io</text>
-      <!-- Polaridade invertida Vo -->
-      <text x="472" y="55" fill="#f85149" font-size="12" font-weight="bold">−</text>
-      <text x="472" y="98" fill="var(--text-title)" font-size="11" font-weight="bold">|Vo|</text>
-      <text x="472" y="142" fill="#2ea043" font-size="12" font-weight="bold">+</text>
-    </svg>
+    <div class="flyback-interactive-wrap" data-fb-widget
+         data-status-on="1ª Etapa (Q1 FECHADA): D1 bloqueado • Fonte Vg carrega só o indutor L (iL sobe) • Capacitor C alimenta Ro sozinho."
+         data-status-off="2ª Etapa (Q1 ABERTA): Fonte isolada • L descarrega por D1 entrando pelo terminal inferior da carga (polaridade invertida).">
+      <div class="flyback-controls">
+        <button type="button" class="btn-fb-state active-on" data-fb-btn="on" onclick="setEstadoChaveFlyback(this, 'on')">&#9679; Q1 Fechada (ton)</button>
+        <button type="button" class="btn-fb-state" data-fb-btn="off" onclick="setEstadoChaveFlyback(this, 'off')">&#9675; Q1 Aberta (toff)</button>
+        <button type="button" class="btn-fb-state" data-fb-btn="auto" onclick="toggleAnimacaoFlyback(this)">&#9654; Animar Ciclo</button>
+      </div>
+      <svg viewBox="0 0 500 192" class="study-svg fb-svg" data-state="on" role="img" aria-label="Circuito Interativo do Conversor Buck-Boost">
+        <!-- Fonte Vg (apaga em toff) -->
+        <g class="fb-dim-when-off">
+          <circle cx="48" cy="95" r="20" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <text x="48" y="90" fill="var(--accent)" font-size="13" font-weight="bold" text-anchor="middle">+</text>
+          <text x="48" y="107" fill="var(--accent)" font-size="13" font-weight="bold" text-anchor="middle">−</text>
+          <text x="16" y="99" fill="var(--text-title)" font-size="11" font-weight="bold" text-anchor="middle">Vg</text>
+          <line x1="48" y1="75" x2="48" y2="40" stroke="var(--text-main)" stroke-width="2"/>
+          <line x1="48" y1="40" x2="108" y2="40" stroke="var(--text-main)" stroke-width="2"/>
+          <line x1="48" y1="115" x2="48" y2="152" stroke="var(--text-main)" stroke-width="2"/>
+          <line x1="48" y1="152" x2="192" y2="152" stroke="var(--text-main)" stroke-width="2"/>
+        </g>
+
+        <!-- Conexões principais -->
+        <line x1="152" y1="40" x2="232" y2="40" stroke="var(--text-main)" stroke-width="2"/>
+        <line x1="192" y1="152" x2="420" y2="152" stroke="var(--text-main)" stroke-width="2"/>
+        <circle cx="192" cy="40" r="3.5" fill="var(--text-title)"/>
+        <circle cx="192" cy="152" r="3" fill="var(--text-title)"/>
+
+        <!-- Fluxo animado Q1 FECHADA (ton): Vg -> Q1 -> L -> Vg (verde) + C -> Ro (azul) -->
+        <g class="fb-on-only">
+          <path d="M48,75 L48,40 L192,40 L192,62" fill="none" stroke="#10b981" stroke-width="3.2" class="fb-flow"/>
+          <path d="M192,126 L192,152 L48,152 L48,115" fill="none" stroke="#10b981" stroke-width="3.2" class="fb-flow"/>
+          <path d="M345,100 L345,152 L420,152 L420,118" fill="none" stroke="#38bdf8" stroke-width="3" class="fb-flow"/>
+          <path d="M420,66 L420,40 L345,40 L345,84" fill="none" stroke="#38bdf8" stroke-width="3" class="fb-flow"/>
+          <text x="383" y="30" fill="#38bdf8" font-size="9.5" font-weight="bold" text-anchor="middle">C &rarr; Ro</text>
+        </g>
+
+        <!-- Fluxo animado Q1 ABERTA (toff): L (desce) -> base -> sobe em Ro e C -> D1 (esq) -> topo de L -->
+        <g class="fb-off-only">
+          <path d="M192,126 L192,152 L420,152 L420,118" fill="none" stroke="#f59e0b" stroke-width="3.2" class="fb-flow"/>
+          <path d="M420,66 L420,40 L192,40 L192,62" fill="none" stroke="#f59e0b" stroke-width="3.2" class="fb-flow"/>
+          <path d="M345,152 L345,100" fill="none" stroke="#38bdf8" stroke-width="2.5" class="fb-flow"/>
+          <path d="M345,84 L345,40" fill="none" stroke="#38bdf8" stroke-width="2.5" class="fb-flow"/>
+          <text x="383" y="30" fill="#f59e0b" font-size="9.5" font-weight="bold" text-anchor="middle">&larr; Polaridade invertida</text>
+        </g>
+
+        <!-- Chave Q1 clicável -->
+        <g class="fb-q1-hitbox" onclick="setEstadoChaveFlyback(this, 'toggle')" title="Clique para abrir ou fechar Q1">
+          <rect x="102" y="16" width="58" height="36" fill="transparent"/>
+          <line x1="108" y1="40" x2="152" y2="40" stroke="#10b981" stroke-width="3.2" class="fb-on-only"/>
+          <line x1="108" y1="40" x2="148" y2="21" stroke="#f59e0b" stroke-width="2.6" class="fb-off-only"/>
+          <circle cx="108" cy="40" r="3.2" fill="#f0883e"/>
+          <circle cx="152" cy="40" r="3.2" fill="#f0883e"/>
+          <text x="130" y="14" fill="#f0883e" font-size="11" font-weight="bold" text-anchor="middle">Q1</text>
+        </g>
+
+        <!-- Indutor L em derivação para o terra -->
+        <line x1="192" y1="40" x2="192" y2="62" stroke="var(--text-main)" stroke-width="2"/>
+        <path d="M192,62 Q210,70 192,78 Q210,86 192,94 Q210,102 192,110 Q210,118 192,126" fill="none" stroke="#58a6ff" stroke-width="2.5"/>
+        <line x1="192" y1="126" x2="192" y2="152" stroke="var(--text-main)" stroke-width="2"/>
+        <text x="174" y="98" fill="#58a6ff" font-size="11" font-weight="bold" text-anchor="end">L</text>
+        <text x="212" y="98" fill="#58a6ff" font-size="10" font-weight="bold">&darr; iL</text>
+
+        <!-- Diodo D1 apontando para a esquerda (apaga em ton) -->
+        <g class="fb-dim-when-on">
+          <line x1="232" y1="28" x2="232" y2="52" stroke="#e3b341" stroke-width="2.4"/>
+          <polygon points="232,40 260,28 260,52" fill="none" stroke="#e3b341" stroke-width="2.2"/>
+          <line x1="260" y1="40" x2="345" y2="40" stroke="var(--text-main)" stroke-width="2"/>
+          <text x="246" y="18" fill="#e3b341" font-size="11" font-weight="bold" text-anchor="middle">D1</text>
+        </g>
+        <text x="260" y="66" fill="#f85149" font-size="9.5" font-weight="bold" text-anchor="middle" class="fb-on-only">D1 bloqueado</text>
+        <text x="260" y="66" fill="#10b981" font-size="9.5" font-weight="bold" text-anchor="middle" class="fb-off-only">&larr; D1 conduz</text>
+
+        <!-- Saída C || Ro -->
+        <line x1="345" y1="40" x2="420" y2="40" stroke="var(--text-main)" stroke-width="2"/>
+        <circle cx="345" cy="40" r="3.5" fill="var(--text-title)"/>
+        <circle cx="345" cy="152" r="3" fill="var(--text-title)"/>
+        <line x1="345" y1="40" x2="345" y2="86" stroke="var(--text-main)" stroke-width="2"/>
+        <line x1="330" y1="86" x2="360" y2="86" stroke="#a371f7" stroke-width="2.4"/>
+        <line x1="330" y1="98" x2="360" y2="98" stroke="#a371f7" stroke-width="2.4"/>
+        <line x1="345" y1="98" x2="345" y2="152" stroke="var(--text-main)" stroke-width="2"/>
+        <text x="323" y="96" fill="#a371f7" font-size="11" font-weight="bold" text-anchor="end">C</text>
+
+        <line x1="420" y1="40" x2="420" y2="66" stroke="var(--text-main)" stroke-width="2"/>
+        <polyline points="420,66 412,72 428,80 412,88 428,96 412,104 428,112 420,118" fill="none" stroke="#2ea043" stroke-width="2"/>
+        <line x1="420" y1="118" x2="420" y2="152" stroke="var(--text-main)" stroke-width="2"/>
+        <text x="444" y="96" fill="#2ea043" font-size="11" font-weight="bold">Ro</text>
+        <text x="472" y="55" fill="#f85149" font-size="12" font-weight="bold">−</text>
+        <text x="472" y="98" fill="var(--text-title)" font-size="11" font-weight="bold">|Vo|</text>
+        <text x="472" y="142" fill="#2ea043" font-size="12" font-weight="bold">+</text>
+        <text x="250" y="182" fill="var(--text-muted)" font-size="9.5" font-weight="bold" text-anchor="middle">Dica: clique diretamente na chave Q1 ou use os botões acima</text>
+      </svg>
+      <div class="flyback-live-status state-on" data-fb-status>
+        1ª Etapa (Q1 FECHADA): D1 bloqueado • Fonte Vg carrega só o indutor L (iL sobe) • Capacitor C alimenta Ro sozinho.
+      </div>
+    </div>
   `,
 
   buckboost_etapas: `

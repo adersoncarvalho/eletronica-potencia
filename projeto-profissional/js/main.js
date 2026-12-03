@@ -49,7 +49,7 @@ import {
   togglePassoIndividualLista1P2,
   filtrarLista1P2,
   obterConfigSimulacaoLista1P2
-} from './lista1_p2.js?v=4.1';
+} from './lista1_p2.js?v=4.2';
 
 import {
   renderizarSlidesP2,
@@ -2458,8 +2458,15 @@ import {
 
     function atualizarEsquematico(topologiaId) {
       const container = document.getElementById("schematic-display");
-      if (topologiaId === "flyback_mcc" && SVGS_LISTA1_P2?.flyback_circuito) {
-        container.innerHTML = SVGS_LISTA1_P2.flyback_circuito;
+      const mapaInterativosDCDC = {
+        buck_mcc: SVGS_LISTA1_P2?.buck_circuito,
+        buck_mcd: SVGS_LISTA1_P2?.buck_circuito,
+        boost_mcc: SVGS_LISTA1_P2?.boost_circuito,
+        buck_boost_mcc: SVGS_LISTA1_P2?.buckboost_circuito,
+        flyback_mcc: SVGS_LISTA1_P2?.flyback_circuito
+      };
+      if (mapaInterativosDCDC[topologiaId]) {
+        container.innerHTML = mapaInterativosDCDC[topologiaId];
       } else if (esquematicosSVG[topologiaId]) {
         container.innerHTML = esquematicosSVG[topologiaId];
       } else {
@@ -3672,9 +3679,9 @@ function aplicarVisualChaveFlyback(wrap, estado) {
   if (statusEl) {
     statusEl.classList.toggle("state-on", estado === "on");
     statusEl.classList.toggle("state-off", estado === "off");
-    statusEl.textContent = estado === "on"
-      ? "1ª Etapa (Q1 FECHADA): VG carrega o indutor L (iL sobe) • Diodo D bloqueado • Capacitor C alimenta R sozinho."
-      : "2ª Etapa (Q1 ABERTA): Fonte isolada • L descarrega via N1 → N2 • Diodo D conduz recarregando C e alimentando R.";
+    const txtOn = wrap.dataset.statusOn || "1ª Etapa (Q1 FECHADA): VG carrega o indutor L (iL sobe) • Diodo D bloqueado • Capacitor C alimenta R sozinho.";
+    const txtOff = wrap.dataset.statusOff || "2ª Etapa (Q1 ABERTA): Fonte isolada • L descarrega via N1 → N2 • Diodo D conduz recarregando C e alimentando R.";
+    statusEl.textContent = estado === "on" ? txtOn : txtOff;
   }
 }
 
