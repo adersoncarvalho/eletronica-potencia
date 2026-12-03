@@ -277,6 +277,162 @@ export const SVGS_LISTA1_P2 = {
     </svg>
   `,
 
+  buck_onda_vl: `
+    <svg viewBox="0 0 540 128" class="study-svg" role="img" aria-label="Gráfico de vL(t) no Buck">
+      <!-- Eixos vL -->
+      <text x="12" y="22" fill="#58a6ff" font-size="11.5" font-weight="bold">vL(t)</text>
+      <line x1="60" y1="62" x2="515" y2="62" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="60" y1="14" x2="60" y2="104" stroke="var(--text-muted)" stroke-width="1.2"/>
+      <!-- Guias verticais -->
+      <line x1="180" y1="16" x2="180" y2="104" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <line x1="330" y1="16" x2="330" y2="104" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <line x1="450" y1="16" x2="450" y2="104" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <!-- Onda vL -->
+      <polyline points="60,26 180,26 180,92 330,92 330,26 450,26 450,92 512,92" fill="none" stroke="#58a6ff" stroke-width="2.6"/>
+      <!-- Níveis e rótulos -->
+      <text x="54" y="30" fill="#58a6ff" font-size="10" font-weight="bold" text-anchor="end">Vg−Vo</text>
+      <text x="54" y="65" fill="var(--text-muted)" font-size="10" text-anchor="end">0</text>
+      <text x="54" y="96" fill="#f85149" font-size="10" font-weight="bold" text-anchor="end">−Vo</text>
+      <text x="120" y="20" fill="#58a6ff" font-size="9" text-anchor="middle">Etapa 1 (+)</text>
+      <text x="255" y="103" fill="#f85149" font-size="9" text-anchor="middle">Etapa 2 (−)</text>
+      <!-- Eixo do tempo -->
+      <text x="60" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">0</text>
+      <text x="180" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">DT</text>
+      <text x="330" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T</text>
+      <text x="450" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T+DT</text>
+      <text x="515" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="end">t</text>
+    </svg>
+  `,
+
+  buck_onda_il: `
+    <svg viewBox="0 0 540 128" class="study-svg" role="img" aria-label="Gráfico de iL(t) no Buck">
+      <!-- Eixos iL -->
+      <text x="12" y="22" fill="#2ea043" font-size="11.5" font-weight="bold">iL(t)</text>
+      <line x1="60" y1="104" x2="515" y2="104" stroke="var(--text-muted)" stroke-width="1.2"/>
+      <line x1="60" y1="14" x2="60" y2="104" stroke="var(--text-muted)" stroke-width="1.2"/>
+      <!-- Linha média -->
+      <line x1="60" y1="54" x2="512" y2="54" stroke="#e3b341" stroke-width="1.3" stroke-dasharray="4,4"/>
+      <!-- Guias verticais -->
+      <line x1="180" y1="16" x2="180" y2="104" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <line x1="330" y1="16" x2="330" y2="104" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <line x1="450" y1="16" x2="450" y2="104" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <!-- Onda iL -->
+      <polyline points="60,78 180,30 330,78 450,30 512,55" fill="none" stroke="#2ea043" stroke-width="2.6"/>
+      <!-- Cota ΔiL -->
+      <line x1="194" y1="30" x2="194" y2="78" stroke="#58a6ff" stroke-width="1.4"/>
+      <line x1="190" y1="30" x2="198" y2="30" stroke="#58a6ff" stroke-width="1.4"/>
+      <line x1="190" y1="78" x2="198" y2="78" stroke="#58a6ff" stroke-width="1.4"/>
+      <text x="202" y="58" fill="#58a6ff" font-size="9.5" font-weight="bold">ΔiL</text>
+      <!-- Níveis -->
+      <text x="54" y="34" fill="#2ea043" font-size="9.5" font-weight="bold" text-anchor="end">ILmax</text>
+      <text x="54" y="58" fill="#e3b341" font-size="9.5" font-weight="bold" text-anchor="end">IL=Io</text>
+      <text x="54" y="82" fill="#2ea043" font-size="9.5" font-weight="bold" text-anchor="end">ILmin</text>
+      <text x="54" y="106" fill="var(--text-muted)" font-size="9.5" text-anchor="end">0</text>
+      <!-- Eixo do tempo -->
+      <text x="60" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">0</text>
+      <text x="180" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">DT</text>
+      <text x="330" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T</text>
+      <text x="450" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T+DT</text>
+      <text x="515" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="end">t</text>
+    </svg>
+  `,
+
+  boost_onda_vl: `
+    <svg viewBox="0 0 540 128" class="study-svg" role="img" aria-label="Gráfico de vL(t) no Boost">
+      <text x="12" y="22" fill="#58a6ff" font-size="11.5" font-weight="bold">vL(t)</text>
+      <line x1="62" y1="62" x2="515" y2="62" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="62" y1="14" x2="62" y2="104" stroke="var(--text-muted)" stroke-width="1.2"/>
+      <line x1="202" y1="16" x2="202" y2="104" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <line x1="332" y1="16" x2="332" y2="104" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <line x1="472" y1="16" x2="472" y2="104" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <polyline points="62,28 202,28 202,94 332,94 332,28 472,28 472,94 512,94" fill="none" stroke="#58a6ff" stroke-width="2.6"/>
+      <text x="56" y="32" fill="#58a6ff" font-size="10" font-weight="bold" text-anchor="end">+Vg</text>
+      <text x="56" y="65" fill="var(--text-muted)" font-size="10" text-anchor="end">0</text>
+      <text x="56" y="97" fill="#f85149" font-size="9.5" font-weight="bold" text-anchor="end">Vg−Vo</text>
+      <text x="132" y="21" fill="#58a6ff" font-size="9" text-anchor="middle">Etapa 1 (+)</text>
+      <text x="267" y="105" fill="#f85149" font-size="9" text-anchor="middle">Etapa 2 (−)</text>
+      <text x="62" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">0</text>
+      <text x="202" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">DT</text>
+      <text x="332" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T</text>
+      <text x="472" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T+DT</text>
+      <text x="515" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="end">t</text>
+    </svg>
+  `,
+
+  boost_onda_il: `
+    <svg viewBox="0 0 540 128" class="study-svg" role="img" aria-label="Gráfico de iL(t) no Boost">
+      <text x="12" y="22" fill="#2ea043" font-size="11.5" font-weight="bold">iL(t)</text>
+      <line x1="62" y1="104" x2="515" y2="104" stroke="var(--text-muted)" stroke-width="1.2"/>
+      <line x1="62" y1="14" x2="62" y2="104" stroke="var(--text-muted)" stroke-width="1.2"/>
+      <line x1="62" y1="54" x2="512" y2="54" stroke="#e3b341" stroke-width="1.3" stroke-dasharray="4,4"/>
+      <line x1="202" y1="16" x2="202" y2="104" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <line x1="332" y1="16" x2="332" y2="104" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <line x1="472" y1="16" x2="472" y2="104" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <polyline points="62,78 202,30 332,78 472,30 512,45" fill="none" stroke="#2ea043" stroke-width="2.6"/>
+      <line x1="216" y1="30" x2="216" y2="78" stroke="#58a6ff" stroke-width="1.4"/>
+      <line x1="212" y1="30" x2="220" y2="30" stroke="#58a6ff" stroke-width="1.4"/>
+      <line x1="212" y1="78" x2="220" y2="78" stroke="#58a6ff" stroke-width="1.4"/>
+      <text x="224" y="58" fill="#58a6ff" font-size="9.5" font-weight="bold">ΔiL</text>
+      <text x="56" y="34" fill="#2ea043" font-size="9.5" font-weight="bold" text-anchor="end">ILmax</text>
+      <text x="56" y="58" fill="#e3b341" font-size="9.5" font-weight="bold" text-anchor="end">IL=Ig</text>
+      <text x="56" y="82" fill="#2ea043" font-size="9.5" font-weight="bold" text-anchor="end">ILmin</text>
+      <text x="56" y="106" fill="var(--text-muted)" font-size="9.5" text-anchor="end">0</text>
+      <text x="62" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">0</text>
+      <text x="202" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">DT</text>
+      <text x="332" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T</text>
+      <text x="472" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T+DT</text>
+      <text x="515" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="end">t</text>
+    </svg>
+  `,
+
+  buckboost_onda_vl: `
+    <svg viewBox="0 0 540 128" class="study-svg" role="img" aria-label="Gráfico de vL(t) no Buck-Boost">
+      <text x="12" y="22" fill="#58a6ff" font-size="11.5" font-weight="bold">vL(t)</text>
+      <line x1="62" y1="62" x2="515" y2="62" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="3,3"/>
+      <line x1="62" y1="14" x2="62" y2="104" stroke="var(--text-muted)" stroke-width="1.2"/>
+      <line x1="202" y1="16" x2="202" y2="104" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <line x1="332" y1="16" x2="332" y2="104" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <line x1="472" y1="16" x2="472" y2="104" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <polyline points="62,28 202,28 202,94 332,94 332,28 472,28 472,94 512,94" fill="none" stroke="#58a6ff" stroke-width="2.6"/>
+      <text x="56" y="32" fill="#58a6ff" font-size="10" font-weight="bold" text-anchor="end">+Vg</text>
+      <text x="56" y="65" fill="var(--text-muted)" font-size="10" text-anchor="end">0</text>
+      <text x="56" y="97" fill="#f85149" font-size="9.5" font-weight="bold" text-anchor="end">−|Vo|</text>
+      <text x="132" y="21" fill="#58a6ff" font-size="9" text-anchor="middle">Etapa 1 (+)</text>
+      <text x="267" y="105" fill="#f85149" font-size="9" text-anchor="middle">Etapa 2 (−)</text>
+      <text x="62" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">0</text>
+      <text x="202" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">DT</text>
+      <text x="332" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T</text>
+      <text x="472" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T+DT</text>
+      <text x="515" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="end">t</text>
+    </svg>
+  `,
+
+  buckboost_onda_il: `
+    <svg viewBox="0 0 540 128" class="study-svg" role="img" aria-label="Gráfico de iL(t) no Buck-Boost">
+      <text x="10" y="22" fill="#2ea043" font-size="11.5" font-weight="bold">iL(t)</text>
+      <line x1="72" y1="104" x2="515" y2="104" stroke="var(--text-muted)" stroke-width="1.2"/>
+      <line x1="72" y1="14" x2="72" y2="104" stroke="var(--text-muted)" stroke-width="1.2"/>
+      <line x1="72" y1="54" x2="512" y2="54" stroke="#e3b341" stroke-width="1.3" stroke-dasharray="4,4"/>
+      <line x1="212" y1="16" x2="212" y2="104" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <line x1="342" y1="16" x2="342" y2="104" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <line x1="472" y1="16" x2="472" y2="104" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <polyline points="72,78 212,30 342,78 472,30 512,45" fill="none" stroke="#2ea043" stroke-width="2.6"/>
+      <line x1="226" y1="30" x2="226" y2="78" stroke="#58a6ff" stroke-width="1.4"/>
+      <line x1="222" y1="30" x2="230" y2="30" stroke="#58a6ff" stroke-width="1.4"/>
+      <line x1="222" y1="78" x2="230" y2="78" stroke="#58a6ff" stroke-width="1.4"/>
+      <text x="234" y="58" fill="#58a6ff" font-size="9.5" font-weight="bold">ΔiL</text>
+      <text x="66" y="34" fill="#2ea043" font-size="9.5" font-weight="bold" text-anchor="end">ILmax</text>
+      <text x="66" y="58" fill="#e3b341" font-size="9" font-weight="bold" text-anchor="end">IL=Ig+Io</text>
+      <text x="66" y="82" fill="#2ea043" font-size="9.5" font-weight="bold" text-anchor="end">ILmin</text>
+      <text x="66" y="106" fill="var(--text-muted)" font-size="9.5" text-anchor="end">0</text>
+      <text x="72" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">0</text>
+      <text x="212" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">DT</text>
+      <text x="342" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T</text>
+      <text x="472" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T+DT</text>
+      <text x="515" y="120" fill="var(--text-muted)" font-size="9.5" text-anchor="end">t</text>
+    </svg>
+  `,
+
   buck_ondas_cap: `
     <svg viewBox="0 0 540 250" class="study-svg" role="img" aria-label="Formas de onda iQ1, iD1, iC e vC no Buck">
       <!-- iQ1 e iD1 -->
@@ -1022,7 +1178,7 @@ const EXERCICIOS_LISTA1_P2 = [
       <div class="step-box">
         <div class="step-title">Item c) Gráfico de vL(t) indicando os níveis de tensão</div>
         <div class="step-desc"><p>A tensão no indutor alterna entre dois níveis constantes: \\(V_g - V_o > 0\\) durante \\(0 \\le t < DT\\) (Etapa 1) e \\(-V_o < 0\\) durante \\(DT \\le t < T\\) (Etapa 2).</p></div>
-        ${SVGS_LISTA1_P2.buck_ondas_vl_il}
+        ${SVGS_LISTA1_P2.buck_onda_vl}
       </div>
       <div class="step-box">
         <div class="step-title">Item d) Inclinação diL/dt em cada etapa</div>
@@ -1032,7 +1188,9 @@ const EXERCICIOS_LISTA1_P2 = [
       </div>
       <div class="step-box">
         <div class="step-title">Item e) Gráfico de iL(t) e dedução de ΔiL</div>
-        <div class="step-desc"><p>No gráfico acima, \\(i_L(t)\\) tem formato triangular em torno de \\(I_L\\), subindo de \\(I_{L,\\text{mín}}\\) até \\(I_{L,\\text{máx}}\\) na Etapa 1 (\\(\\Delta t = DT\\)) e descendo de volta na Etapa 2. Substituindo na equação do indutor na Etapa 1:</p></div>
+        <div class="step-desc"><p>Em MCC, \\(i_L(t)\\) tem formato triangular sempre positivo em torno de \\(I_L\\), subindo de \\(I_{L,\\text{mín}}\\) até \\(I_{L,\\text{máx}}\\) na Etapa 1 (\\(\\Delta t = DT\\)) e descendo de volta na Etapa 2:</p></div>
+        ${SVGS_LISTA1_P2.buck_onda_il}
+        <div class="step-desc"><p>Substituindo na equação do indutor na Etapa 1:</p></div>
         <div class="math-block">\\[ V_g - V_o = L\\frac{\\Delta i_L}{DT} \\implies \\Delta i_L = \\frac{(V_g - V_o)\\cdot DT}{L} \\]</div>
       </div>
       <div class="step-box">
@@ -1251,6 +1409,7 @@ const EXERCICIOS_LISTA1_P2 = [
       <div class="step-box">
         <div class="step-title">Item c) Gráfico de vL(t) indicando os níveis de tensão</div>
         <div class="step-desc"><p>A tensão \\(v_L(t)\\) é uma onda retangular que permanece no nível positivo \\(+V_g\\) durante \\(0 \\le t < DT\\) e no nível negativo \\(V_g - V_o\\) durante \\(DT \\le t < T\\).</p></div>
+        ${SVGS_LISTA1_P2.boost_onda_vl}
       </div>
       <div class="step-box">
         <div class="step-title">Item d) Inclinação diL/dt em cada etapa</div>
@@ -1259,7 +1418,9 @@ const EXERCICIOS_LISTA1_P2 = [
       </div>
       <div class="step-box">
         <div class="step-title">Item e) Gráfico de iL(t) e dedução de ΔiL</div>
-        <div class="step-desc"><p>A corrente \\(i_L(t)\\) é triangular sempre positiva (MCC), subindo de \\(I_{L,\\text{mín}}\\) até \\(I_{L,\\text{máx}}\\) na Etapa 1 (\\(\\Delta t = DT\\)) e descendo na Etapa 2. Aplicando \\(v_L = L\\frac{\\Delta i_L}{\\Delta t}\\) na Etapa 1:</p></div>
+        <div class="step-desc"><p>A corrente \\(i_L(t)\\) é triangular sempre positiva (MCC), subindo de \\(I_{L,\\text{mín}}\\) até \\(I_{L,\\text{máx}}\\) na Etapa 1 (\\(\\Delta t = DT\\)) e descendo na Etapa 2:</p></div>
+        ${SVGS_LISTA1_P2.boost_onda_il}
+        <div class="step-desc"><p>Aplicando \\(v_L = L\\frac{\\Delta i_L}{\\Delta t}\\) na Etapa 1:</p></div>
         <div class="math-block">\\[ V_g = L\\frac{\\Delta i_L}{DT} \\implies \\Delta i_L = \\frac{V_g \\cdot DT}{L} \\]</div>
       </div>
       <div class="step-box">
@@ -1477,6 +1638,7 @@ const EXERCICIOS_LISTA1_P2 = [
       <div class="step-box">
         <div class="step-title">Item c) Gráfico de vL(t) indicando os níveis de tensão</div>
         <div class="step-desc"><p>A tensão \\(v_L(t)\\) é retangular, alternando entre \\(+V_g\\) durante \\(0 \\le t < DT\\) e \\(-|V_o|\\) durante \\(DT \\le t < T\\).</p></div>
+        ${SVGS_LISTA1_P2.buckboost_onda_vl}
       </div>
       <div class="step-box">
         <div class="step-title">Item d) Inclinação diL/dt em cada etapa</div>
@@ -1486,6 +1648,7 @@ const EXERCICIOS_LISTA1_P2 = [
       <div class="step-box">
         <div class="step-title">Item e) Gráfico de iL(t) e dedução de ΔiL</div>
         <div class="step-desc"><p>Em MCC, \\(i_L(t)\\) é triangular sempre positiva, crescendo de \\(I_{L,\\text{mín}}\\) até \\(I_{L,\\text{máx}}\\) na Etapa 1 (\\(\\Delta t = DT\\)):</p></div>
+        ${SVGS_LISTA1_P2.buckboost_onda_il}
         <div class="math-block">\\[ V_g = L\\frac{\\Delta i_L}{DT} \\implies \\Delta i_L = \\frac{V_g \\cdot DT}{L} \\]</div>
       </div>
       <div class="step-box">
