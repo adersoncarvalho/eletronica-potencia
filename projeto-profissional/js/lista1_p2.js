@@ -619,6 +619,15 @@ const EXERCICIOS_LISTA1_P2 = [
       </ul>
       ${SVGS_LISTA1_P2.fonte_linear}
     `,
+    memorial: `
+      <div class="study-memorial-grid">
+        <div class="study-memorial-item"><span class="mem-desc">Corrente na carga</span>\\( I_o = \\dfrac{V_o}{R} \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Potência na carga</span>\\( P_o = V_o \\cdot I_o \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Potência da fonte (\\(I_g \\approx I_o\\))</span>\\( P_g = V_g \\cdot I_g \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Queda e perda no TBJ</span>\\( V_{CE} = V_g - V_o \\quad\\Rightarrow\\quad P_T = V_{CE} \\cdot I_o = P_g - P_o \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Rendimento</span>\\( \\eta = \\dfrac{P_o}{P_g} = \\dfrac{V_o}{V_g} \\)</div>
+      </div>
+    `,
     resultado: `
       <div class="study-res-grid">
         <div><strong>a)</strong> Região <strong>Ativa (Linear)</strong></div>
@@ -787,6 +796,15 @@ const EXERCICIOS_LISTA1_P2 = [
         <li><strong>d)</strong> Calcule a capacitância \\(C\\).</li>
       </ul>
     `,
+    memorial: `
+      <div class="study-memorial-grid">
+        <div class="study-memorial-item"><span class="mem-desc">Razão cíclica (Buck MCC)</span>\\( D = \\dfrac{V_o}{V_g} \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Corrente e resistência de carga</span>\\( I_o = \\dfrac{P_o}{V_o} \\qquad R_o = \\dfrac{V_o}{I_o} = \\dfrac{V_o^2}{P_o} \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Corrente média e ondulação no indutor</span>\\( I_L = I_o \\qquad \\Delta i_L = (\\%\\Delta i_L) \\cdot I_L \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Indutância \\(L\\)</span>\\( L = \\dfrac{(V_g - V_o)\\cdot D}{f_s \\cdot \\Delta i_L} \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Ondulação de tensão e capacitância \\(C\\)</span>\\( \\Delta V_o = (\\%\\Delta V_o)\\cdot V_o \\qquad C = \\dfrac{\\Delta i_L}{8 \\cdot f_s \\cdot \\Delta V_o} \\)</div>
+      </div>
+    `,
     resultado: `
       <div class="study-res-grid">
         <div><strong>b)</strong> \\(D = 0{,}40\\;(40\\%)\\) | \\(I_o = 2{,}083\\text{ A}\\) | \\(R_o = 5{,}76\\,\\Omega\\)</div>
@@ -945,6 +963,15 @@ const EXERCICIOS_LISTA1_P2 = [
         <li><strong>c)</strong> Calcule a indutância \\(L\\).</li>
         <li><strong>d)</strong> Calcule a capacitância \\(C\\).</li>
       </ul>
+    `,
+    memorial: `
+      <div class="study-memorial-grid">
+        <div class="study-memorial-item"><span class="mem-desc">Ganho estático e razão cíclica (Boost MCC)</span>\\( \\dfrac{V_o}{V_g} = \\dfrac{1}{1 - D} \\;\\Rightarrow\\; D = 1 - \\dfrac{V_g}{V_o} \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Corrente e resistência de carga</span>\\( I_o = \\dfrac{P_o}{V_o} \\qquad R_o = \\dfrac{V_o}{I_o} \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Corrente média no indutor (\\(I_L = I_g\\))</span>\\( I_L = \\dfrac{I_o}{1 - D} = \\dfrac{P_o}{V_g} \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Ondulação de corrente e indutância \\(L\\)</span>\\( \\Delta i_L = (\\%\\Delta i_L)\\cdot I_L \\qquad L = \\dfrac{V_g \\cdot D}{f_s \\cdot \\Delta i_L} \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Ondulação de tensão e capacitância \\(C\\)</span>\\( \\Delta V_o = (\\%\\Delta V_o)\\cdot V_o \\qquad C = \\dfrac{I_o \\cdot D}{f_s \\cdot \\Delta V_o} \\)</div>
+      </div>
     `,
     resultado: `
       <div class="study-res-grid">
@@ -1105,6 +1132,15 @@ const EXERCICIOS_LISTA1_P2 = [
         <li><strong>d)</strong> Calcule a capacitância \\(C\\).</li>
       </ul>
     `,
+    memorial: `
+      <div class="study-memorial-grid">
+        <div class="study-memorial-item"><span class="mem-desc">Ganho estático e razão cíclica (Buck-Boost MCC)</span>\\( \\dfrac{|V_o|}{V_g} = \\dfrac{D}{1 - D} \\;\\Rightarrow\\; D = \\dfrac{|V_o|}{V_g + |V_o|} \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Corrente e resistência de carga</span>\\( I_o = \\dfrac{P_o}{|V_o|} \\qquad R_o = \\dfrac{|V_o|}{I_o} \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Corrente média no indutor (método do professor)</span>\\( I_g = \\dfrac{P_o}{V_g} \\qquad I_L = I_g + I_o = \\dfrac{I_o}{1 - D} \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Ondulação de corrente e indutância \\(L\\)</span>\\( \\Delta i_L = (\\%\\Delta i_L)\\cdot I_L \\qquad L = \\dfrac{V_g \\cdot D}{f_s \\cdot \\Delta i_L} \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Ondulação de tensão e capacitância \\(C\\)</span>\\( \\Delta V_o = (\\%\\Delta V_o)\\cdot |V_o| \\qquad C = \\dfrac{I_o \\cdot D}{f_s \\cdot \\Delta V_o} \\)</div>
+      </div>
+    `,
     resultado: `
       <div class="study-res-grid">
         <div><strong>b)</strong> \\(D = 0{,}60\\;(60\\%)\\) | \\(I_o = 1{,}00\\text{ A}\\) | \\(R_o = 36\\,\\Omega\\) | \\(I_L = 2{,}50\\text{ A}\\) | <strong>Elevador</strong> (\\(D > 0{,}5\\))</div>
@@ -1173,6 +1209,13 @@ export function renderizarLista1P2() {
       ? `<button type="button" class="btn-study-sim" onclick="simularExercicioLista1P2(${ex.id})">Simular no Osciloscópio</button>`
       : "";
 
+    const memorialHTML = ex.memorial
+      ? `<div class="study-memorial-box">
+          <div class="study-memorial-label">Memorial de Equações (Fórmulas Necessárias — Slides / Quadro)</div>
+          ${ex.memorial}
+        </div>`
+      : "";
+
     return `
       <article class="card study-ex-card" data-ex-id="${ex.id}">
         <div class="study-ex-header">
@@ -1189,6 +1232,8 @@ export function renderizarLista1P2() {
         </div>
 
         <div class="study-enunciado">${ex.enunciado}</div>
+
+        ${memorialHTML}
 
         <div class="study-resultado-box">
           <div class="study-resultado-label">Gabarito / Resultado Final</div>

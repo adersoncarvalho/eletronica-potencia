@@ -47,7 +47,7 @@ import {
   togglePassoIndividualLista1P2,
   filtrarLista1P2,
   obterConfigSimulacaoLista1P2
-} from './lista1_p2.js?v=2.8';
+} from './lista1_p2.js?v=3.0';
 
 import {
   renderizarAulasSala,
@@ -55,7 +55,7 @@ import {
   togglePassoIndividualAulasSala,
   filtrarAulasSala,
   obterConfigSimulacaoAulasSala
-} from './aulas_sala.js?v=2.8';
+} from './aulas_sala.js?v=3.0';
 
     // Submodelos por categoria
     const topologiasPorCategoria = {
@@ -103,10 +103,10 @@ import {
         { id: "inversor_ponte_spwm_unipolar", nome: "Inversor Monofásico Ponte H com Modulação SPWM Unipolar (3 Níveis)", grupo: "Inversores com Modulação PWM/SPWM (Aula 8)" }
       ],
       conversores_cc_cc: [
-        { id: "buck_mcc", nome: "Conversor Buck em Condução Contínua (MCC) - Slide 29", grupo: "Conversor Buck (Aulas 9 e 10)" },
-        { id: "buck_mcd", nome: "Conversor Buck em Condução Descontínua (MCD)", grupo: "Conversor Buck (Aulas 9 e 10)" },
-        { id: "boost_mcc", nome: "Conversor Boost em Condução Contínua (MCC)", grupo: "Conversor Boost (Aula 10)" },
-        { id: "buck_boost_mcc", nome: "Conversor Buck-Boost em Condução Contínua (MCC)", grupo: "Conversor Buck-Boost (Aula 11)" }
+        { id: "buck_mcc", nome: "Conversor Buck em Condução Contínua (MCC) - Slide 29", grupo: "Conversor Buck — Abaixador (Aulas 9 e 10)" },
+        { id: "buck_mcd", nome: "Conversor Buck em Condução Descontínua (MCD)", grupo: "Conversor Buck — Abaixador (Aulas 9 e 10)" },
+        { id: "boost_mcc", nome: "Conversor Boost em Condução Contínua (MCC)", grupo: "Conversor Boost — Elevador (Aula 10)" },
+        { id: "buck_boost_mcc", nome: "Conversor Buck-Boost em Condução Contínua (MCC)", grupo: "Conversor Buck-Boost — Abaixador/Elevador Inversor (Aula 11)" }
       ],
       conversores_cc_cc_isolados: [
         { id: "flyback_mcc", nome: "Conversor Flyback em Condução Contínua (MCC)", grupo: "Conversor Flyback (CC-CC Isolado)" }

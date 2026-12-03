@@ -2,7 +2,7 @@
 // MÓDULO DE ESTUDO — AULAS EM SALA (QUADRO E CADERNO)
 // ============================================================================
 
-import { SVGS_LISTA1_P2 } from './lista1_p2.js?v=2.8';
+import { SVGS_LISTA1_P2 } from './lista1_p2.js?v=3.0';
 
 const ITENS_AULAS_SALA = [
   {
@@ -74,6 +74,15 @@ const ITENS_AULAS_SALA = [
         <li>Ondulações: \\(\\Delta i_L = 10\\%\\,I_L\\) e \\(\\Delta v_C = 0{,}5\\%\\,V_o\\)</li>
       </ul>
     `,
+    memorial: `
+      <div class="study-memorial-grid">
+        <div class="study-memorial-item"><span class="mem-desc">Razão cíclica (Buck-Boost MCC)</span>\\( \\dfrac{|V_o|}{V_G} = \\dfrac{D}{1 - D} \\;\\Rightarrow\\; D = \\dfrac{|V_o|}{V_G + |V_o|} \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Corrente e resistência de carga</span>\\( I_o = \\dfrac{P}{|V_o|} \\qquad R = \\dfrac{|V_o|}{I_o} \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Correntes da fonte e do indutor</span>\\( I_G = \\dfrac{P}{V_G} \\qquad I_L = I_G + I_o \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Ondulação de corrente e indutância \\(L\\)</span>\\( \\Delta i_L = (\\%\\Delta i_L)\\cdot I_L \\qquad L = \\dfrac{V_G \\cdot D}{f \\cdot \\Delta i_L} \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Ondulação de tensão e capacitância \\(C\\)</span>\\( \\Delta v_C = (\\%\\Delta v_C)\\cdot |V_o| \\qquad C = \\dfrac{I_o \\cdot D}{f \\cdot \\Delta v_C} \\)</div>
+      </div>
+    `,
     resultado: `
       <div class="study-res-grid">
         <div><strong>Razão cíclica e Carga:</strong> \\(D = 0{,}7692\\) <span style="color:var(--text-muted);">(quadro: 0,76)</span> | \\(I_o = 0{,}50\\text{ A}\\) | \\(R = 80\\,\\Omega\\)</div>
@@ -120,6 +129,15 @@ const ITENS_AULAS_SALA = [
         <li>Ondulação de corrente no indutor: \\(\\Delta i_L = 25\\%\\,I_o\\)</li>
         <li>Ondulação de tensão de saída: \\(\\Delta V_o = 1\\%\\,V_o\\)</li>
       </ul>
+    `,
+    memorial: `
+      <div class="study-memorial-grid">
+        <div class="study-memorial-item"><span class="mem-desc">Corrente, resistência e razão cíclica</span>\\( I_o = \\dfrac{P_o}{V_o} \\qquad R = \\dfrac{V_o}{I_o} \\qquad D = \\dfrac{V_o}{V_g} \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Ondulações especificadas</span>\\( \\Delta i_L = (\\%\\Delta i_L)\\cdot I_o \\qquad \\Delta V_o = (\\%\\Delta V_o)\\cdot V_o \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Limites de corrente no indutor</span>\\( I_{L,\\text{máx}} = I_o + \\dfrac{\\Delta i_L}{2} \\qquad I_{L,\\text{mín}} = I_o - \\dfrac{\\Delta i_L}{2} \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Indutância \\(L\\)</span>\\( L = \\dfrac{(V_g - V_o)\\cdot D}{f_s \\cdot \\Delta i_L} \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Capacitância \\(C\\)</span>\\( C = \\dfrac{\\Delta i_L}{8 \\cdot f_s \\cdot \\Delta V_o} \\)</div>
+      </div>
     `,
     resultado: `
       <div class="study-res-grid">
@@ -229,6 +247,16 @@ const ITENS_AULAS_SALA = [
       <p><strong>Dados do quadro:</strong> \\(V_G = 80\\text{ V}\\), \\(V_o = 12\\text{ V}\\), \\(R = 2\\,\\Omega\\), \\(D = 0{,}43\\), \\(f_s = 200\\text{ kHz}\\), \\(\\Delta V_C = 0{,}5\\%\\text{ de }V_o\\) e \\(\\Delta i_L = 10\\%\\text{ de }I_L\\).</p>
     `,
     simular: { categoria: "conversores_cc_cc_isolados", topologia: "flyback_mcc", vg: 80, vo: 12, r: 2, d: 0.43, fs: 200, dil: 10, dvo: 0.5 },
+    memorial: `
+      <div class="study-memorial-grid">
+        <div class="study-memorial-item"><span class="mem-desc">Corrente e potência na carga</span>\\( I_o = \\dfrac{V_o}{R} \\qquad P_o = V_o \\cdot I_o \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Relação de espiras (Flyback MCC)</span>\\( \\dfrac{V_o}{V_G} = \\dfrac{N_2}{N_1}\\cdot\\dfrac{D}{1-D} \\;\\Rightarrow\\; \\dfrac{N_1}{N_2} = \\dfrac{V_G}{V_o}\\cdot\\dfrac{D}{1-D} \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Correntes da fonte e magnetizante</span>\\( I_G = \\dfrac{P_o}{V_G} \\qquad I_L = \\dfrac{I_G}{D} \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Indutância magnetizante \\(L\\)</span>\\( \\Delta i_L = (\\%\\Delta i_L)\\cdot I_L \\qquad L = \\dfrac{V_G \\cdot D}{f_s \\cdot \\Delta i_L} \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Capacitância de saída \\(C\\)</span>\\( \\Delta V_C = (\\%\\Delta V_C)\\cdot V_o \\qquad C = \\dfrac{I_o \\cdot D}{f_s \\cdot \\Delta V_C} \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Verificação MCC e esforços</span>\\( L_{\\text{crít}} = \\left(\\dfrac{N_1}{N_2}\\right)^2 \\dfrac{(1-D)^2 R}{2 f_s} \\quad V_{Q1,\\text{máx}} = \\dfrac{V_G}{1-D} \\quad V_{D,\\text{máx}} = \\dfrac{V_o}{D} \\)</div>
+      </div>
+    `,
     resultado: `
       <div class="study-res-grid">
         <div><strong>Potência e Correntes:</strong> \\(I_o = 6\\text{ A}\\) | <strong>\\(P_o = 72\\text{ W}\\)</strong> | \\(I_G = 0{,}90\\text{ A}\\) | \\(I_L = 2{,}093\\text{ A}\\)</div>
@@ -302,6 +330,13 @@ export function renderizarAulasSala() {
       ? `<button type="button" class="btn-study-sim" onclick="simularExercicioAulasSala(${item.id})">Simular no Osciloscópio</button>`
       : "";
 
+    const memorialHTML = item.memorial
+      ? `<div class="study-memorial-box">
+          <div class="study-memorial-label">Memorial de Equações (Fórmulas Necessárias — Quadro / Caderno)</div>
+          ${item.memorial}
+        </div>`
+      : "";
+
     return `
       <article class="card study-ex-card" data-aula-id="${item.id}">
         <div class="study-ex-header">
@@ -318,6 +353,8 @@ export function renderizarAulasSala() {
         </div>
 
         <div class="study-enunciado">${item.enunciado}</div>
+
+        ${memorialHTML}
 
         <div class="study-resultado-box">
           <div class="study-resultado-label">Gabarito / Resultado Final</div>
