@@ -48,7 +48,7 @@ import {
   togglePassoIndividualLista1P2,
   filtrarLista1P2,
   obterConfigSimulacaoLista1P2
-} from './lista1_p2.js?v=3.5';
+} from './lista1_p2.js?v=3.6';
 
 import {
   renderizarSlidesP2,
@@ -72,7 +72,7 @@ import {
   togglePassoIndividualLista2P2,
   filtrarLista2P2,
   obterConfigSimulacaoLista2P2
-} from './lista2_p2.js?v=3.5';
+} from './lista2_p2.js?v=3.6';
 
 import {
   renderizarLista3P2,

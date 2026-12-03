@@ -30,8 +30,8 @@ const EXERCICIOS_LISTA2_P2 = [
       <div class="step-box">
         <div class="step-title">1. Origem Topológica e Isolamento Galvânico (Indutor Acoplado)</div>
         <div class="step-desc">
-          <p>O Flyback é derivado do conversor Buck-Boost, substituindo o indutor simples por um transformador de alta frequência com indutor acoplado de enrolamentos \\(N_1\\) e \\(N_2\\) com polaridades invertidas. Um transformador ideal apenas transfere potência sem armazenar energia e um indutor comum não oferece isolamento galvânico; por isso o Flyback usa um transformador com indutância magnetizante \\(L\\) e entreferro no núcleo de ferrite para armazenar energia sem saturar.</p>
-          <p>É muito utilizado em fontes chaveadas isoladas de baixa e média potência (10 W a 150 W), como carregadores de celular e notebook, drivers de LED, fontes auxiliares industriais e fontes de múltiplas saídas isoladas.</p>
+          <p>O conversor Flyback nasce diretamente do Buck-Boost quando trocamos o indutor simples por um transformador de alta frequência com indutor acoplado (enrolamentos \\(N_1\\) e \\(N_2\\) com pontos de polaridade invertidos). Na prática, um transformador ideal só repassa potência sem armazenar energia e um indutor comum não isola a entrada da saída; por isso o Flyback usa um núcleo de ferrite com entreferro, que funciona ao mesmo tempo como reservatório magnético (indutância magnetizante \\(L\\)) e barreira de isolamento galvânico.</p>
+          <p>Por ser simples, barato e isolado, ele é o padrão em fontes chaveadas de baixa e média potência (10 W a 150 W), como carregadores de celular e notebook, drivers de LED e fontes auxiliares com uma ou várias saídas isoladas.</p>
         </div>
       </div>
 
@@ -39,19 +39,19 @@ const EXERCICIOS_LISTA2_P2 = [
         <div class="step-title">2. Etapas de Operação em MCC e Balanço Volt-Segundo</div>
         ${SVGS_LISTA1_P2.flyback_etapas}
         <div class="step-desc">
-          <p>Na primeira etapa (\\(t_{\\text{on}} = D T_s\\)), com \\(Q_1\\) fechada, aplica-se \\(V_G\\) diretamente ao primário (\\(v_{L1} = V_G\\)). Pela inversão de polaridade dos enrolamentos, o diodo \\(D\\) fica reversamente polarizado, a corrente magnetizante \\(i_L\\) cresce linearmente armazenando energia no núcleo e o capacitor \\(C\\) sustenta a carga com \\(i_C = -I_o\\).</p>
-          <p>Na segunda etapa (\\(t_{\\text{off}} = (1 - D) T_s\\)), ao abrir \\(Q_1\\), a polaridade nos enrolamentos se inverte (efeito flyback), o diodo \\(D\\) conduz e reflete \\(V_o\\) ao primário (\\(v_{L1} = -\\frac{N_1}{N_2}V_o\\)), descarregando a energia armazenada no capacitor e na carga com \\(i_C = i_D - I_o\\). Aplicando o balanço volt-segundo no primário:</p>
+          <p>Na primeira etapa (\\(t_{\\text{on}} = D T_s\\)), a chave \\(Q_1\\) fecha e liga a fonte \\(V_G\\) diretamente no primário (\\(v_{L1} = V_G\\)). Como os enrolamentos têm polaridades invertidas, o diodo \\(D\\) fica reversamente polarizado e nada passa para o secundário nesse instante: a corrente magnetizante \\(i_L\\) cresce linearmente armazenando energia no núcleo enquanto o capacitor \\(C\\) sustenta a carga sozinho (\\(i_C = -I_o\\)).</p>
+          <p>Na segunda etapa (\\(t_{\\text{off}} = (1 - D) T_s\\)), ao abrir \\(Q_1\\), o campo magnético tenta manter a corrente circulando e inverte a polaridade nos enrolamentos (efeito flyback). O diodo \\(D\\) entra em condução, a energia do núcleo é transferida para o capacitor e para a carga (\\(i_C = i_D - I_o\\)) e a tensão de saída aparece refletida no primário como \\(v_{L1} = -\\frac{N_1}{N_2}V_o\\). Como a tensão média no primário em um ciclo precisa ser zero (balanço volt-segundo), chegamos ao ganho estático:</p>
         </div>
         <div class="math-block">\\[ \\overline{v_{L1}} = \\frac{V_G \\cdot D T_s - \\frac{N_1}{N_2} V_o (1 - D) T_s}{T_s} = 0 \\implies \\frac{V_o}{V_G} = \\frac{N_2}{N_1} \\cdot \\frac{D}{1 - D} \\]</div>
       </div>
 
       <div class="step-box">
         <div class="step-title">3. Dedução das Equações de Indutância (L), Capacitância (C) e Formas de Onda</div>
-        <div class="step-desc"><p>A indutância magnetizante \\(L\\) e a capacitância \\(C\\) são obtidas diretamente da primeira etapa (\\(dt = D T_s\\)):</p></div>
+        <div class="step-desc"><p>As equações de dimensionamento de \\(L\\) e \\(C\\) saem direto da primeira etapa (\\(dt = D T_s\\)), onde o primário recebe \\(V_G\\) e o capacitor descarrega com corrente constante \\(I_o\\):</p></div>
         <div class="math-block">\\[ V_G = L\\frac{\\Delta i_L}{D T_s} \\implies L = \\frac{V_G \\cdot D \\cdot T_s}{\\Delta i_L} = \\frac{V_G \\cdot D}{f_s \\cdot \\Delta i_L} \\]</div>
         <div class="math-block">\\[ I_o = C\\frac{\\Delta V_o}{D T_s} \\implies C = \\frac{I_o \\cdot D \\cdot T_s}{\\Delta V_o} = \\frac{I_o \\cdot D}{f_s \\cdot \\Delta V_o} \\]</div>
         <div class="step-desc">
-          <p>Em MCC, \\(v_{L1}\\) é retangular (\\(+V_G\\) em \\(t_{\\text{on}}\\) e \\(-\\frac{N_1}{N_2}V_o\\) em \\(t_{\\text{off}}\\)), \\(i_L\\) é triangular sempre positiva, \\(i_Q\\) acompanha \\(i_L\\) em \\(t_{\\text{on}}\\), \\(i_D\\) conduz \\(\\frac{N_1}{N_2}i_L\\) em \\(t_{\\text{off}}\\), \\(i_C\\) vale \\(-I_o\\) em \\(t_{\\text{on}}\\) e \\(i_D - I_o\\) em \\(t_{\\text{off}}\\), e \\(v_C\\) decresce em reta durante \\(t_{\\text{on}}\\) e recarrega em parábola côncava para baixo durante \\(t_{\\text{off}}\\).</p>
+          <p>Pela lógica física das duas etapas em MCC, \\(v_{L1}\\) alterna entre dois degraus (\\(+V_G\\) em \\(t_{\\text{on}}\\) e \\(-\\frac{N_1}{N_2}V_o\\) em \\(t_{\\text{off}}\\)), o que faz \\(i_L\\) subir e descer em formato triangular sempre acima de zero. A chave \\(Q_1\\) conduz essa corrente apenas em \\(t_{\\text{on}}\\) e o diodo \\(D\\) conduz a corrente refletida \\(\\frac{N_1}{N_2}i_L\\) apenas em \\(t_{\\text{off}}\\). No capacitor, \\(i_C = -I_o\\) constante em \\(t_{\\text{on}}\\) faz \\(v_C\\) cair em linha reta, enquanto \\(i_C = i_D - I_o\\) decrescente em \\(t_{\\text{off}}\\) faz \\(v_C\\) recarregar em parábola.</p>
         </div>
         ${SVGS_LISTA1_P2.flyback_formas_onda}
       </div>
@@ -59,8 +59,8 @@ const EXERCICIOS_LISTA2_P2 = [
       <div class="step-box">
         <div class="step-title">4. MCC vs MCD, Esforços nos Semicondutores e Snubber RCD</div>
         <div class="step-desc">
-          <p>O conversor opera em MCC quando \\(L \\ge L_{\\text{crít}} = (N_1/N_2)^2 (1-D)^2 R / (2 f_s)\\), apresentando menores picos de corrente e ondulação, mas com um zero no semiplano direito que dificulta o controle. Em MCD o núcleo desmagnetiza totalmente antes do fim do período, simplificando o controle e reduzindo o transformador, porém com maiores picos de corrente e perdas.</p>
-          <p>Quanto aos esforços de tensão, a chave \\(Q_1\\) bloqueia \\(V_{Q1,\\text{máx}} = V_G + (N_1/N_2)V_o = V_G/(1-D)\\) e o diodo \\(D\\) bloqueia \\(V_{D,\\text{máx}} = V_o + (N_2/N_1)V_G = V_o/D\\). Na prática, a indutância de dispersão \\(L_{lk}\\) do transformador provoca picos de sobretensão ao abrir \\(Q_1\\), exigindo um circuito grampeador RCD (snubber) em paralelo com o primário para proteger o MOSFET.</p>
+          <p>O Flyback trabalha em MCC quando \\(L \\ge L_{\\text{crít}} = (N_1/N_2)^2 (1-D)^2 R / (2 f_s)\\), o que reduz picos de corrente e perdas (bom para potências maiores), mas torna a malha de controle mais difícil por causa de um zero no semiplano direito. Em MCD, o núcleo descarrega completamente antes do fim do ciclo, facilitando o controle e diminuindo o transformador, porém aumentando os picos de corrente nos semicondutores.</p>
+          <p>Nos esforços de tensão, quando \\(Q_1\\) abre ela precisa suportar a fonte somada à tensão refletida do secundário (\\(V_{Q1,\\text{máx}} = V_G + (N_1/N_2)V_o = V_G/(1-D)\\)), e quando \\(Q_1\\) fecha o diodo bloqueia a saída somada à entrada refletida (\\(V_{D,\\text{máx}} = V_o + (N_2/N_1)V_G = V_o/D\\)). Na prática, parte do fluxo não acopla entre primário e secundário (indutância de dispersão \\(L_{lk}\\)), gerando um pico de sobretensão ao abrir \\(Q_1\\); por isso coloca-se um snubber RCD em paralelo com o primário para absorver essa energia e proteger o MOSFET.</p>
         </div>
       </div>
     `
