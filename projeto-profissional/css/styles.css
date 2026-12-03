@@ -629,7 +629,7 @@
       width: 100%;
       border-collapse: collapse;
       font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-      font-size: 0.66rem;
+      font-size: 0.8rem;
       text-align: center;
     }
 
@@ -637,15 +637,15 @@
       background: #161b22;
       color: var(--text-muted);
       font-weight: 600;
-      padding: 5px 4px;
+      padding: 7px 10px;
       border: 1px solid var(--card-border);
-      font-size: 0.64rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.3px;
     }
 
     .psim-table td {
-      padding: 5px 4px;
+      padding: 7px 10px;
       border: 1px solid var(--card-border);
       white-space: nowrap;
     }
@@ -968,8 +968,6 @@
 .study-tag-buck { background: rgba(88, 166, 255, 0.16); color: #58a6ff; }
 .study-tag-boost { background: rgba(46, 160, 67, 0.16); color: #2ea043; }
 .study-tag-buckboost { background: rgba(240, 136, 62, 0.16); color: #f0883e; }
-.study-tag-sala { background: rgba(236, 72, 153, 0.16); color: #ec4899; }
-.study-tag-flyback { background: rgba(163, 113, 247, 0.18); color: #c084fc; }
 
 .study-ex-actions {
   display: flex;

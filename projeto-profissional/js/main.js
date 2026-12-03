@@ -49,6 +49,14 @@ import {
   obterConfigSimulacaoLista1P2
 } from './lista1_p2.js?v=2.6';
 
+import {
+  renderizarAulasSala,
+  togglePassosGlobalAulasSala,
+  togglePassoIndividualAulasSala,
+  filtrarAulasSala,
+  obterConfigSimulacaoAulasSala
+} from './aulas_sala.js?v=2.6';
+
     // Submodelos por categoria
     const topologiasPorCategoria = {
       monofasicos_nao_controlados: [
@@ -99,9 +107,6 @@ import {
         { id: "buck_mcd", nome: "Conversor Buck em Condução Descontínua (MCD)", grupo: "Conversor Buck (Aulas 9 e 10)" },
         { id: "boost_mcc", nome: "Conversor Boost em Condução Contínua (MCC)", grupo: "Conversor Boost (Aula 10)" },
         { id: "buck_boost_mcc", nome: "Conversor Buck-Boost em Condução Contínua (MCC)", grupo: "Conversor Buck-Boost (Aula 11)" }
-      ],
-      conversores_cc_cc_isolados: [
-        { id: "flyback_mcc", nome: "Conversor Flyback em Condução Contínua (MCC)", grupo: "Conversor Flyback (CC-CC Isolado)" }
       ]
     };
 
@@ -1958,88 +1963,6 @@ import {
           <text x="240" y="215" fill="#f0883e" font-size="12" font-weight="bold" text-anchor="middle">Buck-Boost &bull; |Vo/Vg| = D / (1 - D) (Polaridade Invertida)</text>
         </svg>
       `,
-      flyback_mcc: `
-        <svg viewBox="0 0 500 235" xmlns="http://www.w3.org/2000/svg">
-          <!-- Lado Primário: Fonte VG -->
-          <line x1="50" y1="45" x2="50" y2="95" stroke="#58a6ff" stroke-width="2.5" />
-          <circle cx="50" cy="117" r="22" stroke="#58a6ff" stroke-width="2.5" fill="#161b22" />
-          <text x="50" y="113" fill="#f0f6fc" font-size="13" font-weight="bold" text-anchor="middle">+</text>
-          <text x="50" y="131" fill="#f0f6fc" font-size="14" font-weight="bold" text-anchor="middle">-</text>
-          <line x1="50" y1="139" x2="50" y2="190" stroke="#58a6ff" stroke-width="2.5" />
-          <text x="20" y="122" fill="#58a6ff" font-size="14" font-weight="bold" text-anchor="end">VG</text>
-
-          <!-- Barramentos Primário -->
-          <line x1="50" y1="45" x2="175" y2="45" stroke="#58a6ff" stroke-width="2.5" />
-          <line x1="50" y1="190" x2="175" y2="190" stroke="#58a6ff" stroke-width="2.5" />
-
-          <!-- Indutor Magnetizante Lm em paralelo com o Primário N1 -->
-          <line x1="120" y1="45" x2="120" y2="62" stroke="#a371f7" stroke-width="2" />
-          <path d="M 120 62 A 8 8 0 0 1 120 78 A 8 8 0 0 1 120 94 A 8 8 0 0 1 120 110 A 8 8 0 0 1 120 126" stroke="#a371f7" stroke-width="2.4" fill="none" />
-          <line x1="120" y1="126" x2="120" y2="142" stroke="#a371f7" stroke-width="2" />
-          <line x1="120" y1="142" x2="175" y2="142" stroke="#58a6ff" stroke-width="2" />
-          <circle cx="120" cy="45" r="3" fill="#58a6ff" />
-          <circle cx="175" cy="142" r="3" fill="#58a6ff" />
-          <text x="103" y="98" fill="#a371f7" font-size="12" font-weight="bold" text-anchor="end">L</text>
-
-          <!-- Enrolamento Primário N1 -->
-          <line x1="175" y1="45" x2="175" y2="62" stroke="#58a6ff" stroke-width="2.5" />
-          <path d="M 175 62 A 8 8 0 0 1 175 78 A 8 8 0 0 1 175 94 A 8 8 0 0 1 175 110 A 8 8 0 0 1 175 126" stroke="#f0883e" stroke-width="2.6" fill="none" />
-          <line x1="175" y1="126" x2="175" y2="152" stroke="#58a6ff" stroke-width="2.5" />
-          <circle cx="163" cy="65" r="3.5" fill="#f85149" />
-          <text x="155" y="100" fill="#f0883e" font-size="12" font-weight="bold" text-anchor="end">N1</text>
-
-          <!-- Chave Q1 no Primário -->
-          <circle cx="175" cy="152" r="3" fill="#38bdf8" />
-          <line x1="175" y1="152" x2="158" y2="176" stroke="#38bdf8" stroke-width="2.6" />
-          <circle cx="175" cy="180" r="3" fill="#38bdf8" />
-          <line x1="175" y1="180" x2="175" y2="190" stroke="#58a6ff" stroke-width="2.5" />
-          <text x="145" y="172" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="end">Q1</text>
-
-          <!-- Núcleo Magnético Isolado (Trafo de Alta Frequência com Entreferro) -->
-          <line x1="196" y1="54" x2="196" y2="134" stroke="#8b949e" stroke-width="2.5" />
-          <line x1="204" y1="54" x2="204" y2="134" stroke="#8b949e" stroke-width="2.5" stroke-dasharray="6,4" />
-          <text x="200" y="34" fill="#8b949e" font-size="10" font-weight="bold" text-anchor="middle">Isolamento</text>
-
-          <!-- Enrolamento Secundário N2 (Polaridade Invertida) -->
-          <line x1="225" y1="45" x2="225" y2="62" stroke="#58a6ff" stroke-width="2.5" />
-          <path d="M 225 62 A 8 8 0 0 0 225 78 A 8 8 0 0 0 225 94 A 8 8 0 0 0 225 110 A 8 8 0 0 0 225 126" stroke="#f0883e" stroke-width="2.6" fill="none" />
-          <line x1="225" y1="126" x2="225" y2="190" stroke="#58a6ff" stroke-width="2.5" />
-          <circle cx="237" cy="123" r="3.5" fill="#f85149" />
-          <text x="246" y="100" fill="#f0883e" font-size="12" font-weight="bold">N2</text>
-
-          <!-- Diodo D no Secundário -->
-          <line x1="225" y1="45" x2="285" y2="45" stroke="#58a6ff" stroke-width="2.5" />
-          <polygon points="285,33 285,57 310,45" fill="#2ea043" />
-          <line x1="310" y1="33" x2="310" y2="57" stroke="#2ea043" stroke-width="3" />
-          <line x1="310" y1="45" x2="445" y2="45" stroke="#58a6ff" stroke-width="2.5" />
-          <text x="297" y="27" fill="#2ea043" font-size="12" font-weight="bold" text-anchor="middle">D</text>
-
-          <!-- Barramento Inferior Secundário -->
-          <line x1="225" y1="190" x2="445" y2="190" stroke="#58a6ff" stroke-width="2.5" />
-
-          <!-- Capacitor C -->
-          <line x1="365" y1="45" x2="365" y2="108" stroke="#58a6ff" stroke-width="2" />
-          <line x1="349" y1="108" x2="381" y2="108" stroke="#38bdf8" stroke-width="3.5" />
-          <line x1="349" y1="120" x2="381" y2="120" stroke="#38bdf8" stroke-width="3.5" />
-          <line x1="365" y1="120" x2="365" y2="190" stroke="#58a6ff" stroke-width="2" />
-          <circle cx="365" cy="45" r="3" fill="#58a6ff" />
-          <circle cx="365" cy="190" r="3" fill="#58a6ff" />
-          <text x="388" y="118" fill="#38bdf8" font-size="12" font-weight="bold">C</text>
-
-          <!-- Resistor de Carga R -->
-          <line x1="445" y1="45" x2="445" y2="88" stroke="#58a6ff" stroke-width="2" />
-          <path d="M 445 88 L 445 92 L 437 97 L 453 105 L 437 113 L 453 121 L 437 129 L 453 137 L 445 142 L 445 148" stroke="#e3b341" stroke-width="2.5" fill="none" />
-          <line x1="445" y1="148" x2="445" y2="190" stroke="#58a6ff" stroke-width="2" />
-          <circle cx="445" cy="45" r="3" fill="#58a6ff" />
-          <circle cx="445" cy="190" r="3" fill="#58a6ff" />
-          <text x="462" y="122" fill="#e3b341" font-size="13" font-weight="bold">R</text>
-          <text x="464" y="66" fill="#2ea043" font-size="13" font-weight="bold">+</text>
-          <text x="478" y="122" fill="#f0f6fc" font-size="12" font-weight="bold">Vo</text>
-          <text x="464" y="180" fill="#f85149" font-size="13" font-weight="bold">-</text>
-
-          <text x="250" y="218" fill="#a371f7" font-size="12" font-weight="bold" text-anchor="middle">Flyback Isolado (MCC) &bull; Vo / VG = (N2 / N1) &middot; D / (1 - D)</text>
-        </svg>
-      `,
       inversor_ponte_spwm_bipolar: `
         <svg viewBox="0 0 520 220" xmlns="http://www.w3.org/2000/svg">
           <!-- Bloco Comparador PWM (Esquerda) -->
@@ -2318,10 +2241,6 @@ import {
       inversor_ponte_completa_rl: `
         <div style="font-weight: 600; color: #58a6ff; margin-bottom: 4px;">Funcionamento &bull; Inversor Monofásico Ponte Completa com Carga RL</div>
         <div>Ponte H completa com diodos antiparalelo \\(D_1-D_4\\). Ao comutar as chaves, a energia reativa armazenada no campo magnético do indutor \\(L\\) é devolvida à fonte CC através dos diodos, antes dos novos transistores assumirem a condução direta. THD harmônica de tensão de \\(48{,}34\\%\\) composta estritamente de harmônicos ímpares (\\(3^o, 5^o, 7^o, 9^o\\dots\\)).</div>
-      `,
-      flyback_mcc: `
-        <div style="font-weight: 600; color: #a371f7; margin-bottom: 4px;">Funcionamento &bull; Conversor Flyback Isolado em Condução Contínua (MCC)</div>
-        <div>Derivado isolado do Buck-Boost, substitui o indutor por um <strong>transformador de alta frequência com indutor acoplado</strong> (\\(N_1:N_2\\) com pontos de polaridade invertidos), unindo <strong>isolamento galvânico</strong> e <strong>armazenamento de energia</strong> na indutância magnetizante \\(L\\). Em \\(t_{on} = D T_s\\), \\(Q_1\\) conduz, \\(v_{L1} = V_G\\), o diodo \\(D\\) bloqueia e energia é armazenada no núcleo. Em \\(t_{off} = (1-D)T_s\\), \\(Q_1\\) abre, a polaridade se inverte (\\(v_{L1} = -\\frac{N_1}{N_2}V_o\\)), \\(D\\) conduz e transfere a energia para \\(C\\) e \\(R\\). Ganho estático: \\(\\frac{V_o}{V_G} = \\frac{N_2}{N_1}\\frac{D}{1-D}\\).</div>
       `
     };
 
@@ -2708,61 +2627,6 @@ import {
                 <label for="input-l-dcdc">Indutância L [&micro;H] (0 = Auto-Dimensionar)</label>
                 <input type="number" id="input-l-dcdc" step="any" value="0">
               </div>
-              <div class="form-group">
-                <label for="input-c-dcdc">Capacitância C [&micro;F] (0 = Auto-Dimensionar)</label>
-                <input type="number" id="input-c-dcdc" step="any" value="0">
-              </div>
-            </div>
-          `;
-        }
-      }
-      if (cat === "conversores_cc_cc_isolados") {
-        if (topologia === "flyback_mcc") {
-          inputsHTML = `
-            <div class="card-subtitle" style="margin-bottom: 12px; padding: 8px 12px; background: rgba(163, 113, 247, 0.12); border-left: 3px solid #a371f7; border-radius: 4px; font-size: 0.82rem; color: #d2a8ff;">
-              <strong>Parâmetros pré-carregados do Exercício da Aula (Flyback MCC):</strong> V<sub>G</sub> = 80 V, V<sub>o</sub> = 12 V, R = 2 &Omega;, D = 0,43, f<sub>s</sub> = 200 kHz, &Delta;V<sub>C</sub> = 0,5% de V<sub>o</sub>, &Delta;i<sub>L</sub> = 10% de I<sub>L</sub>.
-            </div>
-            <div class="grid-2">
-              <div class="form-group">
-                <label for="input-vg">Tensão de Entrada V<sub>G</sub> [V]</label>
-                <input type="number" id="input-vg" step="any" value="80" required>
-              </div>
-              <div class="form-group">
-                <label for="input-vo">Tensão de Saída V<sub>o</sub> [V]</label>
-                <input type="number" id="input-vo" step="any" value="12" required>
-              </div>
-            </div>
-            <div class="grid-2">
-              <div class="form-group">
-                <label for="input-r">Resistência de Carga R [&Omega;]</label>
-                <input type="number" id="input-r" step="any" value="2" min="0.01" required>
-              </div>
-              <div class="form-group">
-                <label for="input-d-dcdc">Razão Cíclica D (0 a 1)</label>
-                <input type="number" id="input-d-dcdc" step="any" value="0.43" min="0.05" max="0.95" required>
-              </div>
-            </div>
-            <div class="grid-2">
-              <div class="form-group">
-                <label for="input-fs">Frequência de Comutação f<sub>s</sub> [kHz]</label>
-                <input type="number" id="input-fs" step="any" value="200" required>
-              </div>
-              <div class="form-group">
-                <label for="input-delta-il">Ondulação de Corrente &Delta;i<sub>L</sub> [% de I<sub>L</sub>]</label>
-                <input type="number" id="input-delta-il" step="any" value="10" min="1" max="100" required>
-              </div>
-            </div>
-            <div class="grid-2">
-              <div class="form-group">
-                <label for="input-delta-vo">Ondulação de Tensão &Delta;V<sub>C</sub> [% de V<sub>o</sub>]</label>
-                <input type="number" id="input-delta-vo" step="any" value="0.5" min="0.01" max="20" required>
-              </div>
-              <div class="form-group">
-                <label for="input-l-dcdc">Indutância L [&micro;H] (0 = Auto-Dimensionar)</label>
-                <input type="number" id="input-l-dcdc" step="any" value="0">
-              </div>
-            </div>
-            <div class="grid-2">
               <div class="form-group">
                 <label for="input-c-dcdc">Capacitância C [&micro;F] (0 = Auto-Dimensionar)</label>
                 <input type="number" id="input-c-dcdc" step="any" value="0">
@@ -3314,33 +3178,45 @@ function aplicarIndutorCritico() {
 window.aplicarIndutorCritico = aplicarIndutorCritico;
 
 let lista1P2Renderizada = false;
+let aulasSalaRenderizada = false;
 
 function alternarAbaPrincipal(aba) {
   const secCalc = document.getElementById("secao-calculadora");
   const secLista = document.getElementById("secao-lista1-p2");
+  const secAulas = document.getElementById("secao-aulas-sala");
   const btnCalc = document.getElementById("tab-btn-calculadora");
   const btnLista = document.getElementById("tab-btn-lista1-p2");
+  const btnAulas = document.getElementById("tab-btn-aulas-sala");
   if (!secCalc || !secLista) return;
 
+  secCalc.style.display = "none";
+  secLista.style.display = "none";
+  if (secAulas) secAulas.style.display = "none";
+  if (btnCalc) btnCalc.classList.remove("active");
+  if (btnLista) btnLista.classList.remove("active");
+  if (btnAulas) btnAulas.classList.remove("active");
+
   if (aba === "lista1_p2") {
-    secCalc.style.display = "none";
     secLista.style.display = "block";
-    if (btnCalc) btnCalc.classList.remove("active");
     if (btnLista) btnLista.classList.add("active");
     if (!lista1P2Renderizada) {
       renderizarLista1P2();
       lista1P2Renderizada = true;
     }
+  } else if (aba === "aulas_sala" && secAulas) {
+    secAulas.style.display = "block";
+    if (btnAulas) btnAulas.classList.add("active");
+    if (!aulasSalaRenderizada) {
+      renderizarAulasSala();
+      aulasSalaRenderizada = true;
+    }
   } else {
-    secLista.style.display = "none";
     secCalc.style.display = "block";
-    if (btnLista) btnLista.classList.remove("active");
     if (btnCalc) btnCalc.classList.add("active");
   }
 }
 
-function simularExercicioLista1P2(id) {
-  const cfg = obterConfigSimulacaoLista1P2(id);
+function aplicarSimulacaoDCDC(cfg) {
   if (!cfg) return;
 
   alternarAbaPrincipal("calculadora");
@@ -3348,7 +3224,7 @@ function simularExercicioLista1P2(id) {
   const selCat = document.getElementById("select-categoria");
   const selTop = document.getElementById("select-topologia");
   if (selCat) {
-    selCat.value = cfg.categoria || "conversores_cc_cc";
+    selCat.value = "conversores_cc_cc";
     atualizarSubmodelos();
   }
   if (selTop) {
@@ -3357,15 +3233,12 @@ function simularExercicioLista1P2(id) {
   }
 
   const setVal = (elId, val) => {
-    if (val === undefined || val === null) return;
     const el = document.getElementById(elId);
     if (el) el.value = val;
   };
   setVal("input-vg", cfg.vg);
   setVal("input-vo", cfg.vo);
   setVal("input-po", cfg.po);
-  setVal("input-r", cfg.r);
-  setVal("input-d-dcdc", cfg.d);
   setVal("input-fs", cfg.fs);
   setVal("input-delta-il", cfg.dil);
   setVal("input-delta-vo", cfg.dvo);
@@ -3380,11 +3253,23 @@ function simularExercicioLista1P2(id) {
   }, 80);
 }
 
+function simularExercicioLista1P2(id) {
+  aplicarSimulacaoDCDC(obterConfigSimulacaoLista1P2(id));
+}
+
+function simularExercicioAulasSala(id) {
+  aplicarSimulacaoDCDC(obterConfigSimulacaoAulasSala(id));
+}
+
 window.alternarAbaPrincipal = alternarAbaPrincipal;
 window.togglePassosGlobalLista1P2 = togglePassosGlobalLista1P2;
 window.togglePassoIndividualLista1P2 = togglePassoIndividualLista1P2;
 window.filtrarLista1P2 = filtrarLista1P2;
 window.simularExercicioLista1P2 = simularExercicioLista1P2;
+window.togglePassosGlobalAulasSala = togglePassosGlobalAulasSala;
+window.togglePassoIndividualAulasSala = togglePassoIndividualAulasSala;
+window.filtrarAulasSala = filtrarAulasSala;
+window.simularExercicioAulasSala = simularExercicioAulasSala;
 
 // Disparo inicial garantido
 atualizarSubmodelos();
