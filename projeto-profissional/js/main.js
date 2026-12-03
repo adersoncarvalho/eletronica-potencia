@@ -43,35 +43,39 @@ import {
 
 import {
   renderizarLista1P2,
+  selecionarExercicioLista1P2,
   togglePassosGlobalLista1P2,
   togglePassoIndividualLista1P2,
   filtrarLista1P2,
   obterConfigSimulacaoLista1P2
-} from './lista1_p2.js?v=3.2';
+} from './lista1_p2.js?v=3.3';
 
 import {
   renderizarAulasSala,
+  selecionarItemAulasSala,
   togglePassosGlobalAulasSala,
   togglePassoIndividualAulasSala,
   filtrarAulasSala,
   obterConfigSimulacaoAulasSala
-} from './aulas_sala.js?v=3.2';
+} from './aulas_sala.js?v=3.3';
 
 import {
   renderizarLista2P2,
+  selecionarExercicioLista2P2,
   togglePassosGlobalLista2P2,
   togglePassoIndividualLista2P2,
   filtrarLista2P2,
   obterConfigSimulacaoLista2P2
-} from './lista2_p2.js?v=3.2';
+} from './lista2_p2.js?v=3.3';
 
 import {
   renderizarLista3P2,
+  selecionarExercicioLista3P2,
   togglePassosGlobalLista3P2,
   togglePassoIndividualLista3P2,
   filtrarLista3P2,
   obterConfigSimulacaoLista3P2
-} from './lista3_p2.js?v=3.1';
+} from './lista3_p2.js?v=3.3';
 
     // Submodelos por categoria
     const topologiasPorCategoria = {
@@ -3452,18 +3456,22 @@ function simularExercicioAulasSala(id) {
 }
 
 window.alternarAbaPrincipal = alternarAbaPrincipal;
+window.selecionarExercicioLista1P2 = selecionarExercicioLista1P2;
 window.togglePassosGlobalLista1P2 = togglePassosGlobalLista1P2;
 window.togglePassoIndividualLista1P2 = togglePassoIndividualLista1P2;
 window.filtrarLista1P2 = filtrarLista1P2;
 window.simularExercicioLista1P2 = simularExercicioLista1P2;
+window.selecionarExercicioLista2P2 = selecionarExercicioLista2P2;
 window.togglePassosGlobalLista2P2 = togglePassosGlobalLista2P2;
 window.togglePassoIndividualLista2P2 = togglePassoIndividualLista2P2;
 window.filtrarLista2P2 = filtrarLista2P2;
 window.simularExercicioLista2P2 = simularExercicioLista2P2;
+window.selecionarExercicioLista3P2 = selecionarExercicioLista3P2;
 window.togglePassosGlobalLista3P2 = togglePassosGlobalLista3P2;
 window.togglePassoIndividualLista3P2 = togglePassoIndividualLista3P2;
 window.filtrarLista3P2 = filtrarLista3P2;
 window.simularExercicioLista3P2 = simularExercicioLista3P2;
+window.selecionarItemAulasSala = selecionarItemAulasSala;
 window.togglePassosGlobalAulasSala = togglePassosGlobalAulasSala;
 window.togglePassoIndividualAulasSala = togglePassoIndividualAulasSala;
 window.filtrarAulasSala = filtrarAulasSala;

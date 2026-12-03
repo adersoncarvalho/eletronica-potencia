@@ -1123,3 +1123,212 @@ body.light-mode .study-memorial-box {
   border-radius: 6px;
   padding: 6px;
 }
+
+/* ==========================================================================
+   LAYOUT COM LISTA LATERAL DE EXERCÍCIOS (MASTER-DETAIL)
+   ========================================================================== */
+.study-workspace {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.study-sidebar {
+  position: sticky;
+  top: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: var(--card-shadow);
+  max-height: calc(100vh - 36px);
+  overflow-y: auto;
+}
+
+.study-sidebar-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  padding: 4px 6px 10px 6px;
+  border-bottom: 1px solid var(--card-border);
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.study-sidebar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.study-sidebar-item {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  border-left: 4px solid transparent;
+  background: var(--input-bg);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.study-sidebar-item:hover {
+  border-color: var(--card-border);
+  border-left-color: var(--accent);
+  background: rgba(88, 166, 255, 0.08);
+  transform: translateX(2px);
+}
+
+.study-sidebar-item.active {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(56, 189, 248, 0.12));
+  border-color: rgba(16, 185, 129, 0.55);
+  border-left: 4px solid #10b981;
+  color: var(--text-title);
+  box-shadow: 0 3px 12px rgba(16, 185, 129, 0.16);
+}
+
+.study-sidebar-num {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  color: var(--text-muted);
+  transition: all 0.18s ease;
+}
+
+.study-sidebar-item.active .study-sidebar-num {
+  background: #10b981;
+  border-color: #10b981;
+  color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.28);
+}
+
+.study-sidebar-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.study-sidebar-name {
+  font-size: 0.83rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-title);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.study-sidebar-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.study-sidebar-item.active .study-sidebar-sub {
+  color: #34d399;
+  font-weight: 600;
+}
+
+.study-sidebar-arrow {
+  flex-shrink: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #10b981;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.study-sidebar-item.active .study-sidebar-arrow {
+  opacity: 1;
+}
+
+.study-main-pane {
+  min-width: 0;
+}
+
+.study-nav-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--card-border);
+}
+
+.btn-study-nav {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--card-border);
+  background: var(--input-bg);
+  color: var(--text-title);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.btn-study-nav:hover:not(:disabled) {
+  border-color: #10b981;
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.btn-study-nav:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.study-nav-counter {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+body.light-mode .study-sidebar-item.active {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(9, 105, 218, 0.08));
+  border-color: rgba(5, 150, 105, 0.5);
+  border-left-color: #059669;
+}
+
+body.light-mode .study-sidebar-item.active .study-sidebar-num {
+  background: #059669;
+  border-color: #059669;
+}
+
+body.light-mode .study-sidebar-item.active .study-sidebar-sub,
+body.light-mode .study-sidebar-item.active .study-sidebar-arrow {
+  color: #047857;
+}
+
+@media (max-width: 860px) {
+  .study-workspace {
+    grid-template-columns: 1fr;
+  }
+  .study-sidebar {
+    position: static;
+    max-height: 240px;
+  }
+}

@@ -179,6 +179,7 @@ const ITENS_AULAS_SALA = [
 let estadoAulasSala = {
   ocultarPassos: false,
   filtro: "todos",
+  selecionadoId: 1,
   abertosIndividuais: new Set()
 };
 
@@ -203,50 +204,84 @@ export function renderizarAulasSala() {
     estadoAulasSala.filtro === "todos" || item.grupo === estadoAulasSala.filtro
   );
 
-  const cardsHTML = filtrados.map(item => {
-    const mostrarPassos = !estadoAulasSala.ocultarPassos || estadoAulasSala.abertosIndividuais.has(item.id);
-    const btnSimularHTML = item.simular
-      ? `<button type="button" class="btn-study-sim" onclick="simularExercicioAulasSala(${item.id})">Simular no Osciloscópio</button>`
-      : "";
+  if (filtrados.length === 0) return;
 
-    const memorialHTML = item.memorial
-      ? `<div class="study-memorial-box">
-          <div class="study-memorial-label">Memorial de Equações (Fórmulas Necessárias — Quadro / Caderno)</div>
-          ${item.memorial}
-        </div>`
-      : "";
+  let idxAtivo = filtrados.findIndex(item => item.id === estadoAulasSala.selecionadoId);
+  if (idxAtivo === -1) {
+    idxAtivo = 0;
+    estadoAulasSala.selecionadoId = filtrados[0].id;
+  }
+  const item = filtrados[idxAtivo];
+  const itemAnterior = idxAtivo > 0 ? filtrados[idxAtivo - 1] : null;
+  const itemProximo = idxAtivo < filtrados.length - 1 ? filtrados[idxAtivo + 1] : null;
 
+  const sidebarItemsHTML = filtrados.map(it => {
+    const isActive = it.id === item.id;
+    const numFormatado = String(it.id).padStart(2, "0");
     return `
-      <article class="card study-ex-card" data-aula-id="${item.id}">
-        <div class="study-ex-header">
-          <div class="study-ex-title-group">
-            <span class="study-tag study-tag-${item.grupo}">${item.tag}</span>
-            <h3 class="study-ex-title">${item.titulo}</h3>
-          </div>
-          <div class="study-ex-actions">
-            ${btnSimularHTML}
-            <button type="button" class="btn-study-step-toggle" onclick="togglePassoIndividualAulasSala(${item.id})">
-              ${mostrarPassos ? "Ocultar Passo a Passo" : "Ver Passo a Passo"}
-            </button>
-          </div>
-        </div>
-
-        <div class="study-enunciado">${item.enunciado}</div>
-
-        ${memorialHTML}
-
-        <div class="study-resultado-box">
-          <div class="study-resultado-label">Gabarito / Resultado Final</div>
-          ${item.resultado}
-        </div>
-
-        <div class="study-passos-wrapper ${mostrarPassos ? "" : "oculto"}">
-          <div class="study-passos-header">Resolução Passo a Passo</div>
-          ${item.passos}
-        </div>
-      </article>
+      <button type="button" class="study-sidebar-item ${isActive ? "active" : ""}" onclick="selecionarItemAulasSala(${it.id})" aria-current="${isActive ? "true" : "false"}">
+        <span class="study-sidebar-num">${numFormatado}</span>
+        <span class="study-sidebar-info">
+          <span class="study-sidebar-name">${it.titulo}</span>
+          <span class="study-sidebar-sub">${it.tag}</span>
+        </span>
+        <span class="study-sidebar-arrow">&rsaquo;</span>
+      </button>
     `;
   }).join("");
+
+  const mostrarPassos = !estadoAulasSala.ocultarPassos || estadoAulasSala.abertosIndividuais.has(item.id);
+  const btnSimularHTML = item.simular
+    ? `<button type="button" class="btn-study-sim" onclick="simularExercicioAulasSala(${item.id})">Simular no Osciloscópio</button>`
+    : "";
+
+  const memorialHTML = item.memorial
+    ? `<div class="study-memorial-box">
+        <div class="study-memorial-label">Memorial de Equações (Fórmulas Necessárias — Quadro / Caderno)</div>
+        ${item.memorial}
+      </div>`
+    : "";
+
+  const cardHTML = `
+    <article class="card study-ex-card" data-aula-id="${item.id}">
+      <div class="study-ex-header">
+        <div class="study-ex-title-group">
+          <span class="study-tag study-tag-${item.grupo}">${item.tag}</span>
+          <h3 class="study-ex-title">${item.titulo}</h3>
+        </div>
+        <div class="study-ex-actions">
+          ${btnSimularHTML}
+          <button type="button" class="btn-study-step-toggle" onclick="togglePassoIndividualAulasSala(${item.id})">
+            ${mostrarPassos ? "Ocultar Passo a Passo" : "Ver Passo a Passo"}
+          </button>
+        </div>
+      </div>
+
+      <div class="study-enunciado">${item.enunciado}</div>
+
+      ${memorialHTML}
+
+      <div class="study-resultado-box">
+        <div class="study-resultado-label">Gabarito / Resultado Final</div>
+        ${item.resultado}
+      </div>
+
+      <div class="study-passos-wrapper ${mostrarPassos ? "" : "oculto"}">
+        <div class="study-passos-header">Resolução Passo a Passo</div>
+        ${item.passos}
+      </div>
+
+      <div class="study-nav-footer">
+        <button type="button" class="btn-study-nav" ${itemAnterior ? `onclick="selecionarItemAulasSala(${itemAnterior.id})"` : "disabled"}>
+          &larr; Anterior
+        </button>
+        <span class="study-nav-counter">Item ${idxAtivo + 1} de ${filtrados.length}</span>
+        <button type="button" class="btn-study-nav" ${itemProximo ? `onclick="selecionarItemAulasSala(${itemProximo.id})"` : "disabled"}>
+          Próximo &rarr;
+        </button>
+      </div>
+    </article>
+  `;
 
   container.innerHTML = `
     <div class="card study-toolbar-card">
@@ -254,7 +289,7 @@ export function renderizarAulasSala() {
         <div>
           <div class="card-title" style="margin-bottom: 4px;">Aulas em Sala — Quadro e Caderno (Conversores CC-CC)</div>
           <div style="font-size: 0.86rem; color: var(--text-muted);">
-            Anotações do quadro (Buck-Boost) e roteiro do caderno (Buck). O conteúdo de Flyback foi movido para a aba dedicada <strong>Lista 2 P2</strong>.
+            Anotações do quadro (Buck-Boost) e roteiro do caderno (Buck). Selecione o item desejado na lista à esquerda.
           </div>
         </div>
         <button type="button" class="btn-study-global ${estadoAulasSala.ocultarPassos ? "ativo" : ""}" onclick="togglePassosGlobalAulasSala()">
@@ -269,12 +304,29 @@ export function renderizarAulasSala() {
       </div>
     </div>
 
-    <div class="study-list-container">
-      ${cardsHTML}
+    <div class="study-workspace">
+      <aside class="study-sidebar" aria-label="Itens de Aulas em Sala">
+        <div class="study-sidebar-title">
+          <span>Aulas em Sala</span>
+          <span>${filtrados.length} ${filtrados.length === 1 ? "item" : "itens"}</span>
+        </div>
+        <div class="study-sidebar-list">
+          ${sidebarItemsHTML}
+        </div>
+      </aside>
+
+      <div class="study-main-pane">
+        ${cardHTML}
+      </div>
     </div>
   `;
 
   renderizarMathAulas(container);
+}
+
+export function selecionarItemAulasSala(id) {
+  estadoAulasSala.selecionadoId = id;
+  renderizarAulasSala();
 }
 
 export function togglePassosGlobalAulasSala() {

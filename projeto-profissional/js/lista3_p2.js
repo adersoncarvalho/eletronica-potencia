@@ -11,6 +11,7 @@ const EXERCICIOS_LISTA3_P2 = [
 let estadoLista3P2 = {
   ocultarPassos: false,
   filtro: "todos",
+  selecionadoId: 1,
   abertosIndividuais: new Set()
 };
 
@@ -65,50 +66,84 @@ export function renderizarLista3P2() {
     estadoLista3P2.filtro === "todos" || item.grupo === estadoLista3P2.filtro
   );
 
-  const cardsHTML = filtrados.map(item => {
-    const mostrarPassos = !estadoLista3P2.ocultarPassos || estadoLista3P2.abertosIndividuais.has(item.id);
-    const btnSimularHTML = item.simular
-      ? `<button type="button" class="btn-study-sim" onclick="simularExercicioLista3P2(${item.id})">Simular no Osciloscópio</button>`
-      : "";
+  if (filtrados.length === 0) return;
 
-    const memorialHTML = item.memorial
-      ? `<div class="study-memorial-box">
-          <div class="study-memorial-label">Memorial de Equações (Fórmulas Necessárias — Slides / Quadro)</div>
-          ${item.memorial}
-        </div>`
-      : "";
+  let idxAtivo = filtrados.findIndex(item => item.id === estadoLista3P2.selecionadoId);
+  if (idxAtivo === -1) {
+    idxAtivo = 0;
+    estadoLista3P2.selecionadoId = filtrados[0].id;
+  }
+  const item = filtrados[idxAtivo];
+  const itemAnterior = idxAtivo > 0 ? filtrados[idxAtivo - 1] : null;
+  const itemProximo = idxAtivo < filtrados.length - 1 ? filtrados[idxAtivo + 1] : null;
 
+  const sidebarItemsHTML = filtrados.map(it => {
+    const isActive = it.id === item.id;
+    const numFormatado = String(it.id).padStart(2, "0");
     return `
-      <article class="card study-ex-card" data-lista3-id="${item.id}">
-        <div class="study-ex-header">
-          <div class="study-ex-title-group">
-            <span class="study-tag study-tag-${item.grupo || 'sala'}">${item.tag}</span>
-            <h3 class="study-ex-title">${item.titulo}</h3>
-          </div>
-          <div class="study-ex-actions">
-            ${btnSimularHTML}
-            <button type="button" class="btn-study-step-toggle" onclick="togglePassoIndividualLista3P2(${item.id})">
-              ${mostrarPassos ? "Ocultar Passo a Passo" : "Ver Passo a Passo"}
-            </button>
-          </div>
-        </div>
-
-        <div class="study-enunciado">${item.enunciado}</div>
-
-        ${memorialHTML}
-
-        <div class="study-resultado-box">
-          <div class="study-resultado-label">Gabarito / Resultado Final</div>
-          ${item.resultado}
-        </div>
-
-        <div class="study-passos-wrapper ${mostrarPassos ? "" : "oculto"}">
-          <div class="study-passos-header">Resolução Passo a Passo</div>
-          ${item.passos}
-        </div>
-      </article>
+      <button type="button" class="study-sidebar-item ${isActive ? "active" : ""}" onclick="selecionarExercicioLista3P2(${it.id})" aria-current="${isActive ? "true" : "false"}">
+        <span class="study-sidebar-num">${numFormatado}</span>
+        <span class="study-sidebar-info">
+          <span class="study-sidebar-name">${it.titulo}</span>
+          <span class="study-sidebar-sub">${it.tag}</span>
+        </span>
+        <span class="study-sidebar-arrow">&rsaquo;</span>
+      </button>
     `;
   }).join("");
+
+  const mostrarPassos = !estadoLista3P2.ocultarPassos || estadoLista3P2.abertosIndividuais.has(item.id);
+  const btnSimularHTML = item.simular
+    ? `<button type="button" class="btn-study-sim" onclick="simularExercicioLista3P2(${item.id})">Simular no Osciloscópio</button>`
+    : "";
+
+  const memorialHTML = item.memorial
+    ? `<div class="study-memorial-box">
+        <div class="study-memorial-label">Memorial de Equações (Fórmulas Necessárias — Slides / Quadro)</div>
+        ${item.memorial}
+      </div>`
+    : "";
+
+  const cardHTML = `
+    <article class="card study-ex-card" data-lista3-id="${item.id}">
+      <div class="study-ex-header">
+        <div class="study-ex-title-group">
+          <span class="study-tag study-tag-${item.grupo || 'sala'}">${item.tag}</span>
+          <h3 class="study-ex-title">${item.titulo}</h3>
+        </div>
+        <div class="study-ex-actions">
+          ${btnSimularHTML}
+          <button type="button" class="btn-study-step-toggle" onclick="togglePassoIndividualLista3P2(${item.id})">
+            ${mostrarPassos ? "Ocultar Passo a Passo" : "Ver Passo a Passo"}
+          </button>
+        </div>
+      </div>
+
+      <div class="study-enunciado">${item.enunciado}</div>
+
+      ${memorialHTML}
+
+      <div class="study-resultado-box">
+        <div class="study-resultado-label">Gabarito / Resultado Final</div>
+        ${item.resultado}
+      </div>
+
+      <div class="study-passos-wrapper ${mostrarPassos ? "" : "oculto"}">
+        <div class="study-passos-header">Resolução Passo a Passo</div>
+        ${item.passos}
+      </div>
+
+      <div class="study-nav-footer">
+        <button type="button" class="btn-study-nav" ${itemAnterior ? `onclick="selecionarExercicioLista3P2(${itemAnterior.id})"` : "disabled"}>
+          &larr; Anterior
+        </button>
+        <span class="study-nav-counter">Item ${idxAtivo + 1} de ${filtrados.length}</span>
+        <button type="button" class="btn-study-nav" ${itemProximo ? `onclick="selecionarExercicioLista3P2(${itemProximo.id})"` : "disabled"}>
+          Próximo &rarr;
+        </button>
+      </div>
+    </article>
+  `;
 
   container.innerHTML = `
     <div class="card study-toolbar-card">
@@ -125,12 +160,29 @@ export function renderizarLista3P2() {
       </div>
     </div>
 
-    <div class="study-list-container">
-      ${cardsHTML}
+    <div class="study-workspace">
+      <aside class="study-sidebar" aria-label="Itens da Lista 3 P2">
+        <div class="study-sidebar-title">
+          <span>Lista 3 P2</span>
+          <span>${filtrados.length} ${filtrados.length === 1 ? "item" : "itens"}</span>
+        </div>
+        <div class="study-sidebar-list">
+          ${sidebarItemsHTML}
+        </div>
+      </aside>
+
+      <div class="study-main-pane">
+        ${cardHTML}
+      </div>
     </div>
   `;
 
   renderizarMathLista3(container);
+}
+
+export function selecionarExercicioLista3P2(id) {
+  estadoLista3P2.selecionadoId = id;
+  renderizarLista3P2();
 }
 
 export function togglePassosGlobalLista3P2() {

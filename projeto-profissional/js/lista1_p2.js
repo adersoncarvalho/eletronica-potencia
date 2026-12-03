@@ -1185,6 +1185,7 @@ const EXERCICIOS_LISTA1_P2 = [
 let estadoLista1P2 = {
   ocultarPassos: false,
   filtro: "todos",
+  selecionadoId: 1,
   abertosIndividuais: new Set()
 };
 
@@ -1209,50 +1210,85 @@ export function renderizarLista1P2() {
     estadoLista1P2.filtro === "todos" || ex.grupo === estadoLista1P2.filtro
   );
 
-  const cardsHTML = filtrados.map(ex => {
-    const mostrarPassos = !estadoLista1P2.ocultarPassos || estadoLista1P2.abertosIndividuais.has(ex.id);
-    const btnSimularHTML = ex.simular
-      ? `<button type="button" class="btn-study-sim" onclick="simularExercicioLista1P2(${ex.id})">Simular no Osciloscópio</button>`
-      : "";
+  if (filtrados.length === 0) return;
 
-    const memorialHTML = ex.memorial
-      ? `<div class="study-memorial-box">
-          <div class="study-memorial-label">Memorial de Equações (Fórmulas Necessárias — Slides / Quadro)</div>
-          ${ex.memorial}
-        </div>`
-      : "";
+  let idxAtivo = filtrados.findIndex(ex => ex.id === estadoLista1P2.selecionadoId);
+  if (idxAtivo === -1) {
+    idxAtivo = 0;
+    estadoLista1P2.selecionadoId = filtrados[0].id;
+  }
+  const ex = filtrados[idxAtivo];
+  const exAnterior = idxAtivo > 0 ? filtrados[idxAtivo - 1] : null;
+  const exProximo = idxAtivo < filtrados.length - 1 ? filtrados[idxAtivo + 1] : null;
 
+  const sidebarItemsHTML = filtrados.map(item => {
+    const isActive = item.id === ex.id;
+    const tituloCurto = item.titulo.replace(/^Exercício\s+\d+\s*[—–-]\s*/i, "");
+    const numFormatado = String(item.id).padStart(2, "0");
     return `
-      <article class="card study-ex-card" data-ex-id="${ex.id}">
-        <div class="study-ex-header">
-          <div class="study-ex-title-group">
-            <span class="study-tag study-tag-${ex.grupo}">${ex.tag}</span>
-            <h3 class="study-ex-title">${ex.titulo}</h3>
-          </div>
-          <div class="study-ex-actions">
-            ${btnSimularHTML}
-            <button type="button" class="btn-study-step-toggle" onclick="togglePassoIndividualLista1P2(${ex.id})">
-              ${mostrarPassos ? "Ocultar Passo a Passo" : "Ver Passo a Passo"}
-            </button>
-          </div>
-        </div>
-
-        <div class="study-enunciado">${ex.enunciado}</div>
-
-        ${memorialHTML}
-
-        <div class="study-resultado-box">
-          <div class="study-resultado-label">Gabarito / Resultado Final</div>
-          ${ex.resultado}
-        </div>
-
-        <div class="study-passos-wrapper ${mostrarPassos ? "" : "oculto"}">
-          <div class="study-passos-header">Resolução Passo a Passo (Método do Professor)</div>
-          ${ex.passos}
-        </div>
-      </article>
+      <button type="button" class="study-sidebar-item ${isActive ? "active" : ""}" onclick="selecionarExercicioLista1P2(${item.id})" aria-current="${isActive ? "true" : "false"}">
+        <span class="study-sidebar-num">${numFormatado}</span>
+        <span class="study-sidebar-info">
+          <span class="study-sidebar-name">Ex. ${item.id} — ${tituloCurto}</span>
+          <span class="study-sidebar-sub">${item.tag}${item.memorial ? " • Cálculo" : " • Conceitual"}</span>
+        </span>
+        <span class="study-sidebar-arrow">&rsaquo;</span>
+      </button>
     `;
   }).join("");
+
+  const mostrarPassos = !estadoLista1P2.ocultarPassos || estadoLista1P2.abertosIndividuais.has(ex.id);
+  const btnSimularHTML = ex.simular
+    ? `<button type="button" class="btn-study-sim" onclick="simularExercicioLista1P2(${ex.id})">Simular no Osciloscópio</button>`
+    : "";
+
+  const memorialHTML = ex.memorial
+    ? `<div class="study-memorial-box">
+        <div class="study-memorial-label">Memorial de Equações (Fórmulas Necessárias — Slides / Quadro)</div>
+        ${ex.memorial}
+      </div>`
+    : "";
+
+  const cardHTML = `
+    <article class="card study-ex-card" data-ex-id="${ex.id}">
+      <div class="study-ex-header">
+        <div class="study-ex-title-group">
+          <span class="study-tag study-tag-${ex.grupo}">${ex.tag}</span>
+          <h3 class="study-ex-title">${ex.titulo}</h3>
+        </div>
+        <div class="study-ex-actions">
+          ${btnSimularHTML}
+          <button type="button" class="btn-study-step-toggle" onclick="togglePassoIndividualLista1P2(${ex.id})">
+            ${mostrarPassos ? "Ocultar Passo a Passo" : "Ver Passo a Passo"}
+          </button>
+        </div>
+      </div>
+
+      <div class="study-enunciado">${ex.enunciado}</div>
+
+      ${memorialHTML}
+
+      <div class="study-resultado-box">
+        <div class="study-resultado-label">Gabarito / Resultado Final</div>
+        ${ex.resultado}
+      </div>
+
+      <div class="study-passos-wrapper ${mostrarPassos ? "" : "oculto"}">
+        <div class="study-passos-header">Resolução Passo a Passo (Método do Professor)</div>
+        ${ex.passos}
+      </div>
+
+      <div class="study-nav-footer">
+        <button type="button" class="btn-study-nav" ${exAnterior ? `onclick="selecionarExercicioLista1P2(${exAnterior.id})"` : "disabled"}>
+          &larr; Anterior${exAnterior ? ` (Ex. ${exAnterior.id})` : ""}
+        </button>
+        <span class="study-nav-counter">Exercício ${idxAtivo + 1} de ${filtrados.length}</span>
+        <button type="button" class="btn-study-nav" ${exProximo ? `onclick="selecionarExercicioLista1P2(${exProximo.id})"` : "disabled"}>
+          Próximo${exProximo ? ` (Ex. ${exProximo.id})` : ""} &rarr;
+        </button>
+      </div>
+    </article>
+  `;
 
   container.innerHTML = `
     <div class="card study-toolbar-card">
@@ -1260,7 +1296,7 @@ export function renderizarLista1P2() {
         <div>
           <div class="card-title" style="margin-bottom: 4px;">Lista 1 P2 — Conversores CC-CC (Estudo Guiado)</div>
           <div style="font-size: 0.86rem; color: var(--text-muted);">
-            Regime permanente, componentes ideais e Modo de Condução Contínua (MCC) • 13 exercícios resolvidos passo a passo.
+            Regime permanente, componentes ideais e Modo de Condução Contínua (MCC) • Selecione um exercício na lista à esquerda.
           </div>
         </div>
         <button type="button" id="btn-toggle-global-passos" class="btn-study-global ${estadoLista1P2.ocultarPassos ? "ativo" : ""}" onclick="togglePassosGlobalLista1P2()">
@@ -1277,12 +1313,29 @@ export function renderizarLista1P2() {
       </div>
     </div>
 
-    <div class="study-list-container">
-      ${cardsHTML}
+    <div class="study-workspace">
+      <aside class="study-sidebar" aria-label="Lista de exercícios">
+        <div class="study-sidebar-title">
+          <span>Exercícios</span>
+          <span>${filtrados.length} ${filtrados.length === 1 ? "item" : "itens"}</span>
+        </div>
+        <div class="study-sidebar-list">
+          ${sidebarItemsHTML}
+        </div>
+      </aside>
+
+      <div class="study-main-pane">
+        ${cardHTML}
+      </div>
     </div>
   `;
 
   renderizarMathLista(container);
+}
+
+export function selecionarExercicioLista1P2(id) {
+  estadoLista1P2.selecionadoId = id;
+  renderizarLista1P2();
 }
 
 export function togglePassosGlobalLista1P2() {
