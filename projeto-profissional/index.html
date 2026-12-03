@@ -32,16 +32,22 @@
       </div>
     </header>
 
-    <!-- NAVEGAÇÃO PRINCIPAL: CALCULADORA vs LISTA 1 P2 -->
+    <!-- NAVEGAÇÃO PRINCIPAL: CALCULADORA, AULAS EM SALA E LISTAS P2 -->
     <nav class="main-nav-tabs" aria-label="Modo de uso">
       <button type="button" id="tab-btn-calculadora" class="main-tab-btn active" onclick="alternarAbaPrincipal('calculadora')">
         Calculadora &amp; Osciloscópio
       </button>
-      <button type="button" id="tab-btn-lista1-p2" class="main-tab-btn" onclick="alternarAbaPrincipal('lista1_p2')">
-        Lista 1 P2 — Estudo (Conversores CC-CC) <span class="tab-badge">13 Ex.</span>
-      </button>
       <button type="button" id="tab-btn-aulas-sala" class="main-tab-btn" onclick="alternarAbaPrincipal('aulas_sala')">
-        Aulas em Sala — P2 <span class="tab-badge">5 Itens</span>
+        Aulas em Sala — P2 <span class="tab-badge">3 Itens</span>
+      </button>
+      <button type="button" id="tab-btn-lista1-p2" class="main-tab-btn" onclick="alternarAbaPrincipal('lista1_p2')">
+        Lista 1 P2 — Conversores CC-CC <span class="tab-badge">13 Ex. • Foco P2</span>
+      </button>
+      <button type="button" id="tab-btn-lista2-p2" class="main-tab-btn" onclick="alternarAbaPrincipal('lista2_p2')">
+        Lista 2 P2 — Flyback <span class="tab-badge">2 Itens</span>
+      </button>
+      <button type="button" id="tab-btn-lista3-p2" class="main-tab-btn" onclick="alternarAbaPrincipal('lista3_p2')">
+        Lista 3 P2 <span class="tab-badge">Em breve</span>
       </button>
     </nav>
 
@@ -386,11 +392,17 @@
     </div>
     </div><!-- /#secao-calculadora -->
 
+    <!-- SEÇÃO DE ESTUDO: AULAS EM SALA (QUADRO E CADERNO) -->
+    <section id="secao-aulas-sala" style="display: none;"></section>
+
     <!-- SEÇÃO DE ESTUDO: LISTA 1 P2 (CONVERSORES CC-CC) -->
     <section id="secao-lista1-p2" style="display: none;"></section>
 
-    <!-- SEÇÃO DE ESTUDO: AULAS EM SALA (QUADRO E CADERNO) -->
-    <section id="secao-aulas-sala" style="display: none;"></section>
+    <!-- SEÇÃO DE ESTUDO: LISTA 2 P2 (FLYBACK ISOLADO) -->
+    <section id="secao-lista2-p2" style="display: none;"></section>
+
+    <!-- SEÇÃO DE ESTUDO: LISTA 3 P2 (PRÉ-MODELADA) -->
+    <section id="secao-lista3-p2" style="display: none;"></section>
 
     <footer>
       Desenvolvido por Aderson Carvalho - Outubro/2026 &bull; contato: aderson@alunos.utfpr.edu.br<br>
@@ -398,6 +410,6 @@
     </footer>
   </div>
 
-  <script type="module" src="js/main.js?v=3.0"></script>
+  <script type="module" src="js/main.js?v=3.1"></script>
 </body>
 </html>
