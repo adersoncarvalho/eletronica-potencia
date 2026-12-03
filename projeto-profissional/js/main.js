@@ -47,7 +47,7 @@ import {
   togglePassoIndividualLista1P2,
   filtrarLista1P2,
   obterConfigSimulacaoLista1P2
-} from './lista1_p2.js?v=3.1';
+} from './lista1_p2.js?v=3.2';
 
 import {
   renderizarAulasSala,
@@ -55,7 +55,7 @@ import {
   togglePassoIndividualAulasSala,
   filtrarAulasSala,
   obterConfigSimulacaoAulasSala
-} from './aulas_sala.js?v=3.1';
+} from './aulas_sala.js?v=3.2';
 
 import {
   renderizarLista2P2,
@@ -63,7 +63,7 @@ import {
   togglePassoIndividualLista2P2,
   filtrarLista2P2,
   obterConfigSimulacaoLista2P2
-} from './lista2_p2.js?v=3.1';
+} from './lista2_p2.js?v=3.2';
 
 import {
   renderizarLista3P2,
@@ -1985,32 +1985,27 @@ import {
       flyback_mcc: `
         <svg viewBox="0 0 500 235" xmlns="http://www.w3.org/2000/svg">
           <!-- Lado Primário: Fonte VG -->
-          <line x1="50" y1="45" x2="50" y2="95" stroke="#58a6ff" stroke-width="2.5" />
-          <circle cx="50" cy="117" r="22" stroke="#58a6ff" stroke-width="2.5" fill="#161b22" />
-          <text x="50" y="113" fill="#f0f6fc" font-size="13" font-weight="bold" text-anchor="middle">+</text>
-          <text x="50" y="131" fill="#f0f6fc" font-size="14" font-weight="bold" text-anchor="middle">-</text>
-          <line x1="50" y1="139" x2="50" y2="190" stroke="#58a6ff" stroke-width="2.5" />
-          <text x="20" y="122" fill="#58a6ff" font-size="14" font-weight="bold" text-anchor="end">VG</text>
+          <line x1="50" y1="38" x2="50" y2="92" stroke="#58a6ff" stroke-width="2.5" />
+          <circle cx="50" cy="114" r="22" stroke="#58a6ff" stroke-width="2.5" fill="#161b22" />
+          <text x="50" y="110" fill="#f0f6fc" font-size="13" font-weight="bold" text-anchor="middle">+</text>
+          <text x="50" y="128" fill="#f0f6fc" font-size="14" font-weight="bold" text-anchor="middle">-</text>
+          <line x1="50" y1="136" x2="50" y2="190" stroke="#58a6ff" stroke-width="2.5" />
+          <text x="20" y="119" fill="#58a6ff" font-size="14" font-weight="bold" text-anchor="end">VG</text>
+
+          <!-- Moldura discreta do Transformador -->
+          <rect x="148" y="50" width="112" height="84" rx="6" fill="none" stroke="#30363d" stroke-width="1.5" stroke-dasharray="4,3" />
 
           <!-- Barramentos Primário -->
-          <line x1="50" y1="45" x2="175" y2="45" stroke="#58a6ff" stroke-width="2.5" />
+          <line x1="50" y1="38" x2="175" y2="38" stroke="#58a6ff" stroke-width="2.5" />
           <line x1="50" y1="190" x2="175" y2="190" stroke="#58a6ff" stroke-width="2.5" />
 
-          <!-- Indutor Magnetizante Lm em paralelo com o Primário N1 -->
-          <line x1="120" y1="45" x2="120" y2="62" stroke="#a371f7" stroke-width="2" />
-          <path d="M 120 62 A 8 8 0 0 1 120 78 A 8 8 0 0 1 120 94 A 8 8 0 0 1 120 110 A 8 8 0 0 1 120 126" stroke="#a371f7" stroke-width="2.4" fill="none" />
-          <line x1="120" y1="126" x2="120" y2="142" stroke="#a371f7" stroke-width="2" />
-          <line x1="120" y1="142" x2="175" y2="142" stroke="#58a6ff" stroke-width="2" />
-          <circle cx="120" cy="45" r="3" fill="#58a6ff" />
-          <circle cx="175" cy="142" r="3" fill="#58a6ff" />
-          <text x="103" y="98" fill="#a371f7" font-size="12" font-weight="bold" text-anchor="end">L</text>
-
-          <!-- Enrolamento Primário N1 -->
-          <line x1="175" y1="45" x2="175" y2="62" stroke="#58a6ff" stroke-width="2.5" />
-          <path d="M 175 62 A 8 8 0 0 1 175 78 A 8 8 0 0 1 175 94 A 8 8 0 0 1 175 110 A 8 8 0 0 1 175 126" stroke="#f0883e" stroke-width="2.6" fill="none" />
-          <line x1="175" y1="126" x2="175" y2="152" stroke="#58a6ff" stroke-width="2.5" />
-          <circle cx="163" cy="65" r="3.5" fill="#f85149" />
-          <text x="155" y="100" fill="#f0883e" font-size="12" font-weight="bold" text-anchor="end">N1</text>
+          <!-- Enrolamento Primário N1 (Indutância Magnetizante L) -->
+          <line x1="175" y1="38" x2="175" y2="60" stroke="#58a6ff" stroke-width="2.5" />
+          <path d="M 175 60 A 8 8 0 0 1 175 76 A 8 8 0 0 1 175 92 A 8 8 0 0 1 175 108 A 8 8 0 0 1 175 124" stroke="#f0883e" stroke-width="2.6" fill="none" />
+          <line x1="175" y1="124" x2="175" y2="152" stroke="#58a6ff" stroke-width="2.5" />
+          <circle cx="163" cy="64" r="3.5" fill="#f85149" />
+          <text x="140" y="90" fill="#f0883e" font-size="12" font-weight="bold" text-anchor="end">N1</text>
+          <text x="140" y="106" fill="#a371f7" font-size="11" font-weight="bold" text-anchor="end">(L)</text>
 
           <!-- Chave Q1 no Primário -->
           <circle cx="175" cy="152" r="3" fill="#38bdf8" />
@@ -2019,42 +2014,42 @@ import {
           <line x1="175" y1="180" x2="175" y2="190" stroke="#58a6ff" stroke-width="2.5" />
           <text x="145" y="172" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="end">Q1</text>
 
-          <!-- Núcleo Magnético Isolado (Trafo de Alta Frequência com Entreferro) -->
-          <line x1="196" y1="54" x2="196" y2="134" stroke="#8b949e" stroke-width="2.5" />
-          <line x1="204" y1="54" x2="204" y2="134" stroke="#8b949e" stroke-width="2.5" stroke-dasharray="6,4" />
-          <text x="200" y="34" fill="#8b949e" font-size="10" font-weight="bold" text-anchor="middle">Isolamento</text>
+          <!-- Núcleo Magnético Isolado -->
+          <line x1="200" y1="56" x2="200" y2="128" stroke="#8b949e" stroke-width="2.5" />
+          <line x1="208" y1="56" x2="208" y2="128" stroke="#8b949e" stroke-width="2.5" />
+          <text x="204" y="28" fill="#8b949e" font-size="11" font-weight="bold" text-anchor="middle">N1 : N2</text>
 
           <!-- Enrolamento Secundário N2 (Polaridade Invertida) -->
-          <line x1="225" y1="45" x2="225" y2="62" stroke="#58a6ff" stroke-width="2.5" />
-          <path d="M 225 62 A 8 8 0 0 0 225 78 A 8 8 0 0 0 225 94 A 8 8 0 0 0 225 110 A 8 8 0 0 0 225 126" stroke="#f0883e" stroke-width="2.6" fill="none" />
-          <line x1="225" y1="126" x2="225" y2="190" stroke="#58a6ff" stroke-width="2.5" />
-          <circle cx="237" cy="123" r="3.5" fill="#f85149" />
-          <text x="246" y="100" fill="#f0883e" font-size="12" font-weight="bold">N2</text>
+          <line x1="233" y1="38" x2="233" y2="60" stroke="#58a6ff" stroke-width="2.5" />
+          <path d="M 233 60 A 8 8 0 0 0 233 76 A 8 8 0 0 0 233 92 A 8 8 0 0 0 233 108 A 8 8 0 0 0 233 124" stroke="#f0883e" stroke-width="2.6" fill="none" />
+          <line x1="233" y1="124" x2="233" y2="190" stroke="#58a6ff" stroke-width="2.5" />
+          <circle cx="245" cy="120" r="3.5" fill="#f85149" />
+          <text x="268" y="96" fill="#f0883e" font-size="12" font-weight="bold">N2</text>
 
           <!-- Diodo D no Secundário -->
-          <line x1="225" y1="45" x2="285" y2="45" stroke="#58a6ff" stroke-width="2.5" />
-          <polygon points="285,33 285,57 310,45" fill="#2ea043" />
-          <line x1="310" y1="33" x2="310" y2="57" stroke="#2ea043" stroke-width="3" />
-          <line x1="310" y1="45" x2="445" y2="45" stroke="#58a6ff" stroke-width="2.5" />
-          <text x="297" y="27" fill="#2ea043" font-size="12" font-weight="bold" text-anchor="middle">D</text>
+          <line x1="233" y1="38" x2="288" y2="38" stroke="#58a6ff" stroke-width="2.5" />
+          <polygon points="288,26 288,50 313,38" fill="#2ea043" />
+          <line x1="313" y1="26" x2="313" y2="50" stroke="#2ea043" stroke-width="3" />
+          <line x1="313" y1="38" x2="445" y2="38" stroke="#58a6ff" stroke-width="2.5" />
+          <text x="300" y="20" fill="#2ea043" font-size="12" font-weight="bold" text-anchor="middle">D</text>
 
           <!-- Barramento Inferior Secundário -->
-          <line x1="225" y1="190" x2="445" y2="190" stroke="#58a6ff" stroke-width="2.5" />
+          <line x1="233" y1="190" x2="445" y2="190" stroke="#58a6ff" stroke-width="2.5" />
 
           <!-- Capacitor C -->
-          <line x1="365" y1="45" x2="365" y2="108" stroke="#58a6ff" stroke-width="2" />
+          <line x1="365" y1="38" x2="365" y2="108" stroke="#58a6ff" stroke-width="2" />
           <line x1="349" y1="108" x2="381" y2="108" stroke="#38bdf8" stroke-width="3.5" />
           <line x1="349" y1="120" x2="381" y2="120" stroke="#38bdf8" stroke-width="3.5" />
           <line x1="365" y1="120" x2="365" y2="190" stroke="#58a6ff" stroke-width="2" />
-          <circle cx="365" cy="45" r="3" fill="#58a6ff" />
+          <circle cx="365" cy="38" r="3" fill="#58a6ff" />
           <circle cx="365" cy="190" r="3" fill="#58a6ff" />
           <text x="388" y="118" fill="#38bdf8" font-size="12" font-weight="bold">C</text>
 
           <!-- Resistor de Carga R -->
-          <line x1="445" y1="45" x2="445" y2="88" stroke="#58a6ff" stroke-width="2" />
+          <line x1="445" y1="38" x2="445" y2="88" stroke="#58a6ff" stroke-width="2" />
           <path d="M 445 88 L 445 92 L 437 97 L 453 105 L 437 113 L 453 121 L 437 129 L 453 137 L 445 142 L 445 148" stroke="#e3b341" stroke-width="2.5" fill="none" />
           <line x1="445" y1="148" x2="445" y2="190" stroke="#58a6ff" stroke-width="2" />
-          <circle cx="445" cy="45" r="3" fill="#58a6ff" />
+          <circle cx="445" cy="38" r="3" fill="#58a6ff" />
           <circle cx="445" cy="190" r="3" fill="#58a6ff" />
           <text x="462" y="122" fill="#e3b341" font-size="13" font-weight="bold">R</text>
           <text x="464" y="66" fill="#2ea043" font-size="13" font-weight="bold">+</text>

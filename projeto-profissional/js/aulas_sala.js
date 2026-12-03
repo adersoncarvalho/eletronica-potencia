@@ -2,7 +2,7 @@
 // MÓDULO DE ESTUDO — AULAS EM SALA (QUADRO E CADERNO)
 // ============================================================================
 
-import { SVGS_LISTA1_P2 } from './lista1_p2.js?v=3.1';
+import { SVGS_LISTA1_P2 } from './lista1_p2.js?v=3.2';
 
 const ITENS_AULAS_SALA = [
   {
