@@ -30,9 +30,8 @@ const EXERCICIOS_LISTA2_P2 = [
       <div class="step-box">
         <div class="step-title">1. Origem Topológica e Isolamento Galvânico (Indutor Acoplado)</div>
         <div class="step-desc">
-          <p>• O <strong>Flyback</strong> é derivado do conversor <strong>Buck-Boost</strong> (também conhecido como <em>chopper</em> isolado), substituindo o indutor simples por um <strong>transformador de alta frequência com indutor acoplado</strong> (enrolamentos \\(N_1\\) e \\(N_2\\) com pontos de polaridade invertidos).</p>
-          <p>• <strong>Por que não usar apenas um transformador ideal ou apenas um indutor?</strong> Apenas um transformador ideal transfere potência instantaneamente sem armazenar energia líquida; apenas um indutor armazena energia, mas não oferece isolamento galvânico entre entrada e saída. A solução é o <strong>transformador com indutância magnetizante \\(L\\)</strong> (geralmente construído em núcleo de ferrite com <em>entreferro / air-gap</em> para armazenar energia magnética sem saturar o núcleo).</p>
-          <p>• <strong>Aplicações típicas:</strong> fontes chaveadas (SMPS) isoladas de baixa a média potência (<strong>10 W a 150 W</strong>), carregadores de celular e notebook, drivers de LED isolados, fontes auxiliares industriais e fontes de múltiplas saídas isoladas (basta adicionar enrolamentos secundários com relações \\(N_k/N_1\\) distintas).</p>
+          <p>O Flyback é derivado do conversor Buck-Boost, substituindo o indutor simples por um transformador de alta frequência com indutor acoplado de enrolamentos \\(N_1\\) e \\(N_2\\) com polaridades invertidas. Um transformador ideal apenas transfere potência sem armazenar energia e um indutor comum não oferece isolamento galvânico; por isso o Flyback usa um transformador com indutância magnetizante \\(L\\) e entreferro no núcleo de ferrite para armazenar energia sem saturar.</p>
+          <p>É muito utilizado em fontes chaveadas isoladas de baixa e média potência (10 W a 150 W), como carregadores de celular e notebook, drivers de LED, fontes auxiliares industriais e fontes de múltiplas saídas isoladas.</p>
         </div>
       </div>
 
@@ -40,20 +39,19 @@ const EXERCICIOS_LISTA2_P2 = [
         <div class="step-title">2. Etapas de Operação em MCC e Balanço Volt-Segundo</div>
         ${SVGS_LISTA1_P2.flyback_etapas}
         <div class="step-desc">
-          <p>• <strong>1ª Etapa — \\(t_{\\text{on}} = D T_s\\) (Chave \\(Q_1\\) fechada):</strong> aplica-se \\(V_G\\) diretamente ao primário (\\(-V_G + v_{L1} = 0 \\implies v_{L1} = V_G\\)). Pela inversão de pontos, o diodo \\(D\\) fica reversamente polarizado (\\(i_D = 0\\)). A corrente magnetizante \\(i_L\\) cresce linearmente armazenando energia no núcleo, enquanto o capacitor \\(C\\) sustenta a carga (\\(i_C = -I_o\\)).</p>
-          <p>• <strong>2ª Etapa — \\(t_{\\text{off}} = (1 - D) T_s\\) (Chave \\(Q_1\\) aberta):</strong> a corrente no indutor não varia instantaneamente, invertendo a polaridade nos enrolamentos (efeito <em>flyback</em>). O diodo \\(D\\) entra em condução e reflete \\(V_o\\) ao primário: \\(v_{L1} = -\\frac{N_1}{N_2}V_o\\). A energia armazenada descarrega no capacitor e na carga (\\(i_D = i_C + I_o \\implies i_C = i_D - I_o\\)).</p>
+          <p>Na primeira etapa (\\(t_{\\text{on}} = D T_s\\)), com \\(Q_1\\) fechada, aplica-se \\(V_G\\) diretamente ao primário (\\(v_{L1} = V_G\\)). Pela inversão de polaridade dos enrolamentos, o diodo \\(D\\) fica reversamente polarizado, a corrente magnetizante \\(i_L\\) cresce linearmente armazenando energia no núcleo e o capacitor \\(C\\) sustenta a carga com \\(i_C = -I_o\\).</p>
+          <p>Na segunda etapa (\\(t_{\\text{off}} = (1 - D) T_s\\)), ao abrir \\(Q_1\\), a polaridade nos enrolamentos se inverte (efeito flyback), o diodo \\(D\\) conduz e reflete \\(V_o\\) ao primário (\\(v_{L1} = -\\frac{N_1}{N_2}V_o\\)), descarregando a energia armazenada no capacitor e na carga com \\(i_C = i_D - I_o\\). Aplicando o balanço volt-segundo no primário:</p>
         </div>
         <div class="math-block">\\[ \\overline{v_{L1}} = \\frac{V_G \\cdot D T_s - \\frac{N_1}{N_2} V_o (1 - D) T_s}{T_s} = 0 \\implies \\frac{V_o}{V_G} = \\frac{N_2}{N_1} \\cdot \\frac{D}{1 - D} \\]</div>
       </div>
 
       <div class="step-box">
         <div class="step-title">3. Dedução das Equações de Indutância (L), Capacitância (C) e Formas de Onda</div>
-        <div class="step-desc">• <strong>Indutância magnetizante \\(L\\) (1ª etapa):</strong> tomando \\(v_L = L\\frac{di_L}{dt}\\) com \\(v_L = V_G\\), \\(di_L = \\Delta i_L\\) e \\(dt = D T_s\\):</div>
+        <div class="step-desc"><p>A indutância magnetizante \\(L\\) e a capacitância \\(C\\) são obtidas diretamente da primeira etapa (\\(dt = D T_s\\)):</p></div>
         <div class="math-block">\\[ V_G = L\\frac{\\Delta i_L}{D T_s} \\implies L = \\frac{V_G \\cdot D \\cdot T_s}{\\Delta i_L} = \\frac{V_G \\cdot D}{f_s \\cdot \\Delta i_L} \\]</div>
-        <div class="step-desc">• <strong>Capacitância \\(C\\) (1ª etapa):</strong> tomando \\(|i_C| = C\\frac{dv_C}{dt}\\) com \\(|i_C| = I_o\\), \\(dv_C = \\Delta V_C = \\Delta V_o\\) e \\(dt = D T_s\\):</div>
         <div class="math-block">\\[ I_o = C\\frac{\\Delta V_o}{D T_s} \\implies C = \\frac{I_o \\cdot D \\cdot T_s}{\\Delta V_o} = \\frac{I_o \\cdot D}{f_s \\cdot \\Delta V_o} \\]</div>
         <div class="step-desc">
-          <p>• <strong>Formas de onda principais (MCC):</strong> \\(v_{L1}\\) é retangular (\\(+V_G\\) em \\(t_{\\text{on}}\\) e \\(-\\frac{N_1}{N_2}V_o\\) em \\(t_{\\text{off}}\\)); \\(i_L\\) é triangular sempre positiva; \\(i_Q\\) acompanha \\(i_L\\) em \\(t_{\\text{on}}\\) e anula-se em \\(t_{\\text{off}}\\); \\(i_D\\) é nula em \\(t_{\\text{on}}\\) e assume \\(\\frac{N_1}{N_2}i_L\\) decrescente em \\(t_{\\text{off}}\\); \\(i_C\\) vale \\(-I_o\\) em \\(t_{\\text{on}}\\) e \\(i_D - I_o\\) em \\(t_{\\text{off}}\\); \\(v_C\\) decresce em <strong>reta</strong> em \\(t_{\\text{on}}\\) e recarrega em <strong>parábola côncava para baixo</strong> em \\(t_{\\text{off}}\\) (integral de \\(i_C\\)).</p>
+          <p>Em MCC, \\(v_{L1}\\) é retangular (\\(+V_G\\) em \\(t_{\\text{on}}\\) e \\(-\\frac{N_1}{N_2}V_o\\) em \\(t_{\\text{off}}\\)), \\(i_L\\) é triangular sempre positiva, \\(i_Q\\) acompanha \\(i_L\\) em \\(t_{\\text{on}}\\), \\(i_D\\) conduz \\(\\frac{N_1}{N_2}i_L\\) em \\(t_{\\text{off}}\\), \\(i_C\\) vale \\(-I_o\\) em \\(t_{\\text{on}}\\) e \\(i_D - I_o\\) em \\(t_{\\text{off}}\\), e \\(v_C\\) decresce em reta durante \\(t_{\\text{on}}\\) e recarrega em parábola côncava para baixo durante \\(t_{\\text{off}}\\).</p>
         </div>
         ${SVGS_LISTA1_P2.flyback_formas_onda}
       </div>
@@ -61,9 +59,8 @@ const EXERCICIOS_LISTA2_P2 = [
       <div class="step-box">
         <div class="step-title">4. MCC vs MCD, Esforços nos Semicondutores e Snubber RCD</div>
         <div class="step-desc">
-          <p>• <strong>Fronteira MCC/MCD (Indutância Crítica):</strong> o conversor opera em MCC quando \\(L \\ge L_{\\text{crít}} = \\left(\\frac{N_1}{N_2}\\right)^2 \\frac{(1-D)^2 R}{2 f_s}\\). Em <strong>MCC</strong>, os picos de corrente e a ondulação são menores (ideal para maiores potências), mas surge um <em>zero no semiplano direito (RHP zero)</em> que restringe a banda do controle. Em <strong>MCD</strong>, o núcleo desmagnetiza completamente antes do fim de \\(t_{\\text{off}}\\), simplificando a malha de controle e reduzindo o tamanho do transformador, porém com maiores picos de corrente eficaz e perdas de condução.</p>
-          <p>• <strong>Esforços de tensão:</strong> em \\(t_{\\text{off}}\\), a chave \\(Q_1\\) bloqueia \\(V_{Q1,\\text{máx}} = V_G + \\frac{N_1}{N_2}V_o = \\frac{V_G}{1-D}\\). Em \\(t_{\\text{on}}\\), o diodo \\(D\\) bloqueia \\(V_{D,\\text{máx}} = V_o + \\frac{N_2}{N_1}V_G = \\frac{V_o}{D}\\) (exigindo diodo rápido ou Schottky).</p>
-          <p>• <strong>Indutância de dispersão e Snubber RCD:</strong> no transformador real, parte do fluxo não acopla ao secundário (indutância de dispersão \\(L_{lk}\\)). Ao abrir \\(Q_1\\), a energia \\(\\frac{1}{2}L_{lk}I_{\\text{pico}}^2\\) provoca um pico de sobretensão sobre o MOSFET. Utiliza-se um <strong>grampeador RCD (Snubber)</strong> em paralelo com o primário para limitar essa sobretensão a um nível seguro.</p>
+          <p>O conversor opera em MCC quando \\(L \\ge L_{\\text{crít}} = (N_1/N_2)^2 (1-D)^2 R / (2 f_s)\\), apresentando menores picos de corrente e ondulação, mas com um zero no semiplano direito que dificulta o controle. Em MCD o núcleo desmagnetiza totalmente antes do fim do período, simplificando o controle e reduzindo o transformador, porém com maiores picos de corrente e perdas.</p>
+          <p>Quanto aos esforços de tensão, a chave \\(Q_1\\) bloqueia \\(V_{Q1,\\text{máx}} = V_G + (N_1/N_2)V_o = V_G/(1-D)\\) e o diodo \\(D\\) bloqueia \\(V_{D,\\text{máx}} = V_o + (N_2/N_1)V_G = V_o/D\\). Na prática, a indutância de dispersão \\(L_{lk}\\) do transformador provoca picos de sobretensão ao abrir \\(Q_1\\), exigindo um circuito grampeador RCD (snubber) em paralelo com o primário para proteger o MOSFET.</p>
         </div>
       </div>
     `
