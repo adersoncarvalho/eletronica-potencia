@@ -425,97 +425,150 @@ export const SVGS_LISTA1_P2 = {
   `,
 
   flyback_circuito: `
-    <svg viewBox="0 0 520 202" class="study-svg" role="img" aria-label="Circuito do Conversor Flyback Isolado">
-      <!-- Lado Primário: Fonte VG -->
-      <circle cx="48" cy="98" r="20" fill="none" stroke="var(--accent)" stroke-width="2"/>
-      <text x="48" y="93" fill="var(--accent)" font-size="13" font-weight="bold" text-anchor="middle">+</text>
-      <text x="48" y="110" fill="var(--accent)" font-size="13" font-weight="bold" text-anchor="middle">−</text>
-      <text x="18" y="102" fill="var(--text-title)" font-size="11.5" font-weight="bold" text-anchor="middle">VG</text>
+    <div class="flyback-interactive-wrap" data-fb-widget>
+      <div class="flyback-controls">
+        <button type="button" class="btn-fb-state active-on" data-fb-btn="on" onclick="setEstadoChaveFlyback(this, 'on')">
+          &#9679; Q1 Fechada (ton)
+        </button>
+        <button type="button" class="btn-fb-state" data-fb-btn="off" onclick="setEstadoChaveFlyback(this, 'off')">
+          &#9675; Q1 Aberta (toff)
+        </button>
+        <button type="button" class="btn-fb-state" data-fb-btn="auto" onclick="toggleAnimacaoFlyback(this)">
+          &#9654; Animar Ciclo
+        </button>
+      </div>
 
-      <!-- Barramento Superior da Fonte indo até o centro do paralelo e descendo (espacinho acima do quadradinho) -->
-      <line x1="48" y1="78" x2="48" y2="26" stroke="var(--text-main)" stroke-width="2"/>
-      <line x1="48" y1="26" x2="166" y2="26" stroke="var(--text-main)" stroke-width="2"/>
-      <line x1="166" y1="26" x2="166" y2="48" stroke="var(--text-main)" stroke-width="2"/>
+      <svg viewBox="0 0 520 202" class="study-svg fb-svg" data-state="on" role="img" aria-label="Circuito Interativo do Conversor Flyback Isolado">
+        <!-- Lado Primário: Fonte VG -->
+        <g class="fb-dim-when-off">
+          <circle cx="48" cy="98" r="20" fill="none" stroke="var(--accent)" stroke-width="2"/>
+          <text x="48" y="93" fill="var(--accent)" font-size="13" font-weight="bold" text-anchor="middle">+</text>
+          <text x="48" y="110" fill="var(--accent)" font-size="13" font-weight="bold" text-anchor="middle">−</text>
+          <text x="18" y="102" fill="var(--text-title)" font-size="11.5" font-weight="bold" text-anchor="middle">VG</text>
+          <line x1="48" y1="78" x2="48" y2="26" stroke="var(--text-main)" stroke-width="2"/>
+          <line x1="48" y1="26" x2="166" y2="26" stroke="var(--text-main)" stroke-width="2"/>
+          <line x1="48" y1="118" x2="48" y2="170" stroke="var(--text-main)" stroke-width="2"/>
+          <line x1="48" y1="170" x2="166" y2="170" stroke="var(--text-main)" stroke-width="2"/>
+          <line x1="166" y1="26" x2="166" y2="48" stroke="var(--text-main)" stroke-width="2"/>
+        </g>
 
-      <!-- Barramento Inferior da Fonte até a chave Q1 -->
-      <line x1="48" y1="118" x2="48" y2="170" stroke="var(--text-main)" stroke-width="2"/>
-      <line x1="48" y1="170" x2="166" y2="170" stroke="var(--text-main)" stroke-width="2"/>
+        <!-- Fluxo animado Q1 FECHADA (ton): VG -> L -> Q1 -> VG (Verde Esmeralda) -->
+        <g class="fb-on-only">
+          <path d="M48,78 L48,26 L166,26 L166,48 L132,48 L132,58" fill="none" stroke="#10b981" stroke-width="3.2" class="fb-flow"/>
+          <path d="M132,112.4 L132,124 L166,124 L166,170 L48,170 L48,118" fill="none" stroke="#10b981" stroke-width="3.2" class="fb-flow"/>
+          <line x1="78" y1="18" x2="110" y2="18" stroke="#10b981" stroke-width="1.8"/>
+          <polygon points="110,14 118,18 110,22" fill="#10b981"/>
+          <text x="96" y="12" fill="#10b981" font-size="10" font-weight="bold" text-anchor="middle">iG = iL</text>
+        </g>
 
-      <!-- Seta de corrente iG entrando antes de descer para o paralelo -->
-      <line x1="78" y1="18" x2="110" y2="18" stroke="#58a6ff" stroke-width="1.6"/>
-      <polygon points="110,14 118,18 110,22" fill="#58a6ff"/>
-      <text x="96" y="13" fill="#58a6ff" font-size="10" font-weight="bold" text-anchor="middle">iG</text>
+        <!-- Topo e base do quadradinho paralelo (L || N1) -->
+        <line x1="132" y1="48" x2="200" y2="48" stroke="var(--text-main)" stroke-width="2"/>
+        <circle cx="166" cy="48" r="3" fill="var(--text-title)"/>
+        <line x1="132" y1="124" x2="200" y2="124" stroke="var(--text-main)" stroke-width="2"/>
+        <circle cx="166" cy="124" r="3" fill="var(--text-title)"/>
 
-      <!-- Topo do quadradinho paralelo (L || N1) com nó central -->
-      <line x1="132" y1="48" x2="200" y2="48" stroke="var(--text-main)" stroke-width="2"/>
-      <circle cx="166" cy="48" r="3" fill="var(--text-title)"/>
+        <!-- Ramo Esquerdo do Paralelo: Indutância Magnetizante L -->
+        <line x1="132" y1="48" x2="132" y2="58" stroke="var(--text-main)" stroke-width="2"/>
+        <path d="M132,58 A10,6.8 0 0 1 132,71.6 A10,6.8 0 0 1 132,85.2 A10,6.8 0 0 1 132,98.8 A10,6.8 0 0 1 132,112.4" fill="none" stroke="#a371f7" stroke-width="2.5"/>
+        <line x1="132" y1="112.4" x2="132" y2="124" stroke="var(--text-main)" stroke-width="2"/>
+        <text x="118" y="89" fill="#a371f7" font-size="11.5" font-weight="bold" text-anchor="end">L</text>
 
-      <!-- Ramo Esquerdo do Paralelo: Indutância Magnetizante L (espiras bem marcadas) -->
-      <line x1="132" y1="48" x2="132" y2="58" stroke="var(--text-main)" stroke-width="2"/>
-      <path d="M132,58 A10,6.8 0 0 1 132,71.6 A10,6.8 0 0 1 132,85.2 A10,6.8 0 0 1 132,98.8 A10,6.8 0 0 1 132,112.4" fill="none" stroke="#a371f7" stroke-width="2.3"/>
-      <line x1="132" y1="112.4" x2="132" y2="124" stroke="var(--text-main)" stroke-width="2"/>
-      <text x="118" y="89" fill="#a371f7" font-size="11.5" font-weight="bold" text-anchor="end">L</text>
+        <!-- Ramo Direito do Paralelo: Enrolamento Primário N1 -->
+        <g class="fb-dim-when-on">
+          <line x1="200" y1="48" x2="200" y2="58" stroke="var(--text-main)" stroke-width="2"/>
+          <path d="M200,58 A10,6.8 0 0 1 200,71.6 A10,6.8 0 0 1 200,85.2 A10,6.8 0 0 1 200,98.8 A10,6.8 0 0 1 200,112.4" fill="none" stroke="#f0883e" stroke-width="2.4"/>
+          <line x1="200" y1="112.4" x2="200" y2="124" stroke="var(--text-main)" stroke-width="2"/>
+          <circle cx="189" cy="61" r="3.1" fill="#f85149"/>
+          <text x="183" y="89" fill="#f0883e" font-size="11" font-weight="bold" text-anchor="end">N1</text>
+        </g>
 
-      <!-- Ramo Direito do Paralelo: Enrolamento Primário N1 (espiras bem marcadas) -->
-      <line x1="200" y1="48" x2="200" y2="58" stroke="var(--text-main)" stroke-width="2"/>
-      <path d="M200,58 A10,6.8 0 0 1 200,71.6 A10,6.8 0 0 1 200,85.2 A10,6.8 0 0 1 200,98.8 A10,6.8 0 0 1 200,112.4" fill="none" stroke="#f0883e" stroke-width="2.3"/>
-      <line x1="200" y1="112.4" x2="200" y2="124" stroke="var(--text-main)" stroke-width="2"/>
-      <circle cx="189" cy="61" r="3.1" fill="#f85149"/>
-      <text x="183" y="89" fill="#f0883e" font-size="11" font-weight="bold" text-anchor="end">N1</text>
+        <!-- Fluxo animado Q1 ABERTA (toff) no paralelo L -> N1 (Âmbar) -->
+        <g class="fb-off-only">
+          <path d="M132,112.4 L132,124 L200,124 L200,112.4" fill="none" stroke="#f59e0b" stroke-width="3.2" class="fb-flow"/>
+          <path d="M200,58 L200,48 L132,48 L132,58" fill="none" stroke="#f59e0b" stroke-width="3.2" class="fb-flow"/>
+          <text x="228" y="130" fill="#f59e0b" font-size="9.5" font-weight="bold" text-anchor="middle">N1 &rarr; N2</text>
+        </g>
 
-      <!-- Base do quadradinho paralelo (L || N1) com nó central -->
-      <line x1="132" y1="124" x2="200" y2="124" stroke="var(--text-main)" stroke-width="2"/>
-      <circle cx="166" cy="124" r="3" fill="var(--text-title)"/>
+        <!-- Chave Q1 clicável abaixo do quadradinho -->
+        <g class="fb-q1-hitbox" onclick="setEstadoChaveFlyback(this, 'toggle')" title="Clique para abrir ou fechar Q1">
+          <rect x="136" y="128" width="46" height="40" fill="transparent"/>
+          <line x1="166" y1="124" x2="166" y2="138" stroke="var(--text-main)" stroke-width="2"/>
+          <line x1="166" y1="161" x2="166" y2="170" stroke="var(--text-main)" stroke-width="2"/>
+          <!-- Lâmina FECHADA -->
+          <line x1="166" y1="138" x2="166" y2="161" stroke="#10b981" stroke-width="3.2" class="fb-on-only"/>
+          <!-- Lâmina ABERTA -->
+          <line x1="166" y1="138" x2="150" y2="158" stroke="#f59e0b" stroke-width="2.6" class="fb-off-only"/>
+          <circle cx="166" cy="138" r="3" fill="#38bdf8"/>
+          <circle cx="166" cy="161" r="3" fill="#38bdf8"/>
+          <text x="142" y="156" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="end">Q1</text>
+        </g>
 
-      <!-- Chave Q1 centralizada abaixo do quadradinho -->
-      <line x1="166" y1="124" x2="166" y2="138" stroke="var(--text-main)" stroke-width="2"/>
-      <circle cx="166" cy="138" r="2.8" fill="#38bdf8"/>
-      <line x1="166" y1="138" x2="152" y2="158" stroke="#38bdf8" stroke-width="2.4"/>
-      <circle cx="166" cy="161" r="2.8" fill="#38bdf8"/>
-      <line x1="166" y1="161" x2="166" y2="170" stroke="var(--text-main)" stroke-width="2"/>
-      <text x="142" y="156" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="end">Q1</text>
+        <!-- Núcleo Magnético do Transformador Ideal (N1 : N2) -->
+        <line x1="224" y1="56" x2="224" y2="115" stroke="var(--text-muted)" stroke-width="2.2"/>
+        <line x1="232" y1="56" x2="232" y2="115" stroke="var(--text-muted)" stroke-width="2.2"/>
+        <text x="228" y="34" fill="var(--text-muted)" font-size="10.5" font-weight="bold" text-anchor="middle">N1 : N2</text>
 
-      <!-- Núcleo Magnético do Transformador Ideal (N1 : N2) -->
-      <line x1="224" y1="56" x2="224" y2="115" stroke="var(--text-muted)" stroke-width="2.2"/>
-      <line x1="232" y1="56" x2="232" y2="115" stroke="var(--text-muted)" stroke-width="2.2"/>
-      <text x="228" y="34" fill="var(--text-muted)" font-size="10.5" font-weight="bold" text-anchor="middle">N1 : N2</text>
+        <!-- Enrolamento Secundário N2 e Diodo D (ativos em toff, bloqueados em ton) -->
+        <g class="fb-dim-when-on">
+          <line x1="256" y1="26" x2="256" y2="58" stroke="var(--text-main)" stroke-width="2"/>
+          <path d="M256,58 A10,6.8 0 0 0 256,71.6 A10,6.8 0 0 0 256,85.2 A10,6.8 0 0 0 256,98.8 A10,6.8 0 0 0 256,112.4" fill="none" stroke="#f0883e" stroke-width="2.4"/>
+          <line x1="256" y1="112.4" x2="256" y2="170" stroke="var(--text-main)" stroke-width="2"/>
+          <circle cx="267" cy="109" r="3.1" fill="#f85149"/>
+          <text x="278" y="89" fill="#f0883e" font-size="11" font-weight="bold">N2</text>
+          <line x1="256" y1="26" x2="312" y2="26" stroke="var(--text-main)" stroke-width="2"/>
+          <polygon points="312,15 312,37 336,26" fill="none" stroke="#2ea043" stroke-width="2.2"/>
+          <line x1="336" y1="15" x2="336" y2="37" stroke="#2ea043" stroke-width="2.5"/>
+          <line x1="336" y1="26" x2="388" y2="26" stroke="var(--text-main)" stroke-width="2"/>
+          <line x1="256" y1="170" x2="388" y2="170" stroke="var(--text-main)" stroke-width="2"/>
+          <text x="324" y="11" fill="#2ea043" font-size="11" font-weight="bold" text-anchor="middle">D</text>
+        </g>
 
-      <!-- Enrolamento Secundário N2 (Polaridade Invertida, espiras bem marcadas) -->
-      <line x1="256" y1="26" x2="256" y2="58" stroke="var(--text-main)" stroke-width="2"/>
-      <path d="M256,58 A10,6.8 0 0 0 256,71.6 A10,6.8 0 0 0 256,85.2 A10,6.8 0 0 0 256,98.8 A10,6.8 0 0 0 256,112.4" fill="none" stroke="#f0883e" stroke-width="2.3"/>
-      <line x1="256" y1="112.4" x2="256" y2="170" stroke="var(--text-main)" stroke-width="2"/>
-      <circle cx="267" cy="109" r="3.1" fill="#f85149"/>
-      <text x="278" y="89" fill="#f0883e" font-size="11" font-weight="bold">N2</text>
+        <!-- Badge de status do Diodo -->
+        <text x="324" y="51" fill="#f85149" font-size="9.5" font-weight="bold" text-anchor="middle" class="fb-on-only">D bloqueado</text>
+        <text x="324" y="51" fill="#10b981" font-size="9.5" font-weight="bold" text-anchor="middle" class="fb-off-only">D conduz (iD)</text>
 
-      <!-- Diodo D no Secundário -->
-      <line x1="256" y1="26" x2="312" y2="26" stroke="var(--text-main)" stroke-width="2"/>
-      <polygon points="312,15 312,37 336,26" fill="none" stroke="#2ea043" stroke-width="2.2"/>
-      <line x1="336" y1="15" x2="336" y2="37" stroke="#2ea043" stroke-width="2.5"/>
-      <line x1="336" y1="26" x2="462" y2="26" stroke="var(--text-main)" stroke-width="2"/>
-      <text x="324" y="11" fill="#2ea043" font-size="11" font-weight="bold" text-anchor="middle">D</text>
+        <!-- Saída C || R -->
+        <line x1="388" y1="26" x2="462" y2="26" stroke="var(--text-main)" stroke-width="2"/>
+        <line x1="388" y1="170" x2="462" y2="170" stroke="var(--text-main)" stroke-width="2"/>
+        <circle cx="388" cy="26" r="3" fill="var(--text-title)"/>
+        <circle cx="388" cy="170" r="3" fill="var(--text-title)"/>
+        <line x1="388" y1="26" x2="388" y2="92" stroke="var(--text-main)" stroke-width="2"/>
+        <line x1="373" y1="92" x2="403" y2="92" stroke="#38bdf8" stroke-width="2.4"/>
+        <line x1="373" y1="104" x2="403" y2="104" stroke="#38bdf8" stroke-width="2.4"/>
+        <line x1="388" y1="104" x2="388" y2="170" stroke="var(--text-main)" stroke-width="2"/>
+        <text x="366" y="102" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="end">C</text>
 
-      <!-- Barramento Inferior Secundário -->
-      <line x1="256" y1="170" x2="462" y2="170" stroke="var(--text-main)" stroke-width="2"/>
+        <line x1="462" y1="26" x2="462" y2="68" stroke="var(--text-main)" stroke-width="2"/>
+        <polyline points="462,68 454,74 470,82 454,90 470,98 454,106 470,114 462,120" fill="none" stroke="#e3b341" stroke-width="2"/>
+        <line x1="462" y1="120" x2="462" y2="170" stroke="var(--text-main)" stroke-width="2"/>
+        <text x="478" y="99" fill="#e3b341" font-size="11" font-weight="bold">R</text>
+        <text x="498" y="52" fill="#2ea043" font-size="12" font-weight="bold">+</text>
+        <text x="495" y="100" fill="var(--text-title)" font-size="11" font-weight="bold">Vo</text>
+        <text x="498" y="152" fill="#f85149" font-size="12" font-weight="bold">−</text>
 
-      <!-- Capacitor C -->
-      <circle cx="388" cy="26" r="3" fill="var(--text-title)"/>
-      <circle cx="388" cy="170" r="3" fill="var(--text-title)"/>
-      <line x1="388" y1="26" x2="388" y2="92" stroke="var(--text-main)" stroke-width="2"/>
-      <line x1="373" y1="92" x2="403" y2="92" stroke="#38bdf8" stroke-width="2.4"/>
-      <line x1="373" y1="104" x2="403" y2="104" stroke="#38bdf8" stroke-width="2.4"/>
-      <line x1="388" y1="104" x2="388" y2="170" stroke="var(--text-main)" stroke-width="2"/>
-      <text x="366" y="102" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="end">C</text>
+        <!-- Fluxo animado Q1 FECHADA (ton) na saída: C alimenta R sozinho (Azul Ciano) -->
+        <g class="fb-on-only">
+          <path d="M388,90 L388,26 L462,26 L462,68" fill="none" stroke="#38bdf8" stroke-width="3" class="fb-flow"/>
+          <path d="M462,120 L462,170 L388,170 L388,106" fill="none" stroke="#38bdf8" stroke-width="3" class="fb-flow"/>
+          <text x="425" y="18" fill="#38bdf8" font-size="9.5" font-weight="bold" text-anchor="middle">C &rarr; R (iC = −Io)</text>
+        </g>
 
-      <!-- Carga R -->
-      <line x1="462" y1="26" x2="462" y2="68" stroke="var(--text-main)" stroke-width="2"/>
-      <polyline points="462,68 454,74 470,82 454,90 470,98 454,106 470,114 462,120" fill="none" stroke="#e3b341" stroke-width="2"/>
-      <line x1="462" y1="120" x2="462" y2="170" stroke="var(--text-main)" stroke-width="2"/>
-      <text x="478" y="99" fill="#e3b341" font-size="11" font-weight="bold">R</text>
-      <text x="498" y="52" fill="#2ea043" font-size="12" font-weight="bold">+</text>
-      <text x="495" y="100" fill="var(--text-title)" font-size="11" font-weight="bold">Vo</text>
-      <text x="498" y="152" fill="#f85149" font-size="12" font-weight="bold">−</text>
-      <text x="260" y="192" fill="#a371f7" font-size="10" font-weight="bold" text-anchor="middle">Modelo equivalente do Flyback: indutância magnetizante L em paralelo com o primário N1</text>
-    </svg>
+        <!-- Fluxo animado Q1 ABERTA (toff) no secundário: N2 -> D -> C e R (Âmbar) -->
+        <g class="fb-off-only">
+          <path d="M256,58 L256,26 L462,26 L462,68" fill="none" stroke="#f59e0b" stroke-width="3.2" class="fb-flow"/>
+          <path d="M462,120 L462,170 L256,170 L256,112.4" fill="none" stroke="#f59e0b" stroke-width="3.2" class="fb-flow"/>
+          <path d="M388,26 L388,90" fill="none" stroke="#38bdf8" stroke-width="2.6" class="fb-flow"/>
+          <path d="M388,106 L388,170" fill="none" stroke="#38bdf8" stroke-width="2.6" class="fb-flow"/>
+          <text x="425" y="18" fill="#f59e0b" font-size="9.5" font-weight="bold" text-anchor="middle">Recarrega C + R</text>
+        </g>
+
+        <text x="260" y="192" fill="var(--text-muted)" font-size="9.5" font-weight="bold" text-anchor="middle">Dica: clique diretamente na chave Q1 ou use os botões acima para alternar a condução</text>
+      </svg>
+
+      <div class="flyback-live-status state-on" data-fb-status>
+        1ª Etapa (Q1 FECHADA): VG carrega o indutor L (iL sobe) • Diodo D bloqueado • Capacitor C alimenta R sozinho.
+      </div>
+    </div>
   `,
 
   flyback_etapas: `

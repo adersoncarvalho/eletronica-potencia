@@ -42,13 +42,14 @@ import {
 } from './graficos.js?v=2.8';
 
 import {
+  SVGS_LISTA1_P2,
   renderizarLista1P2,
   selecionarExercicioLista1P2,
   togglePassosGlobalLista1P2,
   togglePassoIndividualLista1P2,
   filtrarLista1P2,
   obterConfigSimulacaoLista1P2
-} from './lista1_p2.js?v=4.0';
+} from './lista1_p2.js?v=4.1';
 
 import {
   renderizarSlidesP2,
@@ -2457,7 +2458,9 @@ import {
 
     function atualizarEsquematico(topologiaId) {
       const container = document.getElementById("schematic-display");
-      if (esquematicosSVG[topologiaId]) {
+      if (topologiaId === "flyback_mcc" && SVGS_LISTA1_P2?.flyback_circuito) {
+        container.innerHTML = SVGS_LISTA1_P2.flyback_circuito;
+      } else if (esquematicosSVG[topologiaId]) {
         container.innerHTML = esquematicosSVG[topologiaId];
       } else {
         container.innerHTML = esquematicosSVG.trifasico_placeholder;
@@ -3652,6 +3655,76 @@ function restaurarRotaDaURL() {
   }
 }
 
+const flybackAnimTimers = new WeakMap();
+
+function aplicarVisualChaveFlyback(wrap, estado) {
+  if (!wrap) return;
+  const svg = wrap.querySelector(".fb-svg");
+  const statusEl = wrap.querySelector("[data-fb-status]");
+  const btnOn = wrap.querySelector('[data-fb-btn="on"]');
+  const btnOff = wrap.querySelector('[data-fb-btn="off"]');
+  if (!svg) return;
+
+  svg.setAttribute("data-state", estado);
+  if (btnOn) btnOn.classList.toggle("active-on", estado === "on");
+  if (btnOff) btnOff.classList.toggle("active-off", estado === "off");
+
+  if (statusEl) {
+    statusEl.classList.toggle("state-on", estado === "on");
+    statusEl.classList.toggle("state-off", estado === "off");
+    statusEl.textContent = estado === "on"
+      ? "1ª Etapa (Q1 FECHADA): VG carrega o indutor L (iL sobe) • Diodo D bloqueado • Capacitor C alimenta R sozinho."
+      : "2ª Etapa (Q1 ABERTA): Fonte isolada • L descarrega via N1 → N2 • Diodo D conduz recarregando C e alimentando R.";
+  }
+}
+
+function pararAnimacaoFlyback(wrap) {
+  if (!wrap) return;
+  const timer = flybackAnimTimers.get(wrap);
+  if (timer) {
+    clearInterval(timer);
+    flybackAnimTimers.delete(wrap);
+  }
+  const btnAuto = wrap.querySelector('[data-fb-btn="auto"]');
+  if (btnAuto) {
+    btnAuto.classList.remove("active-auto");
+    btnAuto.innerHTML = "&#9654; Animar Ciclo";
+  }
+}
+
+function setEstadoChaveFlyback(el, estado) {
+  const wrap = el?.closest("[data-fb-widget]");
+  if (!wrap) return;
+  pararAnimacaoFlyback(wrap);
+  const svg = wrap.querySelector(".fb-svg");
+  const atual = svg?.getAttribute("data-state") || "on";
+  const proximo = estado === "toggle" ? (atual === "on" ? "off" : "on") : estado;
+  aplicarVisualChaveFlyback(wrap, proximo);
+}
+
+function toggleAnimacaoFlyback(btn) {
+  const wrap = btn?.closest("[data-fb-widget]");
+  if (!wrap) return;
+  if (flybackAnimTimers.has(wrap)) {
+    pararAnimacaoFlyback(wrap);
+    return;
+  }
+  btn.classList.add("active-auto");
+  btn.innerHTML = "&#9632; Parar Animação";
+  const timer = setInterval(() => {
+    if (!document.body.contains(wrap)) {
+      pararAnimacaoFlyback(wrap);
+      return;
+    }
+    const svg = wrap.querySelector(".fb-svg");
+    const atual = svg?.getAttribute("data-state") || "on";
+    aplicarVisualChaveFlyback(wrap, atual === "on" ? "off" : "on");
+  }, 1800);
+  flybackAnimTimers.set(wrap, timer);
+}
+
+window.setEstadoChaveFlyback = setEstadoChaveFlyback;
+window.toggleAnimacaoFlyback = toggleAnimacaoFlyback;
 window.toggleCalcSidebar = toggleCalcSidebar;
 window.toggleStudySidebar = toggleStudySidebar;
 window.fecharTodosDrawers = fecharTodosDrawers;

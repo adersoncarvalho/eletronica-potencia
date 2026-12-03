@@ -1095,6 +1095,127 @@ body.light-mode .study-memorize-box {
   border-color: rgba(154, 103, 0, 0.3);
 }
 
+/* ==========================================================================
+   CIRCUITO INTERATIVO FLYBACK (ABRIR / FECHAR CHAVE Q1 E FLUXO DE CORRENTE)
+   ========================================================================== */
+.flyback-interactive-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.flyback-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-fb-state {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--card-border);
+  background: var(--input-bg);
+  color: var(--text-main);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.btn-fb-state:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-fb-state.active-on {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: #10b981;
+  color: #10b981;
+}
+
+.btn-fb-state.active-off {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: #f59e0b;
+  color: #f59e0b;
+}
+
+.btn-fb-state.active-auto {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: #38bdf8;
+  color: #38bdf8;
+}
+
+@keyframes fbFlowForward {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+.fb-flow {
+  stroke-dasharray: 7 5;
+  animation: fbFlowForward 0.75s linear infinite;
+}
+
+.fb-svg .fb-on-only,
+.fb-svg .fb-off-only {
+  transition: opacity 0.2s ease;
+}
+
+.fb-svg[data-state="on"] .fb-off-only {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fb-svg[data-state="off"] .fb-on-only {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fb-svg[data-state="on"] .fb-dim-when-on {
+  opacity: 0.28;
+}
+
+.fb-svg[data-state="off"] .fb-dim-when-off {
+  opacity: 0.28;
+}
+
+.fb-q1-hitbox {
+  cursor: pointer;
+}
+
+.flyback-live-status {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--card-border);
+  background: var(--input-bg);
+  color: var(--text-title);
+  text-align: center;
+  max-width: 560px;
+  width: 100%;
+}
+
+.flyback-live-status.state-on {
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #34d399;
+}
+
+.flyback-live-status.state-off {
+  border-color: rgba(245, 158, 11, 0.45);
+  color: #fbbf24;
+}
+
+body.light-mode .flyback-live-status.state-on {
+  color: #047857;
+}
+
+body.light-mode .flyback-live-status.state-off {
+  color: #b45309;
+}
+
 .study-items {
   margin: 8px 0 0 20px;
   display: flex;
