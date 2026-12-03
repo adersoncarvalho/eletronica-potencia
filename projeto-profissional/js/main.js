@@ -48,7 +48,7 @@ import {
   togglePassoIndividualLista1P2,
   filtrarLista1P2,
   obterConfigSimulacaoLista1P2
-} from './lista1_p2.js?v=3.9';
+} from './lista1_p2.js?v=4.0';
 
 import {
   renderizarSlidesP2,
@@ -2002,37 +2002,39 @@ import {
           <line x1="46" y1="136" x2="46" y2="190" stroke="#58a6ff" stroke-width="2.5" />
           <text x="18" y="119" fill="#58a6ff" font-size="14" font-weight="bold" text-anchor="end">VG</text>
 
-          <!-- Barramentos Primário -->
-          <line x1="46" y1="38" x2="192" y2="38" stroke="#58a6ff" stroke-width="2.5" />
+          <!-- Barramentos Primário (sobe e desce no centro do quadradinho paralelo com espacinho) -->
+          <line x1="46" y1="38" x2="158" y2="38" stroke="#58a6ff" stroke-width="2.5" />
+          <line x1="158" y1="38" x2="158" y2="56" stroke="#58a6ff" stroke-width="2.5" />
           <line x1="46" y1="190" x2="158" y2="190" stroke="#58a6ff" stroke-width="2.5" />
 
-          <!-- Seta de corrente iG entrando antes da divisão no paralelo L || N1 -->
+          <!-- Seta de corrente iG entrando antes de descer para o paralelo -->
           <line x1="68" y1="28" x2="98" y2="28" stroke="#58a6ff" stroke-width="1.8" />
           <polygon points="98,24 106,28 98,32" fill="#58a6ff" />
           <text x="86" y="21" fill="#58a6ff" font-size="11" font-weight="bold" text-anchor="middle">iG</text>
 
-          <!-- Nó de divisão superior (L em paralelo com N1 formando um quadradinho) -->
-          <circle cx="124" cy="38" r="3.5" fill="#58a6ff" />
+          <!-- Topo do quadradinho paralelo (L || N1) -->
+          <line x1="124" y1="56" x2="192" y2="56" stroke="#58a6ff" stroke-width="2.5" />
+          <circle cx="158" cy="56" r="3.5" fill="#58a6ff" />
 
-          <!-- Ramo Esquerdo: Indutância Magnetizante L -->
-          <line x1="124" y1="38" x2="124" y2="56" stroke="#58a6ff" stroke-width="2.5" />
-          <path d="M 124 56 A 8 8 0 0 1 124 72 A 8 8 0 0 1 124 88 A 8 8 0 0 1 124 104 A 8 8 0 0 1 124 120" stroke="#a371f7" stroke-width="2.6" fill="none" />
-          <line x1="124" y1="120" x2="124" y2="136" stroke="#58a6ff" stroke-width="2.5" />
-          <text x="108" y="92" fill="#a371f7" font-size="13" font-weight="bold" text-anchor="end">L</text>
+          <!-- Ramo Esquerdo: Indutância Magnetizante L (espiras bem marcadas) -->
+          <line x1="124" y1="56" x2="124" y2="66" stroke="#58a6ff" stroke-width="2.5" />
+          <path d="M 124 66 A 11 7.5 0 0 1 124 81 A 11 7.5 0 0 1 124 96 A 11 7.5 0 0 1 124 111 A 11 7.5 0 0 1 124 126" stroke="#a371f7" stroke-width="2.5" fill="none" />
+          <line x1="124" y1="126" x2="124" y2="138" stroke="#58a6ff" stroke-width="2.5" />
+          <text x="108" y="99" fill="#a371f7" font-size="13" font-weight="bold" text-anchor="end">L</text>
 
-          <!-- Ramo Direito: Enrolamento Primário N1 -->
-          <line x1="192" y1="38" x2="192" y2="56" stroke="#58a6ff" stroke-width="2.5" />
-          <path d="M 192 56 A 8 8 0 0 1 192 72 A 8 8 0 0 1 192 88 A 8 8 0 0 1 192 104 A 8 8 0 0 1 192 120" stroke="#f0883e" stroke-width="2.6" fill="none" />
-          <line x1="192" y1="120" x2="192" y2="136" stroke="#58a6ff" stroke-width="2.5" />
-          <circle cx="180" cy="60" r="3.5" fill="#f85149" />
-          <text x="173" y="92" fill="#f0883e" font-size="12" font-weight="bold" text-anchor="end">N1</text>
+          <!-- Ramo Direito: Enrolamento Primário N1 (espiras bem marcadas) -->
+          <line x1="192" y1="56" x2="192" y2="66" stroke="#58a6ff" stroke-width="2.5" />
+          <path d="M 192 66 A 11 7.5 0 0 1 192 81 A 11 7.5 0 0 1 192 96 A 11 7.5 0 0 1 192 111 A 11 7.5 0 0 1 192 126" stroke="#f0883e" stroke-width="2.5" fill="none" />
+          <line x1="192" y1="126" x2="192" y2="138" stroke="#58a6ff" stroke-width="2.5" />
+          <circle cx="180" cy="69" r="3.5" fill="#f85149" />
+          <text x="173" y="99" fill="#f0883e" font-size="12" font-weight="bold" text-anchor="end">N1</text>
 
-          <!-- Fechamento inferior do paralelo L || N1 -->
-          <line x1="124" y1="136" x2="192" y2="136" stroke="#58a6ff" stroke-width="2.5" />
-          <circle cx="158" cy="136" r="3.5" fill="#58a6ff" />
+          <!-- Base do quadradinho paralelo L || N1 -->
+          <line x1="124" y1="138" x2="192" y2="138" stroke="#58a6ff" stroke-width="2.5" />
+          <circle cx="158" cy="138" r="3.5" fill="#58a6ff" />
 
           <!-- Chave Q1 abaixo da associação paralela -->
-          <line x1="158" y1="136" x2="158" y2="152" stroke="#58a6ff" stroke-width="2.5" />
+          <line x1="158" y1="138" x2="158" y2="152" stroke="#58a6ff" stroke-width="2.5" />
           <circle cx="158" cy="152" r="3" fill="#38bdf8" />
           <line x1="158" y1="152" x2="141" y2="176" stroke="#38bdf8" stroke-width="2.6" />
           <circle cx="158" cy="180" r="3" fill="#38bdf8" />
@@ -2040,26 +2042,26 @@ import {
           <text x="130" y="172" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="end">Q1</text>
 
           <!-- Núcleo Magnético Isolado -->
-          <line x1="214" y1="54" x2="214" y2="124" stroke="#8b949e" stroke-width="2.5" />
-          <line x1="222" y1="54" x2="222" y2="124" stroke="#8b949e" stroke-width="2.5" />
-          <text x="218" y="28" fill="#8b949e" font-size="11" font-weight="bold" text-anchor="middle">N1 : N2</text>
+          <line x1="216" y1="64" x2="216" y2="128" stroke="#8b949e" stroke-width="2.5" />
+          <line x1="224" y1="64" x2="224" y2="128" stroke="#8b949e" stroke-width="2.5" />
+          <text x="220" y="34" fill="#8b949e" font-size="11" font-weight="bold" text-anchor="middle">N1 : N2</text>
 
-          <!-- Enrolamento Secundário N2 (Polaridade Invertida) -->
-          <line x1="244" y1="38" x2="244" y2="56" stroke="#58a6ff" stroke-width="2.5" />
-          <path d="M 244 56 A 8 8 0 0 0 244 72 A 8 8 0 0 0 244 88 A 8 8 0 0 0 244 104 A 8 8 0 0 0 244 120" stroke="#f0883e" stroke-width="2.6" fill="none" />
-          <line x1="244" y1="120" x2="244" y2="190" stroke="#58a6ff" stroke-width="2.5" />
-          <circle cx="256" cy="116" r="3.5" fill="#f85149" />
-          <text x="268" y="92" fill="#f0883e" font-size="12" font-weight="bold">N2</text>
+          <!-- Enrolamento Secundário N2 (Polaridade Invertida, espiras bem marcadas) -->
+          <line x1="248" y1="38" x2="248" y2="66" stroke="#58a6ff" stroke-width="2.5" />
+          <path d="M 248 66 A 11 7.5 0 0 0 248 81 A 11 7.5 0 0 0 248 96 A 11 7.5 0 0 0 248 111 A 11 7.5 0 0 0 248 126" stroke="#f0883e" stroke-width="2.5" fill="none" />
+          <line x1="248" y1="126" x2="248" y2="190" stroke="#58a6ff" stroke-width="2.5" />
+          <circle cx="260" cy="122" r="3.5" fill="#f85149" />
+          <text x="272" y="99" fill="#f0883e" font-size="12" font-weight="bold">N2</text>
 
           <!-- Diodo D no Secundário -->
-          <line x1="244" y1="38" x2="294" y2="38" stroke="#58a6ff" stroke-width="2.5" />
+          <line x1="248" y1="38" x2="294" y2="38" stroke="#58a6ff" stroke-width="2.5" />
           <polygon points="294,26 294,50 319,38" fill="#2ea043" />
           <line x1="319" y1="26" x2="319" y2="50" stroke="#2ea043" stroke-width="3" />
           <line x1="319" y1="38" x2="445" y2="38" stroke="#58a6ff" stroke-width="2.5" />
           <text x="306" y="20" fill="#2ea043" font-size="12" font-weight="bold" text-anchor="middle">D</text>
 
           <!-- Barramento Inferior Secundário -->
-          <line x1="244" y1="190" x2="445" y2="190" stroke="#58a6ff" stroke-width="2.5" />
+          <line x1="248" y1="190" x2="445" y2="190" stroke="#58a6ff" stroke-width="2.5" />
 
           <!-- Capacitor C -->
           <line x1="365" y1="38" x2="365" y2="108" stroke="#58a6ff" stroke-width="2" />
