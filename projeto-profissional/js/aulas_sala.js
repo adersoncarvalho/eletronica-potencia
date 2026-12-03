@@ -2,7 +2,7 @@
 // MÓDULO DE ESTUDO — AULAS EM SALA (QUADRO E CADERNO)
 // ============================================================================
 
-import { SVGS_LISTA1_P2 } from './lista1_p2.js?v=2.7';
+import { SVGS_LISTA1_P2 } from './lista1_p2.js?v=2.8';
 
 const ITENS_AULAS_SALA = [
   {
@@ -204,8 +204,9 @@ const ITENS_AULAS_SALA = [
         <div class="step-desc">• <strong>Capacitância \\(C\\) (1ª etapa):</strong> tomando \\(|i_C| = C\\frac{dv_C}{dt}\\) com \\(|i_C| = I_o\\), \\(dv_C = \\Delta V_C = \\Delta V_o\\) e \\(dt = D T_s\\):</div>
         <div class="math-block">\\[ I_o = C\\frac{\\Delta V_o}{D T_s} \\implies C = \\frac{I_o \\cdot D \\cdot T_s}{\\Delta V_o} = \\frac{I_o \\cdot D}{f_s \\cdot \\Delta V_o} \\]</div>
         <div class="step-desc">
-          <p>• <strong>Formas de onda principais (MCC):</strong> \\(v_{L1}\\) é retangular (\\(+V_G\\) em \\(t_{\\text{on}}\\) e \\(-\\frac{N_1}{N_2}V_o\\) em \\(t_{\\text{off}}\\)); \\(i_L\\) é triangular sempre positiva; \\(i_Q\\) acompanha \\(i_L\\) em \\(t_{\\text{on}}\\) e anula-se em \\(t_{\\text{off}}\\); \\(i_D\\) é nula em \\(t_{\\text{on}}\\) e assume \\(\\frac{N_1}{N_2}i_L\\) decrescente em \\(t_{\\text{off}}\\); \\(i_C\\) vale \\(-I_o\\) em \\(t_{\\text{on}}\\) e \\(i_D - I_o\\) em \\(t_{\\text{off}}\\); \\(v_C\\) decresce linearmente em \\(t_{\\text{on}}\\) e recarrega em \\(t_{\\text{off}}\\).</p>
+          <p>• <strong>Formas de onda principais (MCC):</strong> \\(v_{L1}\\) é retangular (\\(+V_G\\) em \\(t_{\\text{on}}\\) e \\(-\\frac{N_1}{N_2}V_o\\) em \\(t_{\\text{off}}\\)); \\(i_L\\) é triangular sempre positiva; \\(i_Q\\) acompanha \\(i_L\\) em \\(t_{\\text{on}}\\) e anula-se em \\(t_{\\text{off}}\\); \\(i_D\\) é nula em \\(t_{\\text{on}}\\) e assume \\(\\frac{N_1}{N_2}i_L\\) decrescente em \\(t_{\\text{off}}\\); \\(i_C\\) vale \\(-I_o\\) em \\(t_{\\text{on}}\\) e \\(i_D - I_o\\) em \\(t_{\\text{off}}\\); \\(v_C\\) decresce em <strong>reta</strong> em \\(t_{\\text{on}}\\) e recarrega em <strong>parábola côncava para baixo</strong> em \\(t_{\\text{off}}\\) (integral de \\(i_C\\)).</p>
         </div>
+        ${SVGS_LISTA1_P2.flyback_formas_onda}
       </div>
 
       <div class="step-box">

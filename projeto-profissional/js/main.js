@@ -31,7 +31,7 @@ import {
   gerarAbacoPuchlowskiSVG,
   gerarAbacoPuchlowskiA02SVG,
   executarCalculo
-} from './calculos.js?v=2.3';
+} from './calculos.js?v=2.8';
 
 import {
   atualizarGrafico,
@@ -39,7 +39,7 @@ import {
   exportarCSV,
   salvarOsciloscopioPNG,
   toggleFormatoMeasure
-} from './graficos.js?v=2.2';
+} from './graficos.js?v=2.8';
 
 import {
   renderizarLista1P2,
@@ -47,7 +47,7 @@ import {
   togglePassoIndividualLista1P2,
   filtrarLista1P2,
   obterConfigSimulacaoLista1P2
-} from './lista1_p2.js?v=2.7';
+} from './lista1_p2.js?v=2.8';
 
 import {
   renderizarAulasSala,
@@ -55,7 +55,7 @@ import {
   togglePassoIndividualAulasSala,
   filtrarAulasSala,
   obterConfigSimulacaoAulasSala
-} from './aulas_sala.js?v=2.7';
+} from './aulas_sala.js?v=2.8';
 
     // Submodelos por categoria
     const topologiasPorCategoria = {

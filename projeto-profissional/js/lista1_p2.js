@@ -537,6 +537,71 @@ export const SVGS_LISTA1_P2 = {
       <text x="456" y="86" fill="#38bdf8" font-size="9" text-anchor="middle">iC = iD − Io</text>
       <text x="420" y="140" fill="var(--text-muted)" font-size="9.2" text-anchor="middle">Núcleo desmagnetiza e transfere energia p/ saída</text>
     </svg>
+  `,
+
+  flyback_formas_onda: `
+    <svg viewBox="0 0 540 390" class="study-svg" role="img" aria-label="Formas de Onda do Conversor Flyback em MCC: vL1, iL, iQ, iD, iC e vC">
+      <!-- Guias verticais ton / toff (2 períodos) -->
+      <line x1="176" y1="12" x2="176" y2="366" stroke="var(--card-border)" stroke-dasharray="3,3"/>
+      <line x1="296" y1="12" x2="296" y2="366" stroke="var(--card-border)" stroke-dasharray="3,3"/>
+      <line x1="400" y1="12" x2="400" y2="366" stroke="var(--card-border)" stroke-dasharray="3,3"/>
+      <line x1="520" y1="12" x2="520" y2="366" stroke="var(--card-border)" stroke-dasharray="3,3"/>
+
+      <!-- 1. vL1(t) -->
+      <text x="10" y="34" fill="#a371f7" font-size="10.5" font-weight="bold">vL1(t)</text>
+      <line x1="72" y1="36" x2="520" y2="36" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="2,2"/>
+      <polyline points="72,36 72,18 176,18 176,52 296,52 296,18 400,18 400,52 520,52" fill="none" stroke="#a371f7" stroke-width="2.2"/>
+      <text x="66" y="21" fill="#a371f7" font-size="8.5" text-anchor="end">+VG</text>
+      <text x="66" y="55" fill="#a371f7" font-size="8.2" text-anchor="end">−(N1/N2)Vo</text>
+      <text x="124" y="13" fill="var(--text-muted)" font-size="8.5" text-anchor="middle">ton</text>
+      <text x="236" y="13" fill="var(--text-muted)" font-size="8.5" text-anchor="middle">toff</text>
+
+      <!-- 2. iL(t) -->
+      <text x="10" y="92" fill="#f0883e" font-size="10.5" font-weight="bold">iL(t)</text>
+      <line x1="72" y1="110" x2="520" y2="110" stroke="var(--text-muted)" stroke-width="1"/>
+      <polyline points="72,96 176,74 296,96 400,74 520,96" fill="none" stroke="#f0883e" stroke-width="2.2"/>
+      <text x="66" y="77" fill="#f0883e" font-size="8.5" text-anchor="end">ILmáx</text>
+      <text x="66" y="99" fill="#f0883e" font-size="8.5" text-anchor="end">ILmín</text>
+      <text x="236" y="76" fill="var(--text-muted)" font-size="8.5" text-anchor="middle">ΔiL (MCC)</text>
+
+      <!-- 3. iQ(t) -->
+      <text x="10" y="152" fill="#2ea043" font-size="10.5" font-weight="bold">iQ(t)</text>
+      <line x1="72" y1="170" x2="520" y2="170" stroke="var(--text-muted)" stroke-width="1"/>
+      <polyline points="72,170 72,156 176,134 176,170 296,170 296,156 400,134 400,170 520,170" fill="none" stroke="#2ea043" stroke-width="2.2"/>
+      <text x="66" y="137" fill="#2ea043" font-size="8.5" text-anchor="end">ILmáx</text>
+      <text x="66" y="172" fill="var(--text-muted)" font-size="8.5" text-anchor="end">0</text>
+
+      <!-- 4. iD(t) -->
+      <text x="10" y="212" fill="#f85149" font-size="10.5" font-weight="bold">iD(t)</text>
+      <line x1="72" y1="230" x2="520" y2="230" stroke="var(--text-muted)" stroke-width="1"/>
+      <polyline points="72,230 176,230 176,194 296,214 296,230 400,230 400,194 520,214" fill="none" stroke="#f85149" stroke-width="2.2"/>
+      <text x="66" y="197" fill="#f85149" font-size="8.2" text-anchor="end">n·ILmáx</text>
+      <text x="66" y="232" fill="var(--text-muted)" font-size="8.5" text-anchor="end">0</text>
+
+      <!-- 5. iC(t) -->
+      <text x="10" y="272" fill="#38bdf8" font-size="10.5" font-weight="bold">iC(t)</text>
+      <line x1="72" y1="280" x2="520" y2="280" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="2,2"/>
+      <polyline points="72,296 176,296 176,254 296,272 296,296 400,296 400,254 520,272" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+      <text x="66" y="257" fill="#38bdf8" font-size="8.2" text-anchor="end">iD−Io</text>
+      <text x="66" y="299" fill="#38bdf8" font-size="8.5" text-anchor="end">−Io</text>
+
+      <!-- 6. vC(t) — Reta decrescente em ton e parábola côncava para baixo em toff -->
+      <text x="10" y="338" fill="#e3b341" font-size="10.5" font-weight="bold">vC(t)</text>
+      <line x1="72" y1="340" x2="520" y2="340" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="2,2"/>
+      <path d="M72,324 L176,356 Q236,314 296,324 L400,356 Q460,314 520,324" fill="none" stroke="#e3b341" stroke-width="2.4"/>
+      <text x="66" y="326" fill="#e3b341" font-size="8.5" text-anchor="end">Vo+ΔV/2</text>
+      <text x="66" y="343" fill="var(--text-muted)" font-size="8.5" text-anchor="end">Vo</text>
+      <text x="66" y="359" fill="#e3b341" font-size="8.5" text-anchor="end">Vo−ΔV/2</text>
+      <text x="124" y="336" fill="var(--text-muted)" font-size="8.2" text-anchor="middle">Reta (descarga)</text>
+      <text x="236" y="317" fill="var(--text-muted)" font-size="8.2" text-anchor="middle">Parábola (carga)</text>
+
+      <!-- Eixo do tempo -->
+      <text x="72" y="382" fill="var(--text-muted)" font-size="9" text-anchor="middle">0</text>
+      <text x="176" y="382" fill="var(--text-muted)" font-size="9" text-anchor="middle">DTs</text>
+      <text x="296" y="382" fill="var(--text-muted)" font-size="9" text-anchor="middle">Ts</text>
+      <text x="400" y="382" fill="var(--text-muted)" font-size="9" text-anchor="middle">Ts+DTs</text>
+      <text x="520" y="382" fill="var(--text-muted)" font-size="9" text-anchor="middle">2Ts</text>
+    </svg>
   `
 };
 

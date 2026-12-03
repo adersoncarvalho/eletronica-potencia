@@ -3958,7 +3958,7 @@ Rload out 0 ${R.toFixed(3)}
         freq: freq,
         title: plotTitle,
         caption: isDCDC
-          ? `Conversor CC-CC Não Isolado • Frequência fs = ${(freq/1000).toFixed(0)} kHz (Ts = ${(1e6/freq).toFixed(2)} µs) • Análise de 2 Períodos de Comutação`
+          ? `${topologia === "flyback_mcc" ? "Conversor CC-CC Isolado (Flyback)" : "Conversor CC-CC Não Isolado"} • Frequência fs = ${(freq/1000).toFixed(0)} kHz (Ts = ${(1e6/freq).toFixed(2)} µs) • Análise de 2 Períodos de Comutação`
           : (isInversor
             ? `Alimentação CC: ${V_rms.toFixed(1)} Vcc, Frequência de Saída: ${freq.toFixed(1)} Hz (ω = ${omega.toFixed(1)} rad/s) • Chaveamento Bipolar 180°`
             : `Fonte: ${V_rms.toFixed(1)} Vef (${V_p.toFixed(1)} Vp), ${freq.toFixed(1)} Hz (ω = ${omega.toFixed(1)} rad/s) • ${diodeCaption}`),
@@ -4342,11 +4342,14 @@ Rload out 0 ${R.toFixed(3)}
           } else {
             gate_val = 0;
             v_d_val = V_g + n_ratio * V_o; // v_Q1 = VG + (N1/N2)Vo
-            i_out_val = IL_max - delta_i * ((t_cycle - ton) / (Ts_sec - ton)); // i_L(t)
+            const u = t_cycle - ton;
+            const toff_sec = Ts_sec - ton;
+            i_out_val = IL_max - delta_i * (u / toff_sec); // i_L(t)
             i_d1_val = 0; // i_Q1(t) = 0
             i_d2_val = n_ratio * i_out_val; // i_D(t) refletida ao secundário
             i_fonte_val = 0; // i_G(t) = 0
-            v_out_val = V_o - (delta_v / 2) + delta_v * ((t_cycle - ton) / (Ts_sec - ton));
+            // Integral exata de iC(u) = n*iL(u) - Io (parábola côncava para baixo em toff)
+            v_out_val = (V_o - delta_v / 2) + ((n_ratio * IL_max - I_o) * u - (n_ratio * delta_i / (2 * toff_sec)) * u * u) / C;
             v_l_val = -n_ratio * V_o; // v_L1(t) = -(N1/N2)Vo
           }
           v_cap_val = v_out_val;
