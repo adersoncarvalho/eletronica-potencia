@@ -1020,18 +1020,39 @@ const EXERCICIOS_LISTA1_P2 = [
         </div>
       </div>
       <div class="step-box">
-        <div class="step-title">c, d, e) Formas de Onda vL(t) e iL(t), Inclinações e Dedução de ΔiL</div>
+        <div class="step-title">Item c) Gráfico de vL(t) indicando os níveis de tensão</div>
+        <div class="step-desc"><p>A tensão no indutor alterna entre dois níveis constantes: \\(V_g - V_o > 0\\) durante \\(0 \\le t < DT\\) (Etapa 1) e \\(-V_o < 0\\) durante \\(DT \\le t < T\\) (Etapa 2).</p></div>
         ${SVGS_LISTA1_P2.buck_ondas_vl_il}
-        <div class="step-desc"><p>Aplicando \\(v_L = L\\frac{di_L}{dt}\\), obtêm-se as inclinações de corrente em cada etapa:</p></div>
-        <div class="math-block">\\[ \\text{Etapa 1: } \\frac{di_L}{dt} = \\frac{V_g - V_o}{L} > 0\\;(\\text{crescente}) \\qquad \\text{Etapa 2: } \\frac{di_L}{dt} = \\frac{-V_o}{L} < 0\\;(\\text{decrescente}) \\]</div>
-        <div class="step-desc"><p>Como \\(v_L\\) é constante em cada etapa e \\(v_L = L\\frac{di_L}{dt}\\), a corrente \\(i_L\\) varia em linha reta (cresce na Etapa 1 e decresce na Etapa 2). Pela Etapa 1 (\\(\\Delta t = DT\\)), obtém-se \\(\\Delta i_L\\):</p></div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">Item d) Inclinação diL/dt em cada etapa</div>
+        <div class="step-desc"><p>Aplicando \\(v_L = L\\frac{di_L}{dt}\\), como \\(v_L\\) é constante em cada etapa, a inclinação também é constante — logo, a corrente varia de forma linear (retas, não exponencial):</p></div>
+        <div class="math-block">\\[ \\text{Etapa 1 } (0 \\le t < DT):\\quad \\frac{di_L}{dt} = \\frac{V_g - V_o}{L} > 0\\quad (\\text{linear crescente}) \\]</div>
+        <div class="math-block">\\[ \\text{Etapa 2 } (DT \\le t < T):\\quad \\frac{di_L}{dt} = \\frac{-V_o}{L} < 0\\quad (\\text{linear decrescente}) \\]</div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">Item e) Gráfico de iL(t) e dedução de ΔiL</div>
+        <div class="step-desc"><p>No gráfico acima, \\(i_L(t)\\) tem formato triangular em torno de \\(I_L\\), subindo de \\(I_{L,\\text{mín}}\\) até \\(I_{L,\\text{máx}}\\) na Etapa 1 (\\(\\Delta t = DT\\)) e descendo de volta na Etapa 2. Substituindo na equação do indutor na Etapa 1:</p></div>
         <div class="math-block">\\[ V_g - V_o = L\\frac{\\Delta i_L}{DT} \\implies \\Delta i_L = \\frac{(V_g - V_o)\\cdot DT}{L} \\]</div>
       </div>
       <div class="step-box">
-        <div class="step-title">f, g, h, i) Corrente Média IL, Balanço Volt-Segundo e Fórmula de L</div>
-        <div class="step-desc"><p>Pela LKC no nó de saída (\\(i_L = i_C + i_o\\)) e sabendo que a corrente média no capacitor é nula em regime permanente, tem-se \\(I_L = I_o\\). Pelo balanço volt-segundo (\\(\\langle v_L \\rangle = 0\\)), encontra-se \\(M = V_o/V_g = D\\):</p></div>
-        <div class="math-block">\\[ \\frac{1}{T}\\left[(V_g - V_o)DT + (-V_o)(1 - D)T\\right] = 0 \\implies M = \\frac{V_o}{V_g} = D \\qquad L = \\frac{(V_g - V_o)\\cdot D}{f_s \\cdot \\Delta i_L} \\]</div>
-        <div class="step-desc"><p>Como \\(0 \\le D \\le 1\\), \\(V_o\\) fica sempre entre \\(0\\) e \\(V_g\\) (abaixador).</p></div>
+        <div class="step-title">Item f) Valor médio de iL pela LKC no nó de saída</div>
+        <div class="step-desc"><p>Pela LKC no nó de saída, \\(i_L(t) = i_C(t) + i_o(t)\\). Em regime permanente, a corrente média no capacitor é nula (\\(\\langle i_C \\rangle = 0\\)), portanto toda a corrente média do indutor vai para a carga:</p></div>
+        <div class="math-block">\\[ I_L = \\langle i_L \\rangle = \\langle i_C \\rangle + \\langle i_o \\rangle = 0 + I_o = I_o \\]</div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">Item g) Ganho estático M = Vo/Vg pelo balanço volt-segundo</div>
+        <div class="step-desc"><p>Em regime permanente, a tensão média no indutor durante um período é nula (\\(\\langle v_L \\rangle = 0\\)):</p></div>
+        <div class="math-block">\\[ \\frac{1}{T}\\left[(V_g - V_o)DT + (-V_o)(1 - D)T\\right] = 0 \\implies V_g D - V_o D - V_o + V_o D = 0 \\implies M = \\frac{V_o}{V_g} = D \\]</div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">Item h) Por que o Buck é abaixador e faixa possível de Vo</div>
+        <div class="step-desc"><p>Como a razão cíclica \\(D\\) só pode variar entre \\(0\\) e \\(1\\), o ganho \\(M = D\\) é sempre menor ou igual a \\(1\\). Assim, a tensão de saída permanece na faixa \\(0 \\le V_o \\le V_g\\), caracterizando um conversor estritamente abaixador.</p></div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">Item i) Expressão para a indutância L</div>
+        <div class="step-desc"><p>Isolando \\(L\\) na expressão de \\(\\Delta i_L\\) do item e) e substituindo \\(T = 1/f_s\\):</p></div>
+        <div class="math-block">\\[ L = \\frac{(V_g - V_o)\\cdot D}{f_s \\cdot \\Delta i_L} \\]</div>
         <div class="study-memorize-box">
           <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
           <ol class="study-memorize-list">
@@ -1067,15 +1088,26 @@ const EXERCICIOS_LISTA1_P2 = [
     `,
     passos: `
       <div class="step-box">
-        <div class="step-title">a, c, d) Formas de Onda Alinhadas (iQ1, iD1, iC e vC)</div>
+        <div class="step-title">Item a) Correntes iL, iQ1 e iD1 alinhadas</div>
+        <div class="step-desc"><p>Na Etapa 1 (\\(0\\) a \\(DT\\)), a chave \\(Q_1\\) conduz toda a corrente do indutor (\\(i_{Q1} = i_L\\), subindo de \\(I_{L,\\text{mín}}\\) até \\(I_{L,\\text{máx}}\\)) enquanto \\(i_{D1} = 0\\). Na comutação em \\(t = DT\\), \\(i_{Q1}\\) cai em degrau para zero e \\(i_{D1}\\) sobe em degrau para \\(I_{L,\\text{máx}}\\), decrescendo até \\(I_{L,\\text{mín}}\\) em \\(t = T\\).</p></div>
         ${SVGS_LISTA1_P2.buck_ondas_cap}
       </div>
       <div class="step-box">
-        <div class="step-title">b, e) Equação de iC, Justificativa de Reatância e Formato de vC</div>
+        <div class="step-title">Item b) Equação de iC e justificativa pela reatância capacitiva</div>
         <div class="math-block">\\[ i_C(t) = i_L(t) - I_o \\]</div>
-        <div class="step-desc">
-          <p>Em alta frequência \\(f_s\\), a reatância capacitiva \\(X_C = \\frac{1}{2\\pi f_s C}\\) é muito menor que \\(R_o\\), então toda a ondulação \\(\\Delta i_L\\) passa pelo capacitor e só a corrente contínua \\(I_o\\) vai para a carga. Como \\(i_C\\) é triangular (linear nas duas etapas) com picos \\(\\pm\\Delta i_L/2\\), sua integral gera parábolas em \\(v_C\\) nos dois trechos, com mínimo em \\(DT/2\\) e máximo em \\((1+D)T/2\\).</p>
-        </div>
+        <div class="step-desc"><p>Na frequência de comutação \\(f_s\\), a reatância capacitiva \\(X_C = \\frac{1}{2\\pi f_s C}\\) é muito menor que \\(R_o\\) (\\(X_C \\ll R_o\\)). Por isso, toda a componente alternada (ondulação \\(\\Delta i_L\\)) circula pelo capacitor, enquanto a componente contínua \\(I_o\\) flui pela carga.</p></div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">Item c) Forma de onda de iC(t)</div>
+        <div class="step-desc"><p>Como \\(i_L\\) oscila simetricamente em torno de \\(I_L = I_o\\), a corrente \\(i_C = i_L - I_o\\) (desenhada no gráfico acima) tem formato triangular centrado em zero, com pico positivo \\(+\\Delta i_L/2\\) em \\(t = DT\\) e pico negativo \\(-\\Delta i_L/2\\) em \\(t = 0\\) e \\(t = T\\).</p></div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">Item d) Forma de onda de vC(t) = vo(t)</div>
+        <div class="step-desc"><p>A tensão \\(v_C\\) (última curva do gráfico acima) oscila em torno de \\(V_o\\) entre \\(V_o - \\Delta V_o/2\\) e \\(V_o + \\Delta V_o/2\\). O mínimo ocorre em \\(t = DT/2\\) e o máximo em \\(t = (1 + D)T/2\\), exatamente nos instantes em que \\(i_C\\) cruza o zero.</p></div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">Item e) Formato de vC em cada trecho</div>
+        <div class="step-desc"><p>Como \\(v_C(t) = v_C(t_0) + \\frac{1}{C}\\int i_C\\,dt\\) e \\(i_C(t)\\) é uma reta em ambas as etapas, sua integral gera funções do 2º grau (parábolas) nos dois trechos.</p></div>
         <div class="study-memorize-box">
           <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
           <ol class="study-memorize-list">
@@ -1205,21 +1237,48 @@ const EXERCICIOS_LISTA1_P2 = [
     `,
     passos: `
       <div class="step-box">
-        <div class="step-title">a, b, c) Circuitos das Etapas 1 e 2 e Equações de vL</div>
+        <div class="step-title">Item a) Circuito Completo Interativo e Etapas Equivalentes (1 e 2)</div>
+        <div class="step-desc"><p>Visualize primeiro o circuito completo alternando \\(Q_1\\) abaixo, e em seguida as duas malhas equivalentes com o caminho da corrente:</p></div>
+        ${SVGS_LISTA1_P2.boost_circuito}
         ${SVGS_LISTA1_P2.boost_etapas}
-        <div class="math-block">\\[ \\text{Etapa 1 } (0 \\le t < DT):\\quad v_L = V_g > 0 \\qquad \\text{Etapa 2 } (DT \\le t < T):\\quad v_L = V_g - V_o < 0 \\]</div>
       </div>
       <div class="step-box">
-        <div class="step-title">d, e, f) Inclinações, ΔiL e Corrente Média IL = Ig</div>
+        <div class="step-title">Item b) Equações de vL pela Lei das Tensões de Kirchhoff (LTK)</div>
+        <div class="math-block">\\[ \\text{Etapa 1 } (0 \\le t < DT):\\quad -V_g + v_L = 0 \\implies v_L = V_g > 0 \\]</div>
+        <div class="math-block">\\[ \\text{Etapa 2 } (DT \\le t < T):\\quad -V_g + v_L + V_o = 0 \\implies v_L = V_g - V_o < 0 \\]</div>
+        <div class="step-desc"><p>No sentido horário, na Etapa 1 a chave \\(Q_1\\) liga o indutor direto à fonte (\\(-V_g + v_L = 0\\)); na Etapa 2 a malha passa pela fonte, pelo indutor e pela saída (\\(-V_g + v_L + V_o = 0\\)), e como \\(V_o > V_g\\), \\(v_L\\) fica negativo.</p></div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">Item c) Gráfico de vL(t) indicando os níveis de tensão</div>
+        <div class="step-desc"><p>A tensão \\(v_L(t)\\) é uma onda retangular que permanece no nível positivo \\(+V_g\\) durante \\(0 \\le t < DT\\) e no nível negativo \\(V_g - V_o\\) durante \\(DT \\le t < T\\).</p></div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">Item d) Inclinação diL/dt em cada etapa</div>
+        <div class="step-desc"><p>Como \\(v_L\\) é constante em cada etapa, \\(i_L(t)\\) varia linearmente (retas):</p></div>
         <div class="math-block">\\[ \\text{Etapa 1: } \\frac{di_L}{dt} = \\frac{V_g}{L} > 0\\;(\\text{linear crescente}) \\qquad \\text{Etapa 2: } \\frac{di_L}{dt} = \\frac{V_g - V_o}{L} < 0\\;(\\text{linear decrescente}) \\]</div>
-        <div class="math-block">\\[ \\text{Na Etapa 1 } (\\Delta t = DT):\\quad V_g = L\\frac{\\Delta i_L}{DT} \\implies \\Delta i_L = \\frac{V_g \\cdot DT}{L} \\]</div>
-        <div class="step-desc"><p>Como a corrente média no capacitor é nula, a corrente média no diodo iguala \\(I_o\\). Como \\(D_1\\) conduz \\(i_L\\) apenas durante \\((1 - D)T\\) e o indutor está em série com a fonte, obtém-se:</p></div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">Item e) Gráfico de iL(t) e dedução de ΔiL</div>
+        <div class="step-desc"><p>A corrente \\(i_L(t)\\) é triangular sempre positiva (MCC), subindo de \\(I_{L,\\text{mín}}\\) até \\(I_{L,\\text{máx}}\\) na Etapa 1 (\\(\\Delta t = DT\\)) e descendo na Etapa 2. Aplicando \\(v_L = L\\frac{\\Delta i_L}{\\Delta t}\\) na Etapa 1:</p></div>
+        <div class="math-block">\\[ V_g = L\\frac{\\Delta i_L}{DT} \\implies \\Delta i_L = \\frac{V_g \\cdot DT}{L} \\]</div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">Item f) Valor médio de iL pela corrente no diodo e relação com Ig</div>
+        <div class="step-desc"><p>Em regime permanente, \\(\\langle i_C \\rangle = 0\\), logo a corrente média no diodo iguala \\(I_o\\). Como \\(D_1\\) conduz \\(i_L\\) apenas durante \\((1 - D)T\\) e o indutor está em série com a fonte \\(V_g\\), tem-se \\(I_L = I_g\\):</p></div>
         <div class="math-block">\\[ I_{D1} = I_L (1 - D) = I_o \\implies I_L = I_g = \\frac{I_o}{1 - D} = \\frac{P_o}{V_g} \\]</div>
       </div>
       <div class="step-box">
-        <div class="step-title">g, h, i) Balanço Volt-Segundo, Comportamento D → 1 e Fórmula de L</div>
-        <div class="math-block">\\[ \\langle v_L \\rangle = V_g D + (V_g - V_o)(1 - D) = 0 \\implies V_g = V_o(1 - D) \\implies M = \\frac{V_o}{V_g} = \\frac{1}{1 - D} \\]</div>
-        <div class="step-desc"><p>Como \\(0 \\le D < 1\\), \\(M \\ge 1\\) (elevador). Idealmente \\(V_o \\to \\infty\\) quando \\(D \\to 1\\), mas na prática as perdas nas resistências parasitas derrubam a tensão perto de \\(D = 1\\). Com \\(T = 1/f_s\\), tem-se:</p></div>
+        <div class="step-title">Item g) Ganho estático M = Vo/Vg pelo balanço volt-segundo</div>
+        <div class="step-desc"><p>Igualando a tensão média no indutor a zero em um período (\\(\\langle v_L \\rangle = 0\\)):</p></div>
+        <div class="math-block">\\[ V_g D + (V_g - V_o)(1 - D) = 0 \\implies V_g = V_o(1 - D) \\implies M = \\frac{V_o}{V_g} = \\frac{1}{1 - D} \\]</div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">Item h) Por que é elevador e comportamento quando D → 1</div>
+        <div class="step-desc"><p>Como \\(0 \\le D < 1\\), o denominador \\(1 - D\\) fica entre \\(0\\) e \\(1\\), garantindo \\(M \\ge 1\\) (elevador). No modelo ideal, quando \\(D \\to 1\\), \\(V_o \\to \\infty\\); na prática, as perdas nas resistências parasitas derrubam bruscamente a tensão perto de \\(D = 1\\).</p></div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">Item i) Expressão para a indutância L</div>
+        <div class="step-desc"><p>Isolando \\(L\\) na equação de \\(\\Delta i_L\\) do item e) e substituindo \\(T = 1/f_s\\):</p></div>
         <div class="math-block">\\[ L = \\frac{V_g \\cdot D}{f_s \\cdot \\Delta i_L} \\]</div>
         <div class="study-memorize-box">
           <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
@@ -1255,15 +1314,26 @@ const EXERCICIOS_LISTA1_P2 = [
     `,
     passos: `
       <div class="step-box">
-        <div class="step-title">a, c, d) Formas de Onda iD1(t), iC(t) e vC(t)</div>
+        <div class="step-title">Item a) Correntes iL, iQ1 e iD1 — qual vai ao nó de saída</div>
+        <div class="step-desc"><p>Na Etapa 1 (\\(0\\) a \\(DT\\)), \\(i_{Q1} = i_L\\) e \\(i_{D1} = 0\\); na Etapa 2 (\\(DT\\) a \\(T\\)), \\(i_{Q1} = 0\\) e \\(i_{D1} = i_L\\). A corrente entregue ao nó de saída (\\(C \\parallel R_o\\)) é a corrente pulsada do diodo \\(i_{D1}\\).</p></div>
         ${SVGS_LISTA1_P2.boost_ondas_cap}
       </div>
       <div class="step-box">
-        <div class="step-title">b, e) Equação de iC e Análise do Formato de vC vs Buck</div>
+        <div class="step-title">Item b) Equação de iC e etapa em que o capacitor alimenta a carga sozinho</div>
         <div class="math-block">\\[ i_C(t) = i_{D1}(t) - I_o \\]</div>
-        <div class="step-desc">
-          <p>Na Etapa 1, \\(D_1\\) bloqueia e o capacitor alimenta a carga sozinho (\\(i_C = -I_o\\) constante), fazendo \\(v_C\\) cair em linha reta do máximo (em \\(0\\)) até o mínimo (em \\(DT\\)). Na Etapa 2, \\(D_1\\) conduz \\(i_L\\) e \\(i_C = i_L - I_o\\) varia linearmente, fazendo \\(v_C\\) recarregar em parábola até \\(T\\). Diferente do Buck (duas parábolas), no Boost temos reta na Etapa 1 e parábola na Etapa 2.</p>
-        </div>
+        <div class="step-desc"><p>Na Etapa 1 (\\(0 \\le t < DT\\)), o diodo \\(D_1\\) está bloqueado (\\(i_{D1} = 0\\)), portanto o capacitor alimenta a carga sozinho com corrente constante \\(i_C = -I_o\\).</p></div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">Item c) Forma de onda de iC(t)</div>
+        <div class="step-desc"><p>Conforme o gráfico acima, \\(i_C\\) vale \\(-I_o\\) constante durante \\(0\\) a \\(DT\\). Em \\(t = DT\\) salta para \\(I_{L,\\text{máx}} - I_o\\) e decresce linearmente até \\(I_{L,\\text{mín}} - I_o\\) em \\(t = T\\).</p></div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">Item d) Forma de onda de vC(t) = vo(t)</div>
+        <div class="step-desc"><p>Na última curva acima, \\(v_C\\) atinge seu máximo em \\(t = 0\\) e \\(t = T\\), descarregando até o mínimo em \\(t = DT\\), e recarrega de \\(DT\\) até \\(T\\).</p></div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">Item e) Formato de vC em cada etapa e comparação com o Buck</div>
+        <div class="step-desc"><p>Na Etapa 1, como \\(i_C = -I_o\\) é constante, \\(v_C\\) cai em linha reta. Na Etapa 2, como \\(i_C\\) varia linearmente, sua integral gera uma parábola crescente. Diferente do Buck (parábolas nas duas etapas), o Boost apresenta reta na Etapa 1 e parábola na Etapa 2.</p></div>
         <div class="study-memorize-box">
           <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
           <ol class="study-memorize-list">
@@ -1393,22 +1463,49 @@ const EXERCICIOS_LISTA1_P2 = [
     `,
     passos: `
       <div class="step-box">
-        <div class="step-title">a, b, c) Circuitos Equivalentes e Equações de vL</div>
+        <div class="step-title">Item a) Circuito Completo Interativo e Etapas Equivalentes (1 e 2)</div>
+        <div class="step-desc"><p>Visualize primeiro o circuito completo alternando \\(Q_1\\) abaixo, e em seguida as duas malhas equivalentes:</p></div>
+        ${SVGS_LISTA1_P2.buckboost_circuito}
         ${SVGS_LISTA1_P2.buckboost_etapas}
-        <div class="math-block">\\[ \\text{Etapa 1 } (0 \\le t < DT):\\quad v_L = V_g > 0 \\qquad \\text{Etapa 2 } (DT \\le t < T):\\quad v_L = V_o = -|V_o| < 0 \\]</div>
       </div>
       <div class="step-box">
-        <div class="step-title">d, e, f) Inclinações, ΔiL e Demonstração de IL = Ig + Io (Método do Professor)</div>
+        <div class="step-title">Item b) Equações de vL pela Lei das Tensões de Kirchhoff (LTK)</div>
+        <div class="math-block">\\[ \\text{Etapa 1 } (0 \\le t < DT):\\quad -V_g + v_L = 0 \\implies v_L = V_g > 0 \\]</div>
+        <div class="math-block">\\[ \\text{Etapa 2 } (DT \\le t < T):\\quad v_L - V_o = 0 \\implies v_L = V_o = -|V_o| < 0 \\]</div>
+        <div class="step-desc"><p>Na Etapa 1 a fonte aplica \\(V_g\\) diretamente no indutor; na Etapa 2 o indutor descarrega pelo diodo na saída com polaridade invertida, ficando submetido a \\(-|V_o|\\).</p></div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">Item c) Gráfico de vL(t) indicando os níveis de tensão</div>
+        <div class="step-desc"><p>A tensão \\(v_L(t)\\) é retangular, alternando entre \\(+V_g\\) durante \\(0 \\le t < DT\\) e \\(-|V_o|\\) durante \\(DT \\le t < T\\).</p></div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">Item d) Inclinação diL/dt em cada etapa</div>
+        <div class="step-desc"><p>Como \\(v_L\\) é constante em cada etapa, \\(i_L(t)\\) varia em linha reta:</p></div>
         <div class="math-block">\\[ \\text{Etapa 1: } \\frac{di_L}{dt} = \\frac{V_g}{L} > 0\\;(\\text{linear crescente}) \\qquad \\text{Etapa 2: } \\frac{di_L}{dt} = -\\frac{|V_o|}{L} < 0\\;(\\text{linear decrescente}) \\]</div>
-        <div class="math-block">\\[ \\text{Etapa 1 } (\\Delta t = DT):\\quad \\Delta i_L = \\frac{V_g \\cdot DT}{L} \\]</div>
-        <div class="step-desc"><p>Como o diodo conduz \\(i_L\\) em \\((1 - D)T\\) com média \\(I_o\\) e a chave conduz \\(i_L\\) em \\(DT\\) com média \\(I_g\\), somando as duas parcelas demonstra-se que \\(I_L = I_g + I_o\\):</p></div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">Item e) Gráfico de iL(t) e dedução de ΔiL</div>
+        <div class="step-desc"><p>Em MCC, \\(i_L(t)\\) é triangular sempre positiva, crescendo de \\(I_{L,\\text{mín}}\\) até \\(I_{L,\\text{máx}}\\) na Etapa 1 (\\(\\Delta t = DT\\)):</p></div>
+        <div class="math-block">\\[ V_g = L\\frac{\\Delta i_L}{DT} \\implies \\Delta i_L = \\frac{V_g \\cdot DT}{L} \\]</div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">Item f) Valor médio de iL e demonstração de IL = Ig + Io</div>
+        <div class="step-desc"><p>O diodo conduz \\(i_L\\) em \\((1 - D)T\\) com média \\(I_o\\) e a chave conduz \\(i_L\\) em \\(DT\\) com média \\(I_g\\). Somando as duas parcelas demonstra-se \\(I_L = I_g + I_o\\):</p></div>
         <div class="math-block">\\[ I_o = I_L(1 - D) \\implies I_L = \\frac{I_o}{1 - D} \\qquad \\text{e} \\qquad I_g = I_L \\cdot D \\]</div>
         <div class="math-block">\\[ I_g + I_o = I_L \\cdot D + I_L(1 - D) = I_L \\implies I_L = I_g + I_o = \\frac{P_o}{V_g} + \\frac{P_o}{|V_o|} \\]</div>
       </div>
       <div class="step-box">
-        <div class="step-title">g, h, i) Balanço Volt-Segundo, Regimes de D e Fórmula de L</div>
-        <div class="math-block">\\[ \\langle v_L \\rangle = V_g D + V_o(1 - D) = 0 \\implies M = \\frac{V_o}{V_g} = -\\frac{D}{1 - D} \\]</div>
-        <div class="step-desc"><p>O sinal negativo indica polaridade invertida na saída (\\(D < 0{,}5\\) abaixador; \\(D > 0{,}5\\) elevador). Com \\(T = 1/f_s\\), obtém-se:</p></div>
+        <div class="step-title">Item g) Ganho estático M = Vo/Vg pelo balanço volt-segundo</div>
+        <div class="step-desc"><p>Igualando a tensão média no indutor a zero em um período (\\(\\langle v_L \\rangle = 0\\)):</p></div>
+        <div class="math-block">\\[ V_g D + V_o(1 - D) = 0 \\implies M = \\frac{V_o}{V_g} = -\\frac{D}{1 - D} \\]</div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">Item h) Inversão de polaridade e faixas de D (abaixador / elevador)</div>
+        <div class="step-desc"><p>O sinal negativo indica polaridade invertida na saída (na Etapa 2 a corrente entra pelo terminal inferior da carga). Para \\(0 < D < 0{,}5\\) opera como abaixador, para \\(D = 0{,}5\\) tem ganho unitário invertido e para \\(0{,}5 < D < 1\\) opera como elevador.</p></div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">Item i) Expressão para a indutância L</div>
+        <div class="step-desc"><p>Isolando \\(L\\) em \\(\\Delta i_L\\) do item e) e substituindo \\(T = 1/f_s\\):</p></div>
         <div class="math-block">\\[ L = \\frac{V_g \\cdot D}{f_s \\cdot \\Delta i_L} \\]</div>
         <div class="study-memorize-box">
           <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
@@ -1444,14 +1541,26 @@ const EXERCICIOS_LISTA1_P2 = [
     `,
     passos: `
       <div class="step-box">
-        <div class="step-title">a, c, d) Formas de Onda iD1(t), iC(t) e |vC(t)|</div>
+        <div class="step-title">Item a) Correntes iL, iQ1 e iD1 — entrada e saída pulsadas</div>
+        <div class="step-desc"><p>A corrente puxada da fonte é \\(i_{Q1}\\) (conduz só em \\(0\\) a \\(DT\\)) e a entregue ao nó de saída é \\(i_{D1}\\) (conduz só em \\(DT\\) a \\(T\\)). Portanto, tanto a entrada quanto a saída são pulsadas.</p></div>
         ${SVGS_LISTA1_P2.boost_ondas_cap}
       </div>
       <div class="step-box">
-        <div class="step-title">b, e) Análise Completa e Comparação com Buck e Boost</div>
-        <div class="step-desc">
-          <p>A corrente de entrada é \\(i_{Q1}\\) e a entregue à saída é \\(i_{D1}\\), ambas pulsadas, com \\(i_C = i_{D1} - I_o\\). Na Etapa 1, \\(D_1\\) bloqueia e o capacitor sustenta a carga sozinho (\\(i_C = -I_o\\)), fazendo \\(|v_C|\\) cair em reta de \\(0\\) até \\(DT\\). Na Etapa 2, \\(D_1\\) conduz \\(i_L\\) linear e \\(|v_C|\\) recarrega em parábola até \\(T\\) — igual ao Boost e diferente do Buck (duas parábolas).</p>
-        </div>
+        <div class="step-title">Item b) Equação de iC e etapa em que o capacitor alimenta a carga sozinho</div>
+        <div class="math-block">\\[ i_C(t) = i_{D1}(t) - I_o \\]</div>
+        <div class="step-desc"><p>Na Etapa 1 (\\(0\\) a \\(DT\\)), o diodo \\(D_1\\) fica bloqueado e o capacitor sustenta a carga sozinho com corrente constante \\(i_C = -I_o\\).</p></div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">Item c) Forma de onda de iC(t)</div>
+        <div class="step-desc"><p>Conforme o gráfico acima, \\(i_C = -I_o\\) constante em \\([0, DT]\\), salta para \\(I_{L,\\text{máx}} - I_o\\) em \\(t = DT\\) e decresce linearmente até \\(I_{L,\\text{mín}} - I_o\\) em \\(t = T\\).</p></div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">Item d) Forma de onda de |vC(t)|</div>
+        <div class="step-desc"><p>O módulo da tensão \\(|v_C|\\) é máximo em \\(t = 0\\) e \\(t = T\\), caindo até o mínimo em \\(t = DT\\) e recarregando entre \\(DT\\) e \\(T\\).</p></div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">Item e) Formato de vC e comparação com Buck e Boost</div>
+        <div class="step-desc"><p>Na Etapa 1 \\(|v_C|\\) cai em linha reta (\\(i_C = -I_o\\) constante) e na Etapa 2 sobe em parábola (integral de \\(i_C\\) linear) — comportamento igual ao do Boost e diferente do Buck (parábolas nas duas etapas).</p></div>
         <div class="study-memorize-box">
           <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
           <ol class="study-memorize-list">
