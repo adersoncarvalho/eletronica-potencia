@@ -259,8 +259,8 @@ export function renderizarLista2P2() {
     <div class="study-workspace">
       <aside class="study-sidebar" aria-label="Itens da Lista 2 P2">
         <div class="study-sidebar-title">
-          <span>Lista 2 P2</span>
-          <span>${filtrados.length} ${filtrados.length === 1 ? "item" : "itens"}</span>
+          <span>Lista 2 P2 (${filtrados.length})</span>
+          <button type="button" class="btn-sidebar-toggle" onclick="toggleStudySidebar('secao-lista2-p2')" title="Ocultar lista lateral">&#8942; Ocultar</button>
         </div>
         <div class="study-sidebar-list">
           ${sidebarItemsHTML}
@@ -268,6 +268,9 @@ export function renderizarLista2P2() {
       </aside>
 
       <div class="study-main-pane">
+        <div class="study-reopen-bar">
+          <button type="button" class="btn-sidebar-reopen" onclick="toggleStudySidebar('secao-lista2-p2')" title="Exibir lista de itens">&#8942; Exibir Lista 2 P2</button>
+        </div>
         ${cardHTML}
       </div>
     </div>

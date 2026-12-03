@@ -1332,3 +1332,112 @@ body.light-mode .study-sidebar-item.active .study-sidebar-arrow {
     max-height: 240px;
   }
 }
+
+/* ==========================================================================
+   LAYOUT LATERAL FIXO E OCULTÁVEL DA CALCULADORA (SPLIT VIEW)
+   ========================================================================== */
+.calc-workspace {
+  display: grid;
+  grid-template-columns: 310px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.calc-workspace.sidebar-hidden,
+.study-workspace.sidebar-hidden {
+  grid-template-columns: 1fr;
+}
+
+.calc-workspace.sidebar-hidden .calc-sidebar,
+.study-workspace.sidebar-hidden .study-sidebar {
+  display: none;
+}
+
+.calc-sidebar {
+  position: sticky;
+  top: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: var(--card-shadow);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+}
+
+.calc-sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.calc-sidebar-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.calc-sidebar-body .form-group {
+  margin-bottom: 0;
+}
+
+.calc-main-pane {
+  min-width: 0;
+}
+
+.btn-sidebar-toggle,
+.btn-sidebar-reopen {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--card-border);
+  background: var(--input-bg);
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.btn-sidebar-toggle:hover,
+.btn-sidebar-reopen:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(88, 166, 255, 0.1);
+}
+
+.calc-reopen-bar,
+.study-reopen-bar {
+  margin-bottom: 12px;
+}
+
+.study-reopen-bar {
+  display: none;
+}
+
+.study-workspace.sidebar-hidden .study-reopen-bar {
+  display: block;
+}
+
+.calc-empty-state {
+  text-align: center;
+  padding: 42px 24px;
+  border-style: dashed;
+}
+
+@media (max-width: 960px) {
+  .calc-workspace {
+    grid-template-columns: 1fr;
+  }
+  .calc-sidebar {
+    position: static;
+    max-height: none;
+  }
+}

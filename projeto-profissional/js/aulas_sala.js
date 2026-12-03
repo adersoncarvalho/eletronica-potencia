@@ -307,8 +307,8 @@ export function renderizarAulasSala() {
     <div class="study-workspace">
       <aside class="study-sidebar" aria-label="Itens de Aulas em Sala">
         <div class="study-sidebar-title">
-          <span>Aulas em Sala</span>
-          <span>${filtrados.length} ${filtrados.length === 1 ? "item" : "itens"}</span>
+          <span>Aulas em Sala (${filtrados.length})</span>
+          <button type="button" class="btn-sidebar-toggle" onclick="toggleStudySidebar('secao-aulas-sala')" title="Ocultar lista lateral">&#8942; Ocultar</button>
         </div>
         <div class="study-sidebar-list">
           ${sidebarItemsHTML}
@@ -316,6 +316,9 @@ export function renderizarAulasSala() {
       </aside>
 
       <div class="study-main-pane">
+        <div class="study-reopen-bar">
+          <button type="button" class="btn-sidebar-reopen" onclick="toggleStudySidebar('secao-aulas-sala')" title="Exibir lista de itens">&#8942; Exibir Lista de Aulas</button>
+        </div>
         ${cardHTML}
       </div>
     </div>
