@@ -3953,6 +3953,17 @@ Rload out 0 ${R.toFixed(3)}
       const temVC = isDCDC || topologia === "mono_meia_onda_rc";
       const temIC = isDCDC || topologia === "mono_meia_onda_rc";
 
+      let inversorModoCaption = "Chaveamento Bipolar 180°";
+      if (topologia === "inversor_ponte_spwm_bipolar") {
+        const maVal = parseFloat(document.getElementById("input-ma")?.value || 0.8);
+        const mfVal = parseInt(document.getElementById("input-mf")?.value || 21, 10);
+        inversorModoCaption = `Modulação SPWM Bipolar (2 Níveis • ma = ${maVal.toFixed(2)}, mf = ${mfVal})`;
+      } else if (topologia === "inversor_ponte_spwm_unipolar") {
+        const maVal = parseFloat(document.getElementById("input-ma")?.value || 0.8);
+        const mfVal = parseInt(document.getElementById("input-mf")?.value || 21, 10);
+        inversorModoCaption = `Modulação SPWM Unipolar (3 Níveis • ma = ${maVal.toFixed(2)}, mf = ${mfVal})`;
+      }
+
       const plotData = {
         topologia: topologia,
         freq: freq,
@@ -3960,7 +3971,7 @@ Rload out 0 ${R.toFixed(3)}
         caption: isDCDC
           ? `${topologia === "flyback_mcc" ? "Conversor CC-CC Isolado (Flyback)" : "Conversor CC-CC Não Isolado"} • Frequência fs = ${(freq/1000).toFixed(0)} kHz (Ts = ${(1e6/freq).toFixed(2)} µs) • Análise de 2 Períodos de Comutação`
           : (isInversor
-            ? `Alimentação CC: ${V_rms.toFixed(1)} Vcc, Frequência de Saída: ${freq.toFixed(1)} Hz (ω = ${omega.toFixed(1)} rad/s) • Chaveamento Bipolar 180°`
+            ? `Alimentação CC: ${V_rms.toFixed(1)} Vcc, Frequência de Saída: ${freq.toFixed(1)} Hz (ω = ${omega.toFixed(1)} rad/s) • ${inversorModoCaption}`
             : `Fonte: ${V_rms.toFixed(1)} Vef (${V_p.toFixed(1)} Vp), ${freq.toFixed(1)} Hz (ω = ${omega.toFixed(1)} rad/s) • ${diodeCaption}`),
         t: [],
         v_in: [],

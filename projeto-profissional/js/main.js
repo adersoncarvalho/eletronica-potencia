@@ -31,7 +31,7 @@ import {
   gerarAbacoPuchlowskiSVG,
   gerarAbacoPuchlowskiA02SVG,
   executarCalculo
-} from './calculos.js?v=2.8';
+} from './calculos.js?v=2.9';
 
 import {
   atualizarGrafico,
@@ -3294,7 +3294,7 @@ window.gerarAbacoPuchlowskiSVG = gerarAbacoPuchlowskiSVG;
 function aplicarIndutorCritico() {
   const rInput = document.getElementById("input-r");
   const aInput = document.getElementById("input-alpha");
-  const fInput = document.getElementById("input-f");
+  const fInput = document.getElementById("input-freq");
   const lInput = document.getElementById("input-l");
   if (!rInput || !aInput || !lInput) return;
 
@@ -3313,7 +3313,7 @@ function aplicarIndutorCritico() {
 
   // Scroll suave até o memorial de cálculo
   setTimeout(() => {
-    const mem = document.getElementById("box-memorial");
+    const mem = document.getElementById("box-memorial") || document.getElementById("card-resultados");
     if (mem) {
       mem.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
