@@ -13,7 +13,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
 
-  <link rel="stylesheet" href="css/styles.css?v=3.2">
+  <link rel="stylesheet" href="css/styles.css?v=3.3">
 </head>
 <body>
 
@@ -32,26 +32,26 @@
       </div>
     </header>
 
-    <!-- NAVEGAÇÃO PRINCIPAL: CALCULADORA, AULAS EM SALA E LISTAS P2 -->
+    <!-- NAVEGAÇÃO PRINCIPAL: CALCULADORA, SLIDES, AULAS EM SALA E LISTAS P2 -->
     <nav class="main-nav-tabs" aria-label="Modo de uso">
-      <button type="button" id="tab-btn-calculadora" class="main-tab-btn active" onclick="alternarAbaPrincipal('calculadora')">
+      <a href="#calculadora" id="tab-btn-calculadora" class="main-tab-btn active" onclick="return navegarAbaPrincipal(event, 'calculadora')">
         Calculadora &amp; Osciloscópio
-      </button>
-      <button type="button" id="tab-btn-slides-p2" class="main-tab-btn" onclick="alternarAbaPrincipal('slides_p2')">
+      </a>
+      <a href="#slides_p2" id="tab-btn-slides-p2" class="main-tab-btn" onclick="return navegarAbaPrincipal(event, 'slides_p2')">
         Slides do Professor — P2 <span class="tab-badge">Aulas 9+</span>
-      </button>
-      <button type="button" id="tab-btn-aulas-sala" class="main-tab-btn" onclick="alternarAbaPrincipal('aulas_sala')">
+      </a>
+      <a href="#aulas_sala" id="tab-btn-aulas-sala" class="main-tab-btn" onclick="return navegarAbaPrincipal(event, 'aulas_sala')">
         Aulas em Sala — P2 <span class="tab-badge">Quadro / Caderno</span>
-      </button>
-      <button type="button" id="tab-btn-lista1-p2" class="main-tab-btn" onclick="alternarAbaPrincipal('lista1_p2')">
+      </a>
+      <a href="#lista1_p2" id="tab-btn-lista1-p2" class="main-tab-btn" onclick="return navegarAbaPrincipal(event, 'lista1_p2')">
         Lista 1 P2 — Conversores CC-CC <span class="tab-badge">13 Ex. • Foco P2</span>
-      </button>
-      <button type="button" id="tab-btn-lista2-p2" class="main-tab-btn" onclick="alternarAbaPrincipal('lista2_p2')">
+      </a>
+      <a href="#lista2_p2" id="tab-btn-lista2-p2" class="main-tab-btn" onclick="return navegarAbaPrincipal(event, 'lista2_p2')">
         Lista 2 P2 — Flyback <span class="tab-badge">2 Itens</span>
-      </button>
-      <button type="button" id="tab-btn-lista3-p2" class="main-tab-btn" onclick="alternarAbaPrincipal('lista3_p2')">
+      </a>
+      <a href="#lista3_p2" id="tab-btn-lista3-p2" class="main-tab-btn" onclick="return navegarAbaPrincipal(event, 'lista3_p2')">
         Lista 3 P2 <span class="tab-badge">Em breve</span>
-      </button>
+      </a>
     </nav>
 
     <div id="secao-calculadora">
@@ -442,6 +442,6 @@
     </footer>
   </div>
 
-  <script type="module" src="js/main.js?v=3.5"></script>
+  <script type="module" src="js/main.js?v=3.6"></script>
 </body>
 </html>

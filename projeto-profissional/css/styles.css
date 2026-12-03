@@ -861,6 +861,7 @@
   color: var(--text-main);
   font-size: 0.94rem;
   font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
   transition: all 0.2s ease;
 }
