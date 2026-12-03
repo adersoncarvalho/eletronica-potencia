@@ -48,13 +48,13 @@ import {
   togglePassoIndividualLista1P2,
   filtrarLista1P2,
   obterConfigSimulacaoLista1P2
-} from './lista1_p2.js?v=3.6';
+} from './lista1_p2.js?v=3.7';
 
 import {
   renderizarSlidesP2,
   selecionarTopologiaSlidesP2,
   obterConfigSimulacaoSlidesP2
-} from './slides_p2.js?v=3.6';
+} from './slides_p2.js?v=3.7';
 
 import {
   renderizarAulasSala,

@@ -203,7 +203,7 @@ const TOPOLOGIAS_SLIDES_P2 = [
     grupo: "buck",
     tag: "Aulas 9 e 10 — CC-CC Não Isolado",
     titulo: "Conversor Buck em Modo de Condução Contínua (MCC)",
-    resumoDireto: "Conversor abaixador (Vo < Vg) com filtro LC passa-baixas na saída. Corrente de saída contínua (IL = Io) e corrente de entrada pulsada.",
+    resumoDireto: "Conversor abaixador (Vo < Vg) com indutor L e capacitor C na saída. Corrente de saída contínua (IL = Io) e corrente de entrada pulsada.",
     simular: { categoria: "conversores_cc_cc", topologia: "buck_mcc", vg: 24, vo: 12, po: 24, fs: 50, dil: 20, dvo: 1 },
     memorial: `
       <div class="study-memorial-grid">
