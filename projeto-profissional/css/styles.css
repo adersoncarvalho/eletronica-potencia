@@ -48,12 +48,13 @@
       color: var(--text-main);
       font-family: var(--font-family);
       line-height: 1.5;
-      padding: 24px;
+      padding: clamp(12px, 2vw, 24px) clamp(14px, 2.5vw, 32px);
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     .container {
-      max-width: 1240px;
+      width: 100%;
+      max-width: 1720px;
       margin: 0 auto;
     }
 
@@ -1129,8 +1130,8 @@ body.light-mode .study-memorial-box {
    ========================================================================== */
 .study-workspace {
   display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 18px;
+  grid-template-columns: clamp(260px, 22vw, 340px) 1fr;
+  gap: clamp(14px, 1.6vw, 22px);
   align-items: start;
 }
 
@@ -1338,8 +1339,8 @@ body.light-mode .study-sidebar-item.active .study-sidebar-arrow {
    ========================================================================== */
 .calc-workspace {
   display: grid;
-  grid-template-columns: 310px 1fr;
-  gap: 18px;
+  grid-template-columns: clamp(270px, 23vw, 350px) 1fr;
+  gap: clamp(14px, 1.6vw, 22px);
   align-items: start;
 }
 
@@ -1440,4 +1441,57 @@ body.light-mode .study-sidebar-item.active .study-sidebar-arrow {
     position: static;
     max-height: none;
   }
+}
+
+/* ==========================================================================
+   CONTEÚDO DOS SLIDES DO PROFESSOR — P2 (AULAS 9+)
+   ========================================================================== */
+.slides-resumo-banner {
+  background: rgba(16, 185, 129, 0.09);
+  border: 1px solid rgba(16, 185, 129, 0.36);
+  border-left: 4px solid #10b981;
+  border-radius: 6px;
+  padding: 11px 14px;
+  margin-bottom: 14px;
+  font-size: 0.91rem;
+  line-height: 1.55;
+  color: var(--text-title);
+}
+
+body.light-mode .slides-resumo-banner {
+  background: rgba(5, 150, 105, 0.06);
+  border-color: rgba(5, 150, 105, 0.32);
+  border-left-color: #059669;
+}
+
+.slides-comp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  margin-top: 6px;
+}
+
+.slides-comp-table th,
+.slides-comp-table td {
+  border: 1px solid var(--card-border);
+  padding: 9px 10px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.slides-comp-table th {
+  background: var(--input-bg);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.35px;
+}
+
+.slides-comp-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+body.light-mode .slides-comp-table tbody tr:nth-child(even) {
+  background: rgba(9, 105, 218, 0.025);
 }
