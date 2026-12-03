@@ -1190,18 +1190,44 @@ const EXERCICIOS_LISTA1_P2 = [
         <div class="step-title">Item e) Gráfico de iL(t) e dedução de ΔiL</div>
         <div class="step-desc"><p>Em MCC, \\(i_L(t)\\) tem formato triangular sempre positivo em torno de \\(I_L\\), subindo de \\(I_{L,\\text{mín}}\\) até \\(I_{L,\\text{máx}}\\) na Etapa 1 (\\(\\Delta t = DT\\)) e descendo de volta na Etapa 2:</p></div>
         ${SVGS_LISTA1_P2.buck_onda_il}
-        <div class="step-desc"><p>Substituindo na equação do indutor na Etapa 1:</p></div>
-        <div class="math-block">\\[ V_g - V_o = L\\frac{\\Delta i_L}{DT} \\implies \\Delta i_L = \\frac{(V_g - V_o)\\cdot DT}{L} \\]</div>
+        <div class="step-desc">
+          <p><strong>Como chegamos na fórmula de \\(\\Delta i_L\\) passo a passo:</strong></p>
+          <p>1. Partimos da equação física do indutor: \\(v_L = L\\dfrac{di_L}{dt}\\).</p>
+          <p>2. Como \\(v_L\\) é constante na Etapa 1, o gráfico de \\(i_L(t)\\) é uma <strong>reta</strong>. Em uma reta, a derivada \\(\\dfrac{di_L}{dt}\\) é igual à própria variação total dividida pelo tempo total: \\(\\dfrac{\\Delta i_L}{\\Delta t}\\).</p>
+          <p>3. Substituímos os valores da Etapa 1: a tensão é \\(v_L = V_g - V_o\\) (do item b), a variação da corrente é \\(\\Delta i_L = I_{L,\\text{máx}} - I_{L,\\text{mín}}\\), e o tempo de duração da subida é \\(\\Delta t = DT - 0 = DT\\):</p>
+        </div>
+        <div class="math-block">\\[ v_L = L\\frac{\\Delta i_L}{\\Delta t} \\implies V_g - V_o = L\\frac{\\Delta i_L}{DT} \\]</div>
+        <div class="step-desc"><p>4. Agora isolamos \\(\\Delta i_L\\) (passa \\(DT\\) multiplicando e \\(L\\) dividindo):</p></div>
+        <div class="math-block">\\[ \\Delta i_L = \\frac{(V_g - V_o)\\cdot DT}{L} \\]</div>
       </div>
       <div class="step-box">
         <div class="step-title">Item f) Valor médio de iL pela LKC no nó de saída</div>
-        <div class="step-desc"><p>Pela LKC no nó de saída, \\(i_L(t) = i_C(t) + i_o(t)\\). Em regime permanente, a corrente média no capacitor é nula (\\(\\langle i_C \\rangle = 0\\)), portanto toda a corrente média do indutor vai para a carga:</p></div>
-        <div class="math-block">\\[ I_L = \\langle i_L \\rangle = \\langle i_C \\rangle + \\langle i_o \\rangle = 0 + I_o = I_o \\]</div>
+        <div class="step-desc">
+          <p><strong>Passo a passo de como chegamos em \\(I_L = I_o\\):</strong></p>
+          <p>1. <strong>Lei das Correntes de Kirchhoff (LKC) no nó de saída</strong> (onde o indutor encontra o capacitor \\(C\\) e a carga \\(R_o\\)): tudo o que entra no nó sai dividido entre o capacitor e a carga:</p>
+        </div>
+        <div class="math-block">\\[ i_L(t) = i_C(t) + i_o(t) \\]</div>
+        <div class="step-desc"><p>2. Aplicamos o <strong>valor médio em um período \\(T\\)</strong> (representado por \\(\\langle \\cdot \\rangle\\)) nos dois lados da equação:</p></div>
+        <div class="math-block">\\[ \\langle i_L(t) \\rangle = \\langle i_C(t) \\rangle + \\langle i_o(t) \\rangle \\]</div>
+        <div class="step-desc">
+          <p>3. <strong>Regra do capacitor em regime permanente (balanço de carga):</strong> no fim de cada ciclo, a tensão \\(V_o\\) no capacitor volta exatamente ao mesmo valor. Isso só acontece se a carga que entra no capacitor durante o ciclo for igual à carga que sai — portanto a corrente média nele é obrigatoriamente zero: \\(\\langle i_C(t) \\rangle = 0\\) (se não fosse zero, a tensão no capacitor subiria ou cairia para sempre).</p>
+          <p>4. Substituindo \\(\\langle i_C \\rangle = 0\\), \\(\\langle i_L \\rangle = I_L\\) e \\(\\langle i_o \\rangle = I_o\\):</p>
+        </div>
+        <div class="math-block">\\[ I_L = 0 + I_o \\implies I_L = I_o \\]</div>
       </div>
       <div class="step-box">
         <div class="step-title">Item g) Ganho estático M = Vo/Vg pelo balanço volt-segundo</div>
-        <div class="step-desc"><p>Em regime permanente, a tensão média no indutor durante um período é nula (\\(\\langle v_L \\rangle = 0\\)):</p></div>
-        <div class="math-block">\\[ \\frac{1}{T}\\left[(V_g - V_o)DT + (-V_o)(1 - D)T\\right] = 0 \\implies V_g D - V_o D - V_o + V_o D = 0 \\implies M = \\frac{V_o}{V_g} = D \\]</div>
+        <div class="step-desc">
+          <p><strong>De onde saiu essa equação?</strong> Ela <strong>não</strong> vem de Kirchhoff — ela vem do <strong>Balanço Volt-Segundo do Indutor</strong> (condição de regime permanente). Se a corrente \\(i_L\\) começa e termina o ciclo no mesmo valor (\\(i_L(0) = i_L(T)\\)), então a <strong>tensão média no indutor em um período completo \\(T\\) tem que ser zero</strong> (\\(\\langle v_L \\rangle = 0\\)). Graficamente, no item c), a área do retângulo positivo na Etapa 1 precisa cancelar a área do retângulo negativo na Etapa 2.</p>
+          <p>1. Escrevemos a média de \\(v_L(t)\\) em um período \\(T\\) somando as áreas dos dois retângulos do gráfico do item c) e igualando a zero:</p>
+        </div>
+        <div class="math-block">\\[ \\langle v_L \\rangle = \\frac{1}{T}\\Big[ \\underbrace{(V_g - V_o)\\cdot DT}_{\\text{área positiva (Etapa 1)}} + \\underbrace{(-V_o)\\cdot (1 - D)T}_{\\text{área negativa (Etapa 2)}} \\Big] = 0 \\]</div>
+        <div class="step-desc"><p>2. Como \\(T\\) multiplica tudo e divide tudo (\\(\\frac{T}{T} = 1\\)), o período \\(T\\) cancela direto:</p></div>
+        <div class="math-block">\\[ (V_g - V_o)\\cdot D + (-V_o)\\cdot (1 - D) = 0 \\]</div>
+        <div class="step-desc"><p>3. Fazemos a distributiva termo por termo:</p></div>
+        <div class="math-block">\\[ V_g D - V_o D - V_o + V_o D = 0 \\]</div>
+        <div class="step-desc"><p>4. Os termos \\(-V_o D\\) e \\(+V_o D\\) se cancelam, sobrando apenas:</p></div>
+        <div class="math-block">\\[ V_g D - V_o = 0 \\implies V_o = D\\cdot V_g \\implies M = \\frac{V_o}{V_g} = D \\]</div>
       </div>
       <div class="step-box">
         <div class="step-title">Item h) Por que o Buck é abaixador e faixa possível de Vo</div>
@@ -1420,18 +1446,30 @@ const EXERCICIOS_LISTA1_P2 = [
         <div class="step-title">Item e) Gráfico de iL(t) e dedução de ΔiL</div>
         <div class="step-desc"><p>A corrente \\(i_L(t)\\) é triangular sempre positiva (MCC), subindo de \\(I_{L,\\text{mín}}\\) até \\(I_{L,\\text{máx}}\\) na Etapa 1 (\\(\\Delta t = DT\\)) e descendo na Etapa 2:</p></div>
         ${SVGS_LISTA1_P2.boost_onda_il}
-        <div class="step-desc"><p>Aplicando \\(v_L = L\\frac{\\Delta i_L}{\\Delta t}\\) na Etapa 1:</p></div>
-        <div class="math-block">\\[ V_g = L\\frac{\\Delta i_L}{DT} \\implies \\Delta i_L = \\frac{V_g \\cdot DT}{L} \\]</div>
+        <div class="step-desc">
+          <p><strong>Passo a passo da dedução de \\(\\Delta i_L\\):</strong> como \\(i_L(t)\\) sobe em linha reta na Etapa 1, podemos trocar \\(\\dfrac{di_L}{dt}\\) por \\(\\dfrac{\\Delta i_L}{\\Delta t}\\) na equação do indutor \\(v_L = L\\dfrac{di_L}{dt}\\). Usando \\(v_L = V_g\\) (do item b) e \\(\\Delta t = DT\\):</p>
+        </div>
+        <div class="math-block">\\[ v_L = L\\frac{\\Delta i_L}{\\Delta t} \\implies V_g = L\\frac{\\Delta i_L}{DT} \\implies \\Delta i_L = \\frac{V_g \\cdot DT}{L} \\]</div>
       </div>
       <div class="step-box">
         <div class="step-title">Item f) Valor médio de iL pela corrente no diodo e relação com Ig</div>
-        <div class="step-desc"><p>Em regime permanente, \\(\\langle i_C \\rangle = 0\\), logo a corrente média no diodo iguala \\(I_o\\). Como \\(D_1\\) conduz \\(i_L\\) apenas durante \\((1 - D)T\\) e o indutor está em série com a fonte \\(V_g\\), tem-se \\(I_L = I_g\\):</p></div>
-        <div class="math-block">\\[ I_{D1} = I_L (1 - D) = I_o \\implies I_L = I_g = \\frac{I_o}{1 - D} = \\frac{P_o}{V_g} \\]</div>
+        <div class="step-desc">
+          <p><strong>Passo a passo de como chegamos em \\(I_L\\):</strong></p>
+          <p>1. <strong>LKC no nó de saída:</strong> quem chega no nó de saída é a corrente do diodo (\\(i_{D1} = i_C + i_o\\)). Tirando a média no período e sabendo que em regime permanente \\(\\langle i_C \\rangle = 0\\), concluímos que a corrente média do diodo é igual à corrente da carga: \\(I_{D1} = I_o\\).</p>
+          <p>2. <strong>Média da corrente no diodo:</strong> o diodo conduz \\(i_L\\) somente durante a Etapa 2, que dura \\((1 - D)T\\). Logo, a média de \\(i_{D1}\\) no período \\(T\\) é a fração \\((1 - D)\\) da corrente média \\(I_L\\):</p>
+        </div>
+        <div class="math-block">\\[ I_{D1} = I_L (1 - D) = I_o \\implies I_L = \\frac{I_o}{1 - D} \\]</div>
+        <div class="step-desc"><p>3. <strong>Relação com \\(I_g\\):</strong> no Boost, o indutor está ligado diretamente em série com a fonte \\(V_g\\), então a corrente da fonte é a própria corrente do indutor (\\(I_L = I_g\\)). Pela conservação de potência ideal (\\(P_g = P_o \\Rightarrow V_g I_g = P_o\\)), também temos \\(I_L = I_g = P_o/V_g\\).</p></div>
       </div>
       <div class="step-box">
         <div class="step-title">Item g) Ganho estático M = Vo/Vg pelo balanço volt-segundo</div>
-        <div class="step-desc"><p>Igualando a tensão média no indutor a zero em um período (\\(\\langle v_L \\rangle = 0\\)):</p></div>
-        <div class="math-block">\\[ V_g D + (V_g - V_o)(1 - D) = 0 \\implies V_g = V_o(1 - D) \\implies M = \\frac{V_o}{V_g} = \\frac{1}{1 - D} \\]</div>
+        <div class="step-desc">
+          <p><strong>De onde saiu essa equação?</strong> Do <strong>Balanço Volt-Segundo</strong>: em regime permanente, a tensão média no indutor durante um período \\(T\\) precisa ser zero (\\(\\langle v_L \\rangle = 0\\)), ou seja, a área positiva do gráfico de \\(v_L(t)\\) (Etapa 1) cancela a área negativa (Etapa 2).</p>
+          <p>1. Montando a média das duas etapas no período \\(T\\) e cancelando \\(T\\):</p>
+        </div>
+        <div class="math-block">\\[ \\frac{1}{T}\\Big[ V_g \\cdot DT + (V_g - V_o)\\cdot (1 - D)T \\Big] = 0 \\implies V_g D + (V_g - V_o)(1 - D) = 0 \\]</div>
+        <div class="step-desc"><p>2. Fazendo a distributiva e cancelando \\(+V_g D\\) com \\(-V_g D\\):</p></div>
+        <div class="math-block">\\[ V_g D + V_g - V_g D - V_o(1 - D) = 0 \\implies V_g = V_o(1 - D) \\implies M = \\frac{V_o}{V_g} = \\frac{1}{1 - D} \\]</div>
       </div>
       <div class="step-box">
         <div class="step-title">Item h) Por que é elevador e comportamento quando D → 1</div>
@@ -1649,18 +1687,31 @@ const EXERCICIOS_LISTA1_P2 = [
         <div class="step-title">Item e) Gráfico de iL(t) e dedução de ΔiL</div>
         <div class="step-desc"><p>Em MCC, \\(i_L(t)\\) é triangular sempre positiva, crescendo de \\(I_{L,\\text{mín}}\\) até \\(I_{L,\\text{máx}}\\) na Etapa 1 (\\(\\Delta t = DT\\)):</p></div>
         ${SVGS_LISTA1_P2.buckboost_onda_il}
-        <div class="math-block">\\[ V_g = L\\frac{\\Delta i_L}{DT} \\implies \\Delta i_L = \\frac{V_g \\cdot DT}{L} \\]</div>
+        <div class="step-desc">
+          <p><strong>Passo a passo da dedução de \\(\\Delta i_L\\):</strong> como a corrente sobe em linha reta na Etapa 1, trocamos \\(\\dfrac{di_L}{dt}\\) por \\(\\dfrac{\\Delta i_L}{\\Delta t}\\) em \\(v_L = L\\dfrac{di_L}{dt}\\), substituindo \\(v_L = V_g\\) e \\(\\Delta t = DT\\):</p>
+        </div>
+        <div class="math-block">\\[ v_L = L\\frac{\\Delta i_L}{\\Delta t} \\implies V_g = L\\frac{\\Delta i_L}{DT} \\implies \\Delta i_L = \\frac{V_g \\cdot DT}{L} \\]</div>
       </div>
       <div class="step-box">
         <div class="step-title">Item f) Valor médio de iL e demonstração de IL = Ig + Io</div>
-        <div class="step-desc"><p>O diodo conduz \\(i_L\\) em \\((1 - D)T\\) com média \\(I_o\\) e a chave conduz \\(i_L\\) em \\(DT\\) com média \\(I_g\\). Somando as duas parcelas demonstra-se \\(I_L = I_g + I_o\\):</p></div>
-        <div class="math-block">\\[ I_o = I_L(1 - D) \\implies I_L = \\frac{I_o}{1 - D} \\qquad \\text{e} \\qquad I_g = I_L \\cdot D \\]</div>
-        <div class="math-block">\\[ I_g + I_o = I_L \\cdot D + I_L(1 - D) = I_L \\implies I_L = I_g + I_o = \\frac{P_o}{V_g} + \\frac{P_o}{|V_o|} \\]</div>
+        <div class="step-desc">
+          <p><strong>Passo a passo de como chegamos em \\(I_L = I_g + I_o\\):</strong></p>
+          <p>1. <strong>LKC no nó de saída:</strong> \\(i_{D1} = i_C + i_o\\). Como em regime permanente \\(\\langle i_C \\rangle = 0\\), a corrente média do diodo é \\(I_{D1} = I_o\\). Como \\(D_1\\) conduz \\(i_L\\) só durante \\((1 - D)T\\):</p>
+        </div>
+        <div class="math-block">\\[ I_o = I_{D1} = I_L(1 - D) \\implies I_L = \\frac{I_o}{1 - D} \\]</div>
+        <div class="step-desc"><p>2. <strong>Corrente média na entrada:</strong> a fonte só fornece corrente quando \\(Q_1\\) está fechada (durante \\(DT\\)), então \\(I_g = I_{Q1} = I_L \\cdot D\\).</p>
+        <p>3. <strong>Somando \\(I_g + I_o\\):</strong></p></div>
+        <div class="math-block">\\[ I_g + I_o = I_L \\cdot D + I_L(1 - D) = I_L(D + 1 - D) = I_L \\implies I_L = I_g + I_o = \\frac{P_o}{V_g} + \\frac{P_o}{|V_o|} \\]</div>
       </div>
       <div class="step-box">
         <div class="step-title">Item g) Ganho estático M = Vo/Vg pelo balanço volt-segundo</div>
-        <div class="step-desc"><p>Igualando a tensão média no indutor a zero em um período (\\(\\langle v_L \\rangle = 0\\)):</p></div>
-        <div class="math-block">\\[ V_g D + V_o(1 - D) = 0 \\implies M = \\frac{V_o}{V_g} = -\\frac{D}{1 - D} \\]</div>
+        <div class="step-desc">
+          <p><strong>De onde saiu essa equação?</strong> Do <strong>Balanço Volt-Segundo</strong>: em regime permanente, a tensão média no indutor em um período completo \\(T\\) é zero (\\(\\langle v_L \\rangle = 0\\)), ou seja, a área positiva do gráfico de \\(v_L(t)\\) na Etapa 1 anula a área negativa na Etapa 2.</p>
+          <p>1. Montando a média no período \\(T\\) (usando \\(v_L = V_g\\) em \\(DT\\) e \\(v_L = V_o\\) em \\((1-D)T\\)) e cancelando \\(T\\):</p>
+        </div>
+        <div class="math-block">\\[ \\frac{1}{T}\\Big[ V_g \\cdot DT + V_o \\cdot (1 - D)T \\Big] = 0 \\implies V_g D + V_o(1 - D) = 0 \\]</div>
+        <div class="step-desc"><p>2. Isolando \\(V_o / V_g\\):</p></div>
+        <div class="math-block">\\[ V_o(1 - D) = -V_g D \\implies M = \\frac{V_o}{V_g} = -\\frac{D}{1 - D} \\]</div>
       </div>
       <div class="step-box">
         <div class="step-title">Item h) Inversão de polaridade e faixas de D (abaixador / elevador)</div>
