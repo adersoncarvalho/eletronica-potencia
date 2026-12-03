@@ -49,7 +49,7 @@ import {
   togglePassoIndividualLista1P2,
   filtrarLista1P2,
   obterConfigSimulacaoLista1P2
-} from './lista1_p2.js?v=4.9';
+} from './lista1_p2.js?v=5.0';
 
 import {
   renderizarSlidesP2,

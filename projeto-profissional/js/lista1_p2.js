@@ -433,6 +433,121 @@ export const SVGS_LISTA1_P2 = {
     </svg>
   `,
 
+  no_saida_lkc_buck: `
+    <svg viewBox="0 0 540 165" class="study-svg" role="img" aria-label="Recorte do circuito Buck destacando o nó de saída para a LKC">
+      <rect x="6" y="6" width="528" height="153" rx="8" fill="var(--input-bg)" stroke="var(--card-border)"/>
+      <text x="270" y="24" fill="var(--text-title)" font-size="11" font-weight="bold" text-anchor="middle">Recorte do Circuito Buck — Nó de Saída (LKC: o que entra = o que sai)</text>
+
+      <!-- Fio de entrada vindo da chave/diodo -->
+      <line x1="28" y1="62" x2="72" y2="62" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="4,3"/>
+      <text x="50" y="54" fill="var(--text-muted)" font-size="9" text-anchor="middle">de Q1/D1</text>
+
+      <!-- Indutor L -->
+      <path d="M72,62 Q82,42 92,62 Q102,42 112,62 Q122,42 132,62 Q142,42 152,62" fill="none" stroke="#58a6ff" stroke-width="2.6"/>
+      <text x="112" y="42" fill="#58a6ff" font-size="11" font-weight="bold" text-anchor="middle">L</text>
+
+      <!-- Fio do Indutor até o Nó de Saída com seta iL(t) -->
+      <line x1="152" y1="62" x2="262" y2="62" stroke="#10b981" stroke-width="2.8"/>
+      <polygon points="222,55 236,62 222,69" fill="#10b981"/>
+      <text x="206" y="48" fill="#10b981" font-size="11" font-weight="bold" text-anchor="middle">iL(t) →</text>
+      <text x="206" y="78" fill="#10b981" font-size="9" text-anchor="middle">ENTRA no nó</text>
+
+      <!-- Nó de Saída destacado -->
+      <circle cx="262" cy="62" r="11" fill="rgba(245, 158, 11, 0.22)" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="3,2"/>
+      <circle cx="262" cy="62" r="4.5" fill="#f59e0b"/>
+      <text x="262" y="43" fill="#f59e0b" font-size="10" font-weight="bold" text-anchor="middle">Nó de Saída</text>
+
+      <!-- Ramo do Capacitor C (descendo do nó) -->
+      <line x1="262" y1="62" x2="262" y2="96" stroke="#a371f7" stroke-width="2.6"/>
+      <polygon points="256,82 262,94 268,82" fill="#a371f7"/>
+      <line x1="244" y1="98" x2="280" y2="98" stroke="#38bdf8" stroke-width="2.6"/>
+      <line x1="244" y1="108" x2="280" y2="108" stroke="#38bdf8" stroke-width="2.6"/>
+      <line x1="262" y1="108" x2="262" y2="138" stroke="var(--text-main)" stroke-width="2"/>
+      <text x="290" y="107" fill="#38bdf8" font-size="11" font-weight="bold">C</text>
+      <text x="242" y="88" fill="#a371f7" font-size="10.5" font-weight="bold" text-anchor="end">iC(t) ↓</text>
+      <text x="242" y="124" fill="#a371f7" font-size="8.8" text-anchor="end">ondulação</text>
+      <text x="242" y="135" fill="#a371f7" font-size="8.5" text-anchor="end">(XC ≪ Ro)</text>
+
+      <!-- Ramo da Carga Ro (indo para direita e descendo) -->
+      <line x1="262" y1="62" x2="405" y2="62" stroke="#e3b341" stroke-width="2.6"/>
+      <polygon points="348,56 360,62 348,68" fill="#e3b341"/>
+      <line x1="405" y1="62" x2="405" y2="82" stroke="#e3b341" stroke-width="2.4"/>
+      <polyline points="405,82 397,87 413,94 397,101 413,108 397,115 413,122 405,127" fill="none" stroke="#e3b341" stroke-width="2.2"/>
+      <line x1="405" y1="127" x2="405" y2="138" stroke="var(--text-main)" stroke-width="2"/>
+      <text x="352" y="49" fill="#e3b341" font-size="10.5" font-weight="bold" text-anchor="middle">io(t) ≈ Io →</text>
+      <text x="424" y="106" fill="#e3b341" font-size="11" font-weight="bold">Ro</text>
+      <text x="424" y="120" fill="var(--text-muted)" font-size="8.8">(só CC)</text>
+
+      <!-- Barra de retorno (referência) -->
+      <line x1="28" y1="138" x2="405" y2="138" stroke="var(--text-main)" stroke-width="2"/>
+      <circle cx="262" cy="138" r="3" fill="var(--text-title)"/>
+
+      <!-- Resumo visual da equação -->
+      <rect x="448" y="48" width="76" height="62" rx="6" fill="rgba(16, 185, 129, 0.12)" stroke="#10b981" stroke-width="1.3"/>
+      <text x="486" y="64" fill="#10b981" font-size="9" font-weight="bold" text-anchor="middle">LKC no nó:</text>
+      <text x="486" y="81" fill="var(--text-title)" font-size="10" font-weight="bold" text-anchor="middle">iL = iC + io</text>
+      <text x="486" y="99" fill="#a371f7" font-size="10" font-weight="bold" text-anchor="middle">iC = iL − Io</text>
+    </svg>
+  `,
+
+  no_saida_lkc_diodo: `
+    <svg viewBox="0 0 540 165" class="study-svg" role="img" aria-label="Recorte do circuito destacando o nó de saída com diodo D1 para a LKC">
+      <rect x="6" y="6" width="528" height="153" rx="8" fill="var(--input-bg)" stroke="var(--card-border)"/>
+      <text x="270" y="24" fill="var(--text-title)" font-size="11" font-weight="bold" text-anchor="middle">Recorte do Circuito — Nó de Saída (LKC: o que entra = o que sai)</text>
+
+      <!-- Fio de entrada vindo de L/Q1 -->
+      <line x1="28" y1="62" x2="86" y2="62" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="4,3"/>
+      <text x="56" y="54" fill="var(--text-muted)" font-size="9" text-anchor="middle">de L / Q1</text>
+
+      <!-- Diodo D1 -->
+      <polygon points="86,49 86,75 114,62" fill="none" stroke="#e3b341" stroke-width="2.4"/>
+      <line x1="114" y1="49" x2="114" y2="75" stroke="#e3b341" stroke-width="2.8"/>
+      <text x="100" y="42" fill="#e3b341" font-size="11" font-weight="bold" text-anchor="middle">D1</text>
+
+      <!-- Fio do Diodo até o Nó de Saída com seta iD1(t) -->
+      <line x1="114" y1="62" x2="262" y2="62" stroke="#10b981" stroke-width="2.8"/>
+      <polygon points="216,55 230,62 216,69" fill="#10b981"/>
+      <text x="192" y="48" fill="#10b981" font-size="11" font-weight="bold" text-anchor="middle">iD1(t) →</text>
+      <text x="192" y="78" fill="#10b981" font-size="9" text-anchor="middle">ENTRA no nó</text>
+
+      <!-- Nó de Saída destacado -->
+      <circle cx="262" cy="62" r="11" fill="rgba(245, 158, 11, 0.22)" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="3,2"/>
+      <circle cx="262" cy="62" r="4.5" fill="#f59e0b"/>
+      <text x="262" y="43" fill="#f59e0b" font-size="10" font-weight="bold" text-anchor="middle">Nó de Saída</text>
+
+      <!-- Ramo do Capacitor C -->
+      <line x1="262" y1="62" x2="262" y2="96" stroke="#a371f7" stroke-width="2.6"/>
+      <polygon points="256,82 262,94 268,82" fill="#a371f7"/>
+      <line x1="244" y1="98" x2="280" y2="98" stroke="#38bdf8" stroke-width="2.6"/>
+      <line x1="244" y1="108" x2="280" y2="108" stroke="#38bdf8" stroke-width="2.6"/>
+      <line x1="262" y1="108" x2="262" y2="138" stroke="var(--text-main)" stroke-width="2"/>
+      <text x="290" y="107" fill="#38bdf8" font-size="11" font-weight="bold">C</text>
+      <text x="242" y="88" fill="#a371f7" font-size="10.5" font-weight="bold" text-anchor="end">iC(t) ↓</text>
+      <text x="242" y="124" fill="#a371f7" font-size="8.8" text-anchor="end">sustenta Ro</text>
+      <text x="242" y="135" fill="#a371f7" font-size="8.5" text-anchor="end">quando D1=0</text>
+
+      <!-- Ramo da Carga Ro -->
+      <line x1="262" y1="62" x2="405" y2="62" stroke="#e3b341" stroke-width="2.6"/>
+      <polygon points="348,56 360,62 348,68" fill="#e3b341"/>
+      <line x1="405" y1="62" x2="405" y2="82" stroke="#e3b341" stroke-width="2.4"/>
+      <polyline points="405,82 397,87 413,94 397,101 413,108 397,115 413,122 405,127" fill="none" stroke="#e3b341" stroke-width="2.2"/>
+      <line x1="405" y1="127" x2="405" y2="138" stroke="var(--text-main)" stroke-width="2"/>
+      <text x="352" y="49" fill="#e3b341" font-size="10.5" font-weight="bold" text-anchor="middle">io(t) ≈ Io →</text>
+      <text x="424" y="106" fill="#e3b341" font-size="11" font-weight="bold">Ro</text>
+      <text x="424" y="120" fill="var(--text-muted)" font-size="8.8">(só CC)</text>
+
+      <!-- Barra de retorno -->
+      <line x1="28" y1="138" x2="405" y2="138" stroke="var(--text-main)" stroke-width="2"/>
+      <circle cx="262" cy="138" r="3" fill="var(--text-title)"/>
+
+      <!-- Resumo visual da equação -->
+      <rect x="444" y="48" width="80" height="62" rx="6" fill="rgba(16, 185, 129, 0.12)" stroke="#10b981" stroke-width="1.3"/>
+      <text x="484" y="64" fill="#10b981" font-size="9" font-weight="bold" text-anchor="middle">LKC no nó:</text>
+      <text x="484" y="81" fill="var(--text-title)" font-size="9.5" font-weight="bold" text-anchor="middle">iD1 = iC + io</text>
+      <text x="484" y="99" fill="#a371f7" font-size="9.5" font-weight="bold" text-anchor="middle">iC = iD1 − Io</text>
+    </svg>
+  `,
+
   buck_ondas_cap: `
     <svg viewBox="0 0 540 250" class="study-svg" role="img" aria-label="Formas de onda iQ1, iD1, iC e vC no Buck">
       <!-- iQ1 e iD1 -->
@@ -1282,14 +1397,21 @@ const EXERCICIOS_LISTA1_P2 = [
       </div>
       <div class="step-box">
         <div class="step-title">Item b) Equação de iC e justificativa pela reatância capacitiva</div>
+        ${SVGS_LISTA1_P2.no_saida_lkc_buck}
         <div class="step-desc">
-          <p><strong>Como chegamos em \\(i_C(t) = i_L(t) - I_o\\) passo a passo:</strong></p>
+          <p><strong>Como chegamos em \\(i_C(t) = i_L(t) - I_o\\) passo a passo (olhando o nó destacado acima):</strong></p>
           <p>1. <strong>Lei das Correntes de Kirchhoff (LKC) no nó de saída</strong> (ponto que liga o indutor \\(L\\), o capacitor \\(C\\) e a carga \\(R_o\\)): a corrente \\(i_L(t)\\) <strong>entra</strong> no nó e se divide em duas correntes que <strong>saem</strong> — \\(i_C(t)\\) (para o capacitor) e \\(i_o(t)\\) (para a carga):</p>
         </div>
         <div class="math-block">\\[ i_L(t) = i_C(t) + i_o(t) \\]</div>
         <div class="step-desc"><p>2. <strong>Isolando \\(i_C(t)\\):</strong> passamos \\(i_o(t)\\) para o outro lado subtraindo:</p></div>
         <div class="math-block">\\[ i_C(t) = i_L(t) - i_o(t) \\]</div>
-        <div class="step-desc"><p>3. <strong>Por que trocamos \\(i_o(t)\\) por \\(I_o\\) constante?</strong> Na frequência de comutação \\(f_s\\), a reatância capacitiva \\(X_C = \\frac{1}{2\\pi f_s C}\\) é muito menor que \\(R_o\\) (\\(X_C \\ll R_o\\)). Assim, o capacitor oferece um caminho muito mais fácil para a parte alternada (ondulação \\(\\Delta i_L\\)), desviando-a inteira para \\(C\\), enquanto na carga circula apenas a corrente contínua constante \\(i_o(t) \\approx I_o\\). Substituindo na equação do passo 2:</p></div>
+        <div class="step-desc"><p>3. <strong>Justificativa da hipótese (comparando \\(X_C\\) na frequência de comutação \\(f_s\\) com \\(R_o\\)):</strong></p></div>
+        <div class="math-block">\\[ X_C = \\frac{1}{2\\pi f_s C} \\ll R_o \\]</div>
+        <div class="step-desc">
+          <p>• <strong>Para a parte contínua (CC, \\(f = 0\\)):</strong> \\(X_C \\to \\infty\\) (capacitor age como circuito aberto), logo toda a corrente média \\(I_o\\) vai para a carga \\(R_o\\).</p>
+          <p>• <strong>Para a parte alternada (ondulação na frequência \\(f_s\\)):</strong> como \\(f_s\\) é alta, \\(X_C \\ll R_o\\). Como a corrente segue o caminho de menor impedância, praticamente toda a ondulação \\(\\Delta i_L\\) desvia pelo capacitor \\(C\\), deixando a corrente na carga praticamente constante (\\(i_o(t) \\approx I_o\\)).</p>
+          <p>4. <strong>Substituindo \\(i_o(t) \\approx I_o\\) na equação do passo 2:</strong></p>
+        </div>
         <div class="math-block">\\[ i_C(t) = i_L(t) - I_o \\]</div>
       </div>
       <div class="step-box">
@@ -1534,8 +1656,9 @@ const EXERCICIOS_LISTA1_P2 = [
       </div>
       <div class="step-box">
         <div class="step-title">Item b) Equação de iC e etapa em que o capacitor alimenta a carga sozinho</div>
+        ${SVGS_LISTA1_P2.no_saida_lkc_diodo}
         <div class="step-desc">
-          <p><strong>Como chegamos em \\(i_C(t) = i_{D1}(t) - I_o\\):</strong></p>
+          <p><strong>Como chegamos em \\(i_C(t) = i_{D1}(t) - I_o\\) (olhando o nó destacado acima):</strong></p>
           <p>1. Pela <strong>LKC no nó de saída</strong>, a corrente do diodo \\(i_{D1}(t)\\) entra no nó e se divide entre o capacitor e a carga: \\(i_{D1}(t) = i_C(t) + i_o(t)\\).</p>
           <p>2. Isolando \\(i_C(t)\\) e considerando a corrente na carga constante (\\(i_o(t) \\approx I_o\\), pois \\(X_C \\ll R_o\\)):</p>
         </div>
@@ -1783,8 +1906,9 @@ const EXERCICIOS_LISTA1_P2 = [
       </div>
       <div class="step-box">
         <div class="step-title">Item b) Equação de iC e etapa em que o capacitor alimenta a carga sozinho</div>
+        ${SVGS_LISTA1_P2.no_saida_lkc_diodo}
         <div class="step-desc">
-          <p><strong>Como chegamos em \\(i_C(t) = i_{D1}(t) - I_o\\):</strong></p>
+          <p><strong>Como chegamos em \\(i_C(t) = i_{D1}(t) - I_o\\) (olhando o nó destacado acima):</strong></p>
           <p>1. Pela <strong>LKC no nó de saída</strong>, a corrente do diodo \\(i_{D1}(t)\\) se divide entre o capacitor e a carga: \\(i_{D1}(t) = i_C(t) + i_o(t)\\).</p>
           <p>2. Isolando \\(i_C(t)\\) e adotando \\(i_o(t) \\approx I_o\\) constante (pois \\(X_C \\ll R_o\\)):</p>
         </div>
