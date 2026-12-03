@@ -3,7 +3,7 @@
 // Resumo didático de conceitos, etapas, gráficos e equações por topologia
 // ============================================================================
 
-import { SVGS_LISTA1_P2 } from './lista1_p2.js?v=3.4';
+import { SVGS_LISTA1_P2 } from './lista1_p2.js?v=3.9';
 
 const SVGS_SLIDES_P2 = {
   pwm_comparador: `

@@ -426,81 +426,91 @@ export const SVGS_LISTA1_P2 = {
 
   flyback_circuito: `
     <svg viewBox="0 0 520 198" class="study-svg" role="img" aria-label="Circuito do Conversor Flyback Isolado">
-      <!-- Moldura discreta do Transformador / Indutor Acoplado -->
-      <rect x="158" y="44" width="108" height="78" rx="6" fill="none" stroke="var(--card-border)" stroke-width="1.4" stroke-dasharray="4,3"/>
-      <text x="212" y="21" fill="var(--text-muted)" font-size="10.5" font-weight="bold" text-anchor="middle">N1 : N2</text>
+      <!-- Lado Primário: Fonte VG -->
+      <circle cx="48" cy="99" r="20" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <text x="48" y="94" fill="var(--accent)" font-size="13" font-weight="bold" text-anchor="middle">+</text>
+      <text x="48" y="111" fill="var(--accent)" font-size="13" font-weight="bold" text-anchor="middle">−</text>
+      <text x="18" y="103" fill="var(--text-title)" font-size="11.5" font-weight="bold" text-anchor="middle">VG</text>
 
-      <!-- Lado Primário (Malha Retangular Esquerda) -->
-      <circle cx="56" cy="97" r="20" fill="none" stroke="var(--accent)" stroke-width="2"/>
-      <text x="56" y="92" fill="var(--accent)" font-size="13" font-weight="bold" text-anchor="middle">+</text>
-      <text x="56" y="109" fill="var(--accent)" font-size="13" font-weight="bold" text-anchor="middle">−</text>
-      <text x="24" y="101" fill="var(--text-title)" font-size="11.5" font-weight="bold" text-anchor="middle">VG</text>
+      <!-- Barramentos de Entrada -->
+      <line x1="48" y1="79" x2="48" y2="32" stroke="var(--text-main)" stroke-width="2"/>
+      <line x1="48" y1="32" x2="200" y2="32" stroke="var(--text-main)" stroke-width="2"/>
+      <line x1="48" y1="119" x2="48" y2="166" stroke="var(--text-main)" stroke-width="2"/>
+      <line x1="48" y1="166" x2="166" y2="166" stroke="var(--text-main)" stroke-width="2"/>
 
-      <!-- Barramentos Primário (Subidos e Alinhados em Quadrado) -->
-      <line x1="56" y1="77" x2="56" y2="32" stroke="var(--text-main)" stroke-width="2"/>
-      <line x1="56" y1="32" x2="185" y2="32" stroke="var(--text-main)" stroke-width="2"/>
-      <line x1="56" y1="117" x2="56" y2="162" stroke="var(--text-main)" stroke-width="2"/>
-      <line x1="56" y1="162" x2="185" y2="162" stroke="var(--text-main)" stroke-width="2"/>
+      <!-- Seta de corrente iG entrando antes da divisão nos dois indutores em paralelo -->
+      <line x1="74" y1="24" x2="104" y2="24" stroke="#58a6ff" stroke-width="1.6"/>
+      <polygon points="104,20 112,24 104,28" fill="#58a6ff"/>
+      <text x="92" y="18" fill="#58a6ff" font-size="10" font-weight="bold" text-anchor="middle">iG</text>
 
-      <!-- Seta de corrente iG -->
-      <line x1="94" y1="24" x2="124" y2="24" stroke="#58a6ff" stroke-width="1.6"/>
-      <polygon points="124,20 132,24 124,28" fill="#58a6ff"/>
-      <text x="112" y="18" fill="#58a6ff" font-size="10" font-weight="bold" text-anchor="middle">iG</text>
+      <!-- Nó de divisão superior (L em paralelo com N1 formando um quadradinho limpo) -->
+      <circle cx="132" cy="32" r="3" fill="var(--text-title)"/>
 
-      <!-- Enrolamento Primário N1 (Indutância Magnetizante L) -->
-      <line x1="185" y1="32" x2="185" y2="53" stroke="var(--text-main)" stroke-width="2"/>
-      <path d="M185,53 A7.5,7.5 0 0 1 185,68 A7.5,7.5 0 0 1 185,83 A7.5,7.5 0 0 1 185,98 A7.5,7.5 0 0 1 185,113" fill="none" stroke="#f0883e" stroke-width="2.4"/>
-      <line x1="185" y1="113" x2="185" y2="130" stroke="var(--text-main)" stroke-width="2"/>
-      <circle cx="174" cy="57" r="3.2" fill="#f85149"/>
-      <text x="150" y="80" fill="#f0883e" font-size="11" font-weight="bold" text-anchor="end">N1</text>
-      <text x="150" y="95" fill="#a371f7" font-size="10" font-weight="bold" text-anchor="end">(L)</text>
+      <!-- Ramo Esquerdo do Paralelo: Indutância Magnetizante L -->
+      <line x1="132" y1="32" x2="132" y2="48" stroke="var(--text-main)" stroke-width="2"/>
+      <path d="M132,48 A7.5,7.5 0 0 1 132,63 A7.5,7.5 0 0 1 132,78 A7.5,7.5 0 0 1 132,93 A7.5,7.5 0 0 1 132,108" fill="none" stroke="#a371f7" stroke-width="2.4"/>
+      <line x1="132" y1="108" x2="132" y2="122" stroke="var(--text-main)" stroke-width="2"/>
+      <text x="118" y="82" fill="#a371f7" font-size="11.5" font-weight="bold" text-anchor="end">L</text>
 
-      <!-- Chave Q1 no Primário -->
-      <circle cx="185" cy="130" r="2.8" fill="#38bdf8"/>
-      <line x1="185" y1="130" x2="169" y2="150" stroke="#38bdf8" stroke-width="2.4"/>
-      <circle cx="185" cy="153" r="2.8" fill="#38bdf8"/>
-      <line x1="185" y1="153" x2="185" y2="162" stroke="var(--text-main)" stroke-width="2"/>
-      <text x="158" y="149" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="end">Q1</text>
+      <!-- Ramo Direito do Paralelo: Enrolamento Primário N1 -->
+      <line x1="200" y1="32" x2="200" y2="48" stroke="var(--text-main)" stroke-width="2"/>
+      <path d="M200,48 A7.5,7.5 0 0 1 200,63 A7.5,7.5 0 0 1 200,78 A7.5,7.5 0 0 1 200,93 A7.5,7.5 0 0 1 200,108" fill="none" stroke="#f0883e" stroke-width="2.4"/>
+      <line x1="200" y1="108" x2="200" y2="122" stroke="var(--text-main)" stroke-width="2"/>
+      <circle cx="189" cy="52" r="3.2" fill="#f85149"/>
+      <text x="182" y="82" fill="#f0883e" font-size="11" font-weight="bold" text-anchor="end">N1</text>
 
-      <!-- Núcleo Magnético do Transformador -->
-      <line x1="208" y1="51" x2="208" y2="115" stroke="var(--text-muted)" stroke-width="2.2"/>
-      <line x1="216" y1="51" x2="216" y2="115" stroke="var(--text-muted)" stroke-width="2.2"/>
+      <!-- Fechamento inferior do paralelo (L || N1) -->
+      <line x1="132" y1="122" x2="200" y2="122" stroke="var(--text-main)" stroke-width="2"/>
+      <circle cx="166" cy="122" r="3" fill="var(--text-title)"/>
+
+      <!-- Chave Q1 abaixo da associação paralela (L || N1) -->
+      <line x1="166" y1="122" x2="166" y2="134" stroke="var(--text-main)" stroke-width="2"/>
+      <circle cx="166" cy="134" r="2.8" fill="#38bdf8"/>
+      <line x1="166" y1="134" x2="151" y2="154" stroke="#38bdf8" stroke-width="2.4"/>
+      <circle cx="166" cy="157" r="2.8" fill="#38bdf8"/>
+      <line x1="166" y1="157" x2="166" y2="166" stroke="var(--text-main)" stroke-width="2"/>
+      <text x="142" y="152" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="end">Q1</text>
+
+      <!-- Núcleo Magnético do Transformador Ideal (N1 : N2) -->
+      <line x1="222" y1="46" x2="222" y2="110" stroke="var(--text-muted)" stroke-width="2.2"/>
+      <line x1="229" y1="46" x2="229" y2="110" stroke="var(--text-muted)" stroke-width="2.2"/>
+      <text x="225" y="21" fill="var(--text-muted)" font-size="10.5" font-weight="bold" text-anchor="middle">N1 : N2</text>
 
       <!-- Enrolamento Secundário N2 (Polaridade Invertida) -->
-      <line x1="239" y1="32" x2="239" y2="53" stroke="var(--text-main)" stroke-width="2"/>
-      <path d="M239,53 A7.5,7.5 0 0 0 239,68 A7.5,7.5 0 0 0 239,83 A7.5,7.5 0 0 0 239,98 A7.5,7.5 0 0 0 239,113" fill="none" stroke="#f0883e" stroke-width="2.4"/>
-      <line x1="239" y1="113" x2="239" y2="162" stroke="var(--text-main)" stroke-width="2"/>
-      <circle cx="250" cy="109" r="3.2" fill="#f85149"/>
-      <text x="274" y="88" fill="#f0883e" font-size="11" font-weight="bold">N2</text>
+      <line x1="250" y1="32" x2="250" y2="48" stroke="var(--text-main)" stroke-width="2"/>
+      <path d="M250,48 A7.5,7.5 0 0 0 250,63 A7.5,7.5 0 0 0 250,78 A7.5,7.5 0 0 0 250,93 A7.5,7.5 0 0 0 250,108" fill="none" stroke="#f0883e" stroke-width="2.4"/>
+      <line x1="250" y1="108" x2="250" y2="166" stroke="var(--text-main)" stroke-width="2"/>
+      <circle cx="261" cy="104" r="3.2" fill="#f85149"/>
+      <text x="272" y="82" fill="#f0883e" font-size="11" font-weight="bold">N2</text>
 
       <!-- Diodo D no Secundário -->
-      <line x1="239" y1="32" x2="298" y2="32" stroke="var(--text-main)" stroke-width="2"/>
-      <polygon points="298,21 298,43 322,32" fill="none" stroke="#2ea043" stroke-width="2.2"/>
-      <line x1="322" y1="21" x2="322" y2="43" stroke="#2ea043" stroke-width="2.5"/>
-      <line x1="322" y1="32" x2="458" y2="32" stroke="var(--text-main)" stroke-width="2"/>
-      <text x="310" y="15" fill="#2ea043" font-size="11" font-weight="bold" text-anchor="middle">D</text>
+      <line x1="250" y1="32" x2="308" y2="32" stroke="var(--text-main)" stroke-width="2"/>
+      <polygon points="308,21 308,43 332,32" fill="none" stroke="#2ea043" stroke-width="2.2"/>
+      <line x1="332" y1="21" x2="332" y2="43" stroke="#2ea043" stroke-width="2.5"/>
+      <line x1="332" y1="32" x2="462" y2="32" stroke="var(--text-main)" stroke-width="2"/>
+      <text x="320" y="15" fill="#2ea043" font-size="11" font-weight="bold" text-anchor="middle">D</text>
 
       <!-- Barramento Inferior Secundário -->
-      <line x1="239" y1="162" x2="458" y2="162" stroke="var(--text-main)" stroke-width="2"/>
+      <line x1="250" y1="166" x2="462" y2="166" stroke="var(--text-main)" stroke-width="2"/>
 
       <!-- Capacitor C -->
-      <circle cx="382" cy="32" r="3" fill="var(--text-title)"/>
-      <circle cx="382" cy="162" r="3" fill="var(--text-title)"/>
-      <line x1="382" y1="32" x2="382" y2="91" stroke="var(--text-main)" stroke-width="2"/>
-      <line x1="367" y1="91" x2="397" y2="91" stroke="#38bdf8" stroke-width="2.4"/>
-      <line x1="367" y1="103" x2="397" y2="103" stroke="#38bdf8" stroke-width="2.4"/>
-      <line x1="382" y1="103" x2="382" y2="162" stroke="var(--text-main)" stroke-width="2"/>
-      <text x="360" y="101" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="end">C</text>
+      <circle cx="388" cy="32" r="3" fill="var(--text-title)"/>
+      <circle cx="388" cy="166" r="3" fill="var(--text-title)"/>
+      <line x1="388" y1="32" x2="388" y2="93" stroke="var(--text-main)" stroke-width="2"/>
+      <line x1="373" y1="93" x2="403" y2="93" stroke="#38bdf8" stroke-width="2.4"/>
+      <line x1="373" y1="105" x2="403" y2="105" stroke="#38bdf8" stroke-width="2.4"/>
+      <line x1="388" y1="105" x2="388" y2="166" stroke="var(--text-main)" stroke-width="2"/>
+      <text x="366" y="103" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="end">C</text>
 
       <!-- Carga R -->
-      <line x1="458" y1="32" x2="458" y2="66" stroke="var(--text-main)" stroke-width="2"/>
-      <polyline points="458,66 450,72 466,80 450,88 466,96 450,104 466,112 458,118" fill="none" stroke="#e3b341" stroke-width="2"/>
-      <line x1="458" y1="118" x2="458" y2="162" stroke="var(--text-main)" stroke-width="2"/>
-      <text x="476" y="98" fill="#e3b341" font-size="11" font-weight="bold">R</text>
+      <line x1="462" y1="32" x2="462" y2="68" stroke="var(--text-main)" stroke-width="2"/>
+      <polyline points="462,68 454,74 470,82 454,90 470,98 454,106 470,114 462,120" fill="none" stroke="#e3b341" stroke-width="2"/>
+      <line x1="462" y1="120" x2="462" y2="166" stroke="var(--text-main)" stroke-width="2"/>
+      <text x="478" y="99" fill="#e3b341" font-size="11" font-weight="bold">R</text>
       <text x="498" y="54" fill="#2ea043" font-size="12" font-weight="bold">+</text>
-      <text x="495" y="100" fill="var(--text-title)" font-size="11" font-weight="bold">Vo</text>
-      <text x="498" y="148" fill="#f85149" font-size="12" font-weight="bold">−</text>
-      <text x="260" y="186" fill="#a371f7" font-size="10" font-weight="bold" text-anchor="middle">Transformador de alta frequência (indutor acoplado N1 : N2) • Isolamento galvânico</text>
+      <text x="495" y="101" fill="var(--text-title)" font-size="11" font-weight="bold">Vo</text>
+      <text x="498" y="150" fill="#f85149" font-size="12" font-weight="bold">−</text>
+      <text x="260" y="188" fill="#a371f7" font-size="10" font-weight="bold" text-anchor="middle">Modelo equivalente do Flyback: indutância magnetizante L em paralelo com o primário N1</text>
     </svg>
   `,
 

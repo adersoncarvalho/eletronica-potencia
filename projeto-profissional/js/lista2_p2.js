@@ -2,7 +2,7 @@
 // MÓDULO DE ESTUDO — LISTA 2 P2 (CONVERSOR FLYBACK — CC-CC ISOLADO)
 // ============================================================================
 
-import { SVGS_LISTA1_P2 } from './lista1_p2.js?v=3.2';
+import { SVGS_LISTA1_P2 } from './lista1_p2.js?v=3.9';
 
 const EXERCICIOS_LISTA2_P2 = [
   {
