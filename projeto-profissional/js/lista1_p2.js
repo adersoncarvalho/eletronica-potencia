@@ -1282,8 +1282,15 @@ const EXERCICIOS_LISTA1_P2 = [
       </div>
       <div class="step-box">
         <div class="step-title">Item b) Equação de iC e justificativa pela reatância capacitiva</div>
+        <div class="step-desc">
+          <p><strong>Como chegamos em \\(i_C(t) = i_L(t) - I_o\\) passo a passo:</strong></p>
+          <p>1. <strong>Lei das Correntes de Kirchhoff (LKC) no nó de saída</strong> (ponto que liga o indutor \\(L\\), o capacitor \\(C\\) e a carga \\(R_o\\)): a corrente \\(i_L(t)\\) <strong>entra</strong> no nó e se divide em duas correntes que <strong>saem</strong> — \\(i_C(t)\\) (para o capacitor) e \\(i_o(t)\\) (para a carga):</p>
+        </div>
+        <div class="math-block">\\[ i_L(t) = i_C(t) + i_o(t) \\]</div>
+        <div class="step-desc"><p>2. <strong>Isolando \\(i_C(t)\\):</strong> passamos \\(i_o(t)\\) para o outro lado subtraindo:</p></div>
+        <div class="math-block">\\[ i_C(t) = i_L(t) - i_o(t) \\]</div>
+        <div class="step-desc"><p>3. <strong>Por que trocamos \\(i_o(t)\\) por \\(I_o\\) constante?</strong> Na frequência de comutação \\(f_s\\), a reatância capacitiva \\(X_C = \\frac{1}{2\\pi f_s C}\\) é muito menor que \\(R_o\\) (\\(X_C \\ll R_o\\)). Assim, o capacitor oferece um caminho muito mais fácil para a parte alternada (ondulação \\(\\Delta i_L\\)), desviando-a inteira para \\(C\\), enquanto na carga circula apenas a corrente contínua constante \\(i_o(t) \\approx I_o\\). Substituindo na equação do passo 2:</p></div>
         <div class="math-block">\\[ i_C(t) = i_L(t) - I_o \\]</div>
-        <div class="step-desc"><p>Na frequência de comutação \\(f_s\\), a reatância capacitiva \\(X_C = \\frac{1}{2\\pi f_s C}\\) é muito menor que \\(R_o\\) (\\(X_C \\ll R_o\\)). Por isso, toda a componente alternada (ondulação \\(\\Delta i_L\\)) circula pelo capacitor, enquanto a componente contínua \\(I_o\\) flui pela carga.</p></div>
       </div>
       <div class="step-box">
         <div class="step-title">Item c) Forma de onda de iC(t)</div>
@@ -1527,8 +1534,13 @@ const EXERCICIOS_LISTA1_P2 = [
       </div>
       <div class="step-box">
         <div class="step-title">Item b) Equação de iC e etapa em que o capacitor alimenta a carga sozinho</div>
+        <div class="step-desc">
+          <p><strong>Como chegamos em \\(i_C(t) = i_{D1}(t) - I_o\\):</strong></p>
+          <p>1. Pela <strong>LKC no nó de saída</strong>, a corrente do diodo \\(i_{D1}(t)\\) entra no nó e se divide entre o capacitor e a carga: \\(i_{D1}(t) = i_C(t) + i_o(t)\\).</p>
+          <p>2. Isolando \\(i_C(t)\\) e considerando a corrente na carga constante (\\(i_o(t) \\approx I_o\\), pois \\(X_C \\ll R_o\\)):</p>
+        </div>
         <div class="math-block">\\[ i_C(t) = i_{D1}(t) - I_o \\]</div>
-        <div class="step-desc"><p>Na Etapa 1 (\\(0 \\le t < DT\\)), o diodo \\(D_1\\) está bloqueado (\\(i_{D1} = 0\\)), portanto o capacitor alimenta a carga sozinho com corrente constante \\(i_C = -I_o\\).</p></div>
+        <div class="step-desc"><p>3. Na <strong>Etapa 1 (\\(0 \\le t < DT\\))</strong>, o diodo \\(D_1\\) está bloqueado (\\(i_{D1} = 0\\)). Substituindo na equação: \\(i_C = 0 - I_o = -I_o\\), ou seja, o capacitor alimenta a carga sozinho com corrente constante.</p></div>
       </div>
       <div class="step-box">
         <div class="step-title">Item c) Forma de onda de iC(t)</div>
@@ -1771,8 +1783,13 @@ const EXERCICIOS_LISTA1_P2 = [
       </div>
       <div class="step-box">
         <div class="step-title">Item b) Equação de iC e etapa em que o capacitor alimenta a carga sozinho</div>
+        <div class="step-desc">
+          <p><strong>Como chegamos em \\(i_C(t) = i_{D1}(t) - I_o\\):</strong></p>
+          <p>1. Pela <strong>LKC no nó de saída</strong>, a corrente do diodo \\(i_{D1}(t)\\) se divide entre o capacitor e a carga: \\(i_{D1}(t) = i_C(t) + i_o(t)\\).</p>
+          <p>2. Isolando \\(i_C(t)\\) e adotando \\(i_o(t) \\approx I_o\\) constante (pois \\(X_C \\ll R_o\\)):</p>
+        </div>
         <div class="math-block">\\[ i_C(t) = i_{D1}(t) - I_o \\]</div>
-        <div class="step-desc"><p>Na Etapa 1 (\\(0\\) a \\(DT\\)), o diodo \\(D_1\\) fica bloqueado e o capacitor sustenta a carga sozinho com corrente constante \\(i_C = -I_o\\).</p></div>
+        <div class="step-desc"><p>3. Na <strong>Etapa 1 (\\(0\\) a \\(DT\\))</strong>, o diodo \\(D_1\\) fica bloqueado (\\(i_{D1} = 0\\)), logo \\(i_C = 0 - I_o = -I_o\\) e o capacitor sustenta a carga sozinho com corrente constante.</p></div>
       </div>
       <div class="step-box">
         <div class="step-title">Item c) Forma de onda de iC(t)</div>
