@@ -54,7 +54,7 @@ import {
   renderizarSlidesP2,
   selecionarTopologiaSlidesP2,
   obterConfigSimulacaoSlidesP2
-} from './slides_p2.js?v=3.5';
+} from './slides_p2.js?v=3.6';
 
 import {
   renderizarAulasSala,
