@@ -1325,16 +1325,6 @@ body.light-mode .study-sidebar-item.active .study-sidebar-arrow {
   color: #047857;
 }
 
-@media (max-width: 860px) {
-  .study-workspace {
-    grid-template-columns: 1fr;
-  }
-  .study-sidebar {
-    position: static;
-    max-height: 240px;
-  }
-}
-
 /* ==========================================================================
    LAYOUT LATERAL FIXO E OCULTÁVEL DA CALCULADORA (SPLIT VIEW)
    ========================================================================== */
@@ -1395,29 +1385,34 @@ body.light-mode .study-sidebar-item.active .study-sidebar-arrow {
 .btn-sidebar-reopen {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: 6px;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 7px;
   border: 1px solid var(--card-border);
-  background: var(--input-bg);
-  color: var(--text-muted);
-  font-size: 0.76rem;
+  background: var(--card-bg);
+  color: var(--text-title);
+  font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
   transition: all 0.18s ease;
   white-space: nowrap;
 }
 
 .btn-sidebar-toggle:hover,
 .btn-sidebar-reopen:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  background: rgba(88, 166, 255, 0.1);
+  border-color: #10b981;
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.1);
 }
 
 .calc-reopen-bar,
 .study-reopen-bar {
+  position: sticky;
+  top: 12px;
+  z-index: 45;
   margin-bottom: 12px;
+  width: fit-content;
 }
 
 .study-reopen-bar {
@@ -1434,13 +1429,51 @@ body.light-mode .study-sidebar-item.active .study-sidebar-arrow {
   border-style: dashed;
 }
 
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(2px);
+  z-index: 990;
+}
+
+.sidebar-backdrop.visible {
+  display: block;
+}
+
+/* Em telas menores / celular: NUNCA empilha a lista acima do exercício.
+   Fica sempre como gaveta lateral esquerda (drawer) aberta pelo botão fixo no topo esquerdo. */
 @media (max-width: 960px) {
-  .calc-workspace {
+  .calc-workspace,
+  .study-workspace {
     grid-template-columns: 1fr;
   }
-  .calc-sidebar {
-    position: static;
-    max-height: none;
+
+  .calc-reopen-bar,
+  .study-reopen-bar {
+    display: block !important;
+  }
+
+  .calc-sidebar,
+  .study-sidebar {
+    display: block !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(320px, 86vw);
+    max-height: 100vh;
+    border-radius: 0 10px 10px 0;
+    z-index: 1000;
+    transform: translateX(-108%);
+    transition: transform 0.24s ease;
+    box-shadow: 6px 0 28px rgba(0, 0, 0, 0.45);
+  }
+
+  .calc-workspace.drawer-open .calc-sidebar,
+  .study-workspace.drawer-open .study-sidebar {
+    transform: translateX(0);
   }
 }
 

@@ -3206,6 +3206,7 @@ import {
       if (window.history && window.history.replaceState) {
         window.history.replaceState(null, "", `#calculadora/${encodeURIComponent(topologia)}`);
       }
+      fecharTodosDrawers();
     }
 
     function configurarSincronizacaoEntradas() {
@@ -3379,6 +3380,7 @@ function navegarAbaPrincipal(event, aba) {
 }
 
 function alternarAbaPrincipal(aba, atualizarUrl = true) {
+  fecharTodosDrawers();
   const secCalc = document.getElementById("secao-calculadora");
   const secSlides = document.getElementById("secao-slides-p2");
   const secAulas = document.getElementById("secao-aulas-sala");
@@ -3524,10 +3526,44 @@ function simularTopologiaSlidesP2(id) {
   aplicarSimulacaoDCDC(obterConfigSimulacaoSlidesP2(id));
 }
 
+function isTelaDrawer() {
+  return window.innerWidth <= 960;
+}
+
+function atualizarBackdropDrawer() {
+  const backdrop = document.getElementById("sidebar-backdrop");
+  if (!backdrop) return;
+  const algumAberto = !!document.querySelector(".calc-workspace.drawer-open, .study-workspace.drawer-open");
+  backdrop.classList.toggle("visible", algumAberto);
+}
+
+function fecharTodosDrawers() {
+  document.querySelectorAll(".calc-workspace.drawer-open, .study-workspace.drawer-open")
+    .forEach(el => el.classList.remove("drawer-open"));
+  atualizarBackdropDrawer();
+}
+
+function rolarParaTopoConteudo(sectionId) {
+  if (!isTelaDrawer()) return;
+  const alvo = document.getElementById(sectionId);
+  if (alvo) {
+    setTimeout(() => {
+      alvo.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 50);
+  }
+}
+
 function toggleCalcSidebar() {
   const ws = document.getElementById("calc-workspace");
   const reopenBar = document.getElementById("calc-reopen-bar");
   if (!ws) return;
+
+  if (isTelaDrawer()) {
+    ws.classList.toggle("drawer-open");
+    atualizarBackdropDrawer();
+    return;
+  }
+
   const hidden = ws.classList.toggle("sidebar-hidden");
   if (reopenBar) {
     reopenBar.style.display = hidden ? "block" : "none";
@@ -3539,9 +3575,15 @@ function toggleStudySidebar(sectionId) {
   const sec = document.getElementById(sectionId);
   if (!sec) return;
   const ws = sec.querySelector(".study-workspace");
-  if (ws) {
-    ws.classList.toggle("sidebar-hidden");
+  if (!ws) return;
+
+  if (isTelaDrawer()) {
+    ws.classList.toggle("drawer-open");
+    atualizarBackdropDrawer();
+    return;
   }
+
+  ws.classList.toggle("sidebar-hidden");
 }
 
 function encontrarCategoriaPorTopologia(topId) {
@@ -3595,11 +3637,14 @@ function restaurarRotaDaURL() {
 
 window.toggleCalcSidebar = toggleCalcSidebar;
 window.toggleStudySidebar = toggleStudySidebar;
+window.fecharTodosDrawers = fecharTodosDrawers;
 window.navegarAbaPrincipal = navegarAbaPrincipal;
 window.alternarAbaPrincipal = alternarAbaPrincipal;
 window.selecionarExercicioLista1P2 = (id) => {
   selecionarExercicioLista1P2(id);
   atualizarHashRota("lista1_p2", id);
+  fecharTodosDrawers();
+  rolarParaTopoConteudo("secao-lista1-p2");
 };
 window.togglePassosGlobalLista1P2 = togglePassosGlobalLista1P2;
 window.togglePassoIndividualLista1P2 = togglePassoIndividualLista1P2;
@@ -3608,6 +3653,8 @@ window.simularExercicioLista1P2 = simularExercicioLista1P2;
 window.selecionarExercicioLista2P2 = (id) => {
   selecionarExercicioLista2P2(id);
   atualizarHashRota("lista2_p2", id);
+  fecharTodosDrawers();
+  rolarParaTopoConteudo("secao-lista2-p2");
 };
 window.togglePassosGlobalLista2P2 = togglePassosGlobalLista2P2;
 window.togglePassoIndividualLista2P2 = togglePassoIndividualLista2P2;
@@ -3616,6 +3663,8 @@ window.simularExercicioLista2P2 = simularExercicioLista2P2;
 window.selecionarExercicioLista3P2 = (id) => {
   selecionarExercicioLista3P2(id);
   atualizarHashRota("lista3_p2", id);
+  fecharTodosDrawers();
+  rolarParaTopoConteudo("secao-lista3-p2");
 };
 window.togglePassosGlobalLista3P2 = togglePassosGlobalLista3P2;
 window.togglePassoIndividualLista3P2 = togglePassoIndividualLista3P2;
@@ -3624,6 +3673,8 @@ window.simularExercicioLista3P2 = simularExercicioLista3P2;
 window.selecionarItemAulasSala = (id) => {
   selecionarItemAulasSala(id);
   atualizarHashRota("aulas_sala", id);
+  fecharTodosDrawers();
+  rolarParaTopoConteudo("secao-aulas-sala");
 };
 window.togglePassosGlobalAulasSala = togglePassosGlobalAulasSala;
 window.togglePassoIndividualAulasSala = togglePassoIndividualAulasSala;
@@ -3632,6 +3683,8 @@ window.simularExercicioAulasSala = simularExercicioAulasSala;
 window.selecionarTopologiaSlidesP2 = (id) => {
   selecionarTopologiaSlidesP2(id);
   atualizarHashRota("slides_p2", id);
+  fecharTodosDrawers();
+  rolarParaTopoConteudo("secao-slides-p2");
 };
 window.simularTopologiaSlidesP2 = simularTopologiaSlidesP2;
 
