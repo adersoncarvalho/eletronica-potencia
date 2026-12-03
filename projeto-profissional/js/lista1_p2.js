@@ -422,6 +422,121 @@ const SVGS_LISTA1_P2 = {
       <text x="320" y="90" fill="#f85149" font-size="9.5" text-anchor="middle">vL = −|Vo|</text>
       <text x="420" y="142" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">Fonte isolada; L transfere energia para C e Ro</text>
     </svg>
+  `,
+
+  flyback_circuito: `
+    <svg viewBox="0 0 520 190" class="study-svg" role="img" aria-label="Circuito do Conversor Flyback Isolado">
+      <!-- Fonte VG -->
+      <circle cx="48" cy="95" r="20" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <text x="48" y="90" fill="var(--accent)" font-size="13" font-weight="bold" text-anchor="middle">+</text>
+      <text x="48" y="107" fill="var(--accent)" font-size="13" font-weight="bold" text-anchor="middle">−</text>
+      <text x="16" y="99" fill="var(--text-title)" font-size="11" font-weight="bold" text-anchor="middle">VG</text>
+      <line x1="48" y1="75" x2="48" y2="38" stroke="var(--text-main)" stroke-width="2"/>
+      <line x1="48" y1="38" x2="180" y2="38" stroke="var(--text-main)" stroke-width="2"/>
+      <line x1="48" y1="115" x2="48" y2="156" stroke="var(--text-main)" stroke-width="2"/>
+      <line x1="48" y1="156" x2="180" y2="156" stroke="var(--text-main)" stroke-width="2"/>
+
+      <!-- Indutor magnetizante L -->
+      <line x1="120" y1="38" x2="120" y2="54" stroke="#a371f7" stroke-width="2"/>
+      <path d="M120,54 A7,7 0 0 1 120,68 A7,7 0 0 1 120,82 A7,7 0 0 1 120,96 A7,7 0 0 1 120,110" fill="none" stroke="#a371f7" stroke-width="2.2"/>
+      <line x1="120" y1="110" x2="120" y2="122" stroke="#a371f7" stroke-width="2"/>
+      <line x1="120" y1="122" x2="180" y2="122" stroke="var(--text-main)" stroke-width="1.8"/>
+      <circle cx="120" cy="38" r="3" fill="var(--text-title)"/>
+      <circle cx="180" cy="122" r="3" fill="var(--text-title)"/>
+      <text x="105" y="86" fill="#a371f7" font-size="11" font-weight="bold" text-anchor="end">L</text>
+
+      <!-- Primário N1 -->
+      <line x1="180" y1="38" x2="180" y2="54" stroke="var(--text-main)" stroke-width="2"/>
+      <path d="M180,54 A7,7 0 0 1 180,68 A7,7 0 0 1 180,82 A7,7 0 0 1 180,96 A7,7 0 0 1 180,110" fill="none" stroke="#f0883e" stroke-width="2.4"/>
+      <line x1="180" y1="110" x2="180" y2="128" stroke="var(--text-main)" stroke-width="2"/>
+      <circle cx="170" cy="56" r="3" fill="#f85149"/>
+      <text x="163" y="88" fill="#f0883e" font-size="11" font-weight="bold" text-anchor="end">N1</text>
+
+      <!-- Chave Q1 -->
+      <circle cx="180" cy="128" r="2.8" fill="#38bdf8"/>
+      <line x1="180" y1="128" x2="165" y2="147" stroke="#38bdf8" stroke-width="2.4"/>
+      <circle cx="180" cy="150" r="2.8" fill="#38bdf8"/>
+      <line x1="180" y1="150" x2="180" y2="156" stroke="var(--text-main)" stroke-width="2"/>
+      <text x="154" y="146" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="end">Q1</text>
+
+      <!-- Núcleo magnético -->
+      <line x1="200" y1="48" x2="200" y2="116" stroke="var(--text-muted)" stroke-width="2.2"/>
+      <line x1="207" y1="48" x2="207" y2="116" stroke="var(--text-muted)" stroke-width="2.2" stroke-dasharray="5,3"/>
+
+      <!-- Secundário N2 -->
+      <line x1="226" y1="38" x2="226" y2="54" stroke="var(--text-main)" stroke-width="2"/>
+      <path d="M226,54 A7,7 0 0 0 226,68 A7,7 0 0 0 226,82 A7,7 0 0 0 226,96 A7,7 0 0 0 226,110" fill="none" stroke="#f0883e" stroke-width="2.4"/>
+      <line x1="226" y1="110" x2="226" y2="156" stroke="var(--text-main)" stroke-width="2"/>
+      <circle cx="236" cy="108" r="3" fill="#f85149"/>
+      <text x="245" y="88" fill="#f0883e" font-size="11" font-weight="bold">N2</text>
+
+      <!-- Diodo D -->
+      <line x1="226" y1="38" x2="288" y2="38" stroke="var(--text-main)" stroke-width="2"/>
+      <polygon points="288,27 288,49 312,38" fill="none" stroke="#2ea043" stroke-width="2.2"/>
+      <line x1="312" y1="27" x2="312" y2="49" stroke="#2ea043" stroke-width="2.5"/>
+      <line x1="312" y1="38" x2="452" y2="38" stroke="var(--text-main)" stroke-width="2"/>
+      <text x="300" y="21" fill="#2ea043" font-size="11" font-weight="bold" text-anchor="middle">D</text>
+
+      <!-- Capacitor C -->
+      <line x1="226" y1="156" x2="452" y2="156" stroke="var(--text-main)" stroke-width="2"/>
+      <circle cx="372" cy="38" r="3" fill="var(--text-title)"/>
+      <line x1="372" y1="38" x2="372" y2="88" stroke="var(--text-main)" stroke-width="2"/>
+      <line x1="357" y1="88" x2="387" y2="88" stroke="#38bdf8" stroke-width="2.4"/>
+      <line x1="357" y1="100" x2="387" y2="100" stroke="#38bdf8" stroke-width="2.4"/>
+      <line x1="372" y1="100" x2="372" y2="156" stroke="var(--text-main)" stroke-width="2"/>
+      <text x="350" y="98" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="end">C</text>
+
+      <!-- Carga R -->
+      <line x1="452" y1="38" x2="452" y2="66" stroke="var(--text-main)" stroke-width="2"/>
+      <polyline points="452,66 444,72 460,80 444,88 460,96 444,104 460,112 452,118" fill="none" stroke="#e3b341" stroke-width="2"/>
+      <line x1="452" y1="118" x2="452" y2="156" stroke="var(--text-main)" stroke-width="2"/>
+      <text x="472" y="96" fill="#e3b341" font-size="11" font-weight="bold">R</text>
+      <text x="495" y="56" fill="#2ea043" font-size="12" font-weight="bold">+</text>
+      <text x="492" y="98" fill="var(--text-title)" font-size="11" font-weight="bold">Vo</text>
+      <text x="495" y="144" fill="#f85149" font-size="12" font-weight="bold">−</text>
+      <text x="260" y="178" fill="#a371f7" font-size="10" font-weight="bold" text-anchor="middle">Trafo de alta frequência com indutor acoplado (isolamento galvânico + armazenamento de energia)</text>
+    </svg>
+  `,
+
+  flyback_etapas: `
+    <svg viewBox="0 0 560 155" class="study-svg" role="img" aria-label="Etapas 1 e 2 do Conversor Flyback">
+      <!-- Etapa 1 -->
+      <rect x="6" y="6" width="268" height="142" rx="6" fill="var(--input-bg)" stroke="var(--card-border)"/>
+      <text x="140" y="23" fill="#58a6ff" font-size="10.5" font-weight="bold" text-anchor="middle">1ª Etapa (ton = DTs): Q1 Fechada, D Bloqueado</text>
+      <circle cx="38" cy="84" r="15" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+      <text x="38" y="88" fill="var(--accent)" font-size="10" font-weight="bold" text-anchor="middle">VG</text>
+      <line x1="38" y1="69" x2="38" y2="46" stroke="#2ea043" stroke-width="2.2"/>
+      <line x1="38" y1="46" x2="118" y2="46" stroke="#2ea043" stroke-width="2.2"/>
+      <path d="M118,54 A6,6 0 0 1 118,66 A6,6 0 0 1 118,78 A6,6 0 0 1 118,90 A6,6 0 0 1 118,102" fill="none" stroke="#a371f7" stroke-width="2.2"/>
+      <line x1="118" y1="46" x2="118" y2="54" stroke="#2ea043" stroke-width="2.2"/>
+      <line x1="118" y1="102" x2="118" y2="122" stroke="#2ea043" stroke-width="2.2"/>
+      <line x1="38" y1="99" x2="38" y2="122" stroke="#2ea043" stroke-width="2.2"/>
+      <line x1="38" y1="122" x2="118" y2="122" stroke="#2ea043" stroke-width="2.2"/>
+      <text x="80" y="84" fill="#a371f7" font-size="9.5" font-weight="bold" text-anchor="middle">vL1 = VG</text>
+      <text x="198" y="64" fill="#f85149" font-size="9.5" font-weight="bold" text-anchor="middle">iD = 0 (D aberto)</text>
+      <text x="198" y="84" fill="#38bdf8" font-size="9.5" text-anchor="middle">iC = −Io</text>
+      <text x="198" y="102" fill="var(--text-muted)" font-size="9" text-anchor="middle">C alimenta a carga R</text>
+      <text x="140" y="140" fill="var(--text-muted)" font-size="9.2" text-anchor="middle">Energia armazenada no núcleo (iL cresce)</text>
+
+      <!-- Etapa 2 -->
+      <rect x="286" y="6" width="268" height="142" rx="6" fill="var(--input-bg)" stroke="var(--card-border)"/>
+      <text x="420" y="23" fill="#e3b341" font-size="10.5" font-weight="bold" text-anchor="middle">2ª Etapa (toff = (1−D)Ts): Q1 Aberta, D Conduz</text>
+      <text x="342" y="64" fill="#f85149" font-size="9.5" font-weight="bold" text-anchor="middle">iQ1 = 0</text>
+      <text x="342" y="84" fill="#a371f7" font-size="9.2" font-weight="bold" text-anchor="middle">vL1 = −(N1/N2)Vo</text>
+      <text x="342" y="104" fill="var(--text-muted)" font-size="8.8" text-anchor="middle">Fonte VG isolada</text>
+      <line x1="402" y1="46" x2="532" y2="46" stroke="#e3b341" stroke-width="2.2"/>
+      <path d="M402,54 A6,6 0 0 0 402,66 A6,6 0 0 0 402,78 A6,6 0 0 0 402,90 A6,6 0 0 0 402,102" fill="none" stroke="#f0883e" stroke-width="2.2"/>
+      <line x1="402" y1="46" x2="402" y2="54" stroke="#e3b341" stroke-width="2.2"/>
+      <line x1="402" y1="102" x2="402" y2="122" stroke="#e3b341" stroke-width="2.2"/>
+      <line x1="402" y1="122" x2="532" y2="122" stroke="#e3b341" stroke-width="2.2"/>
+      <rect x="498" y="66" width="34" height="36" rx="3" fill="none" stroke="#2ea043" stroke-width="1.8"/>
+      <text x="515" y="88" fill="#2ea043" font-size="9" font-weight="bold" text-anchor="middle">C || R</text>
+      <line x1="515" y1="46" x2="515" y2="66" stroke="#e3b341" stroke-width="2"/>
+      <line x1="515" y1="102" x2="515" y2="122" stroke="#e3b341" stroke-width="2"/>
+      <text x="456" y="40" fill="#2ea043" font-size="9" font-weight="bold" text-anchor="middle">D ON → iD</text>
+      <text x="456" y="86" fill="#38bdf8" font-size="9" text-anchor="middle">iC = iD − Io</text>
+      <text x="420" y="140" fill="var(--text-muted)" font-size="9.2" text-anchor="middle">Núcleo desmagnetiza e transfere energia p/ saída</text>
+    </svg>
   `
 };
 
@@ -1108,6 +1223,116 @@ const EXERCICIOS_LISTA1_P2 = [
         </div>
       </div>
     `
+  },
+  {
+    id: 17,
+    grupo: "flyback",
+    tag: "Aula de Hoje — Teoria",
+    titulo: "Fundamentação Teórica — Conversor Flyback (CC-CC Isolado em MCC)",
+    enunciado: `
+      <p>Síntese completa do <strong>Conversor Flyback</strong> (conversor CC-CC isolado, derivado do Buck-Boost, sem PDF de aula — consolidado a partir das anotações de sala e da bibliografia de Eletrônica de Potência: Hart, Erickson e Barbi):</p>
+      <ul class="study-items">
+        <li><strong>1. Princípio físico e isolamento galvânico:</strong> por que o Flyback usa um transformador de alta frequência com <em>indutor acoplado</em> (e entreferro).</li>
+        <li><strong>2. Etapas de operação (\\(t_{\\text{on}}\\) e \\(t_{\\text{off}}\\)):</strong> equações de tensão no primário \\(v_{L1}\\), ganho estático e deduções de \\(L\\) e \\(C\\).</li>
+        <li><strong>3. Modos de condução (MCC vs MCD), esforços nos semicondutores e Snubber RCD:</strong> critérios de projeto e aplicações industriais.</li>
+      </ul>
+      ${SVGS_LISTA1_P2.flyback_circuito}
+    `,
+    resultado: `
+      <div class="study-res-grid">
+        <div><strong>Ganho Estático (MCC):</strong> \\(\\frac{V_o}{V_G} = \\frac{N_2}{N_1}\\cdot\\frac{D}{1-D}\\) &nbsp;|&nbsp; \\(\\frac{N_1}{N_2} = \\frac{V_G}{V_o}\\cdot\\frac{D}{1-D}\\)</div>
+        <div><strong>Dimensionamento:</strong> \\(L = \\frac{V_G \\cdot D}{f_s \\cdot \\Delta i_L}\\) &nbsp;|&nbsp; \\(C = \\frac{I_o \\cdot D}{f_s \\cdot \\Delta V_o}\\) &nbsp;|&nbsp; \\(I_L = \\frac{I_G}{D}\\)</div>
+        <div><strong>Esforços de Tensão:</strong> \\(V_{Q1,\\text{máx}} = V_G + \\frac{N_1}{N_2}V_o = \\frac{V_G}{1-D}\\) &nbsp;|&nbsp; \\(V_{D,\\text{máx}} = V_o + \\frac{N_2}{N_1}V_G = \\frac{V_o}{D}\\)</div>
+      </div>
+    `,
+    passos: `
+      <div class="step-box">
+        <div class="step-title">1. Origem Topológica e Isolamento Galvânico (Indutor Acoplado)</div>
+        <div class="step-desc">
+          <p>• O <strong>Flyback</strong> é derivado do conversor <strong>Buck-Boost</strong> (também conhecido como <em>chopper</em> isolado), substituindo o indutor simples por um <strong>transformador de alta frequência com indutor acoplado</strong> (enrolamentos \\(N_1\\) e \\(N_2\\) com pontos de polaridade invertidos).</p>
+          <p>• <strong>Por que não usar apenas um transformador ideal ou apenas um indutor?</strong> Apenas um transformador ideal transfere potência instantaneamente sem armazenar energia líquida; apenas um indutor armazena energia, mas não oferece isolamento galvânico entre entrada e saída. A solução é o <strong>transformador com indutância magnetizante \\(L\\)</strong> (geralmente construído em núcleo de ferrite com <em>entreferro / air-gap</em> para armazenar energia magnética sem saturar o núcleo).</p>
+          <p>• <strong>Aplicações típicas:</strong> fontes chaveadas (SMPS) isoladas de baixa a média potência (<strong>10 W a 150 W</strong>), carregadores de celular e notebook, drivers de LED isolados, fontes auxiliares industriais e fontes de múltiplas saídas isoladas (basta adicionar enrolamentos secundários com relações \\(N_k/N_1\\) distintas).</p>
+        </div>
+      </div>
+
+      <div class="step-box">
+        <div class="step-title">2. Etapas de Operação em MCC e Balanço Volt-Segundo</div>
+        ${SVGS_LISTA1_P2.flyback_etapas}
+        <div class="step-desc">
+          <p>• <strong>1ª Etapa — \\(t_{\\text{on}} = D T_s\\) (Chave \\(Q_1\\) fechada):</strong> aplica-se \\(V_G\\) diretamente ao primário (\\(-V_G + v_{L1} = 0 \\implies v_{L1} = V_G\\)). Pela inversão de pontos, o diodo \\(D\\) fica reversamente polarizado (\\(i_D = 0\\)). A corrente magnetizante \\(i_L\\) cresce linearmente armazenando energia no núcleo, enquanto o capacitor \\(C\\) sustenta a carga (\\(i_C = -I_o\\)).</p>
+          <p>• <strong>2ª Etapa — \\(t_{\\text{off}} = (1 - D) T_s\\) (Chave \\(Q_1\\) aberta):</strong> a corrente no indutor não varia instantaneamente, invertendo a polaridade nos enrolamentos (efeito <em>flyback</em>). O diodo \\(D\\) entra em condução e reflete \\(V_o\\) ao primário: \\(v_{L1} = -\\frac{N_1}{N_2}V_o\\). A energia armazenada descarrega no capacitor e na carga (\\(i_D = i_C + I_o \\implies i_C = i_D - I_o\\)).</p>
+        </div>
+        <div class="math-block">\\[ \\overline{v_{L1}} = \\frac{V_G \\cdot D T_s - \\frac{N_1}{N_2} V_o (1 - D) T_s}{T_s} = 0 \\implies \\frac{V_o}{V_G} = \\frac{N_2}{N_1} \\cdot \\frac{D}{1 - D} \\]</div>
+      </div>
+
+      <div class="step-box">
+        <div class="step-title">3. Dedução das Equações de Indutância (L), Capacitância (C) e Formas de Onda</div>
+        <div class="step-desc">• <strong>Indutância magnetizante \\(L\\) (1ª etapa):</strong> tomando \\(v_L = L\\frac{di_L}{dt}\\) com \\(v_L = V_G\\), \\(di_L = \\Delta i_L\\) e \\(dt = D T_s\\):</div>
+        <div class="math-block">\\[ V_G = L\\frac{\\Delta i_L}{D T_s} \\implies L = \\frac{V_G \\cdot D \\cdot T_s}{\\Delta i_L} = \\frac{V_G \\cdot D}{f_s \\cdot \\Delta i_L} \\]</div>
+        <div class="step-desc">• <strong>Capacitância \\(C\\) (1ª etapa):</strong> tomando \\(|i_C| = C\\frac{dv_C}{dt}\\) com \\(|i_C| = I_o\\), \\(dv_C = \\Delta V_C = \\Delta V_o\\) e \\(dt = D T_s\\):</div>
+        <div class="math-block">\\[ I_o = C\\frac{\\Delta V_o}{D T_s} \\implies C = \\frac{I_o \\cdot D \\cdot T_s}{\\Delta V_o} = \\frac{I_o \\cdot D}{f_s \\cdot \\Delta V_o} \\]</div>
+        <div class="step-desc">
+          <p>• <strong>Formas de onda principais (MCC):</strong> \\(v_{L1}\\) é retangular (\\(+V_G\\) em \\(t_{\\text{on}}\\) e \\(-\\frac{N_1}{N_2}V_o\\) em \\(t_{\\text{off}}\\)); \\(i_L\\) é triangular sempre positiva; \\(i_Q\\) acompanha \\(i_L\\) em \\(t_{\\text{on}}\\) e anula-se em \\(t_{\\text{off}}\\); \\(i_D\\) é nula em \\(t_{\\text{on}}\\) e assume \\(\\frac{N_1}{N_2}i_L\\) decrescente em \\(t_{\\text{off}}\\); \\(i_C\\) vale \\(-I_o\\) em \\(t_{\\text{on}}\\) e \\(i_D - I_o\\) em \\(t_{\\text{off}}\\); \\(v_C\\) decresce linearmente em \\(t_{\\text{on}}\\) e recarrega em \\(t_{\\text{off}}\\).</p>
+        </div>
+      </div>
+
+      <div class="step-box">
+        <div class="step-title">4. MCC vs MCD, Esforços nos Semicondutores e Snubber RCD</div>
+        <div class="step-desc">
+          <p>• <strong>Fronteira MCC/MCD (Indutância Crítica):</strong> o conversor opera em MCC quando \\(L \\ge L_{\\text{crít}} = \\left(\\frac{N_1}{N_2}\\right)^2 \\frac{(1-D)^2 R}{2 f_s}\\). Em <strong>MCC</strong>, os picos de corrente e a ondulação são menores (ideal para maiores potências), mas surge um <em>zero no semiplano direito (RHP zero)</em> que restringe a banda do controle. Em <strong>MCD</strong>, o núcleo desmagnetiza completamente antes do fim de \\(t_{\\text{off}}\\), simplificando a malha de controle e reduzindo o tamanho do transformador, porém com maiores picos de corrente eficaz e perdas de condução.</p>
+          <p>• <strong>Esforços de tensão:</strong> em \\(t_{\\text{off}}\\), a chave \\(Q_1\\) bloqueia \\(V_{Q1,\\text{máx}} = V_G + \\frac{N_1}{N_2}V_o = \\frac{V_G}{1-D}\\). Em \\(t_{\\text{on}}\\), o diodo \\(D\\) bloqueia \\(V_{D,\\text{máx}} = V_o + \\frac{N_2}{N_1}V_G = \\frac{V_o}{D}\\) (exigindo diodo rápido ou Schottky).</p>
+          <p>• <strong>Indutância de dispersão e Snubber RCD:</strong> no transformador real, parte do fluxo não acopla ao secundário (indutância de dispersão \\(L_{lk}\\)). Ao abrir \\(Q_1\\), a energia \\(\\frac{1}{2}L_{lk}I_{\\text{pico}}^2\\) provoca um pico de sobretensão sobre o MOSFET. Utiliza-se um <strong>grampeador RCD (Snubber)</strong> em paralelo com o primário para limitar essa sobretensão a um nível seguro.</p>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: 18,
+    grupo: "flyback",
+    tag: "Aula de Hoje — Exercício",
+    titulo: "Exercício da Lista (Quadro) — Projeto de Conversor Flyback (80 V → 12 V)",
+    enunciado: `
+      <p>Para o <strong>conversor Flyback</strong> em regime permanente (MCC), calcule a <strong>potência</strong>, a <strong>relação \\(N_1/N_2\\)</strong>, a <strong>indutância \\(L\\)</strong> e a <strong>capacitância \\(C\\)</strong>.</p>
+      <p><strong>Dados do quadro:</strong> \\(V_G = 80\\text{ V}\\), \\(V_o = 12\\text{ V}\\), \\(R = 2\\,\\Omega\\), \\(D = 0{,}43\\), \\(f_s = 200\\text{ kHz}\\), \\(\\Delta V_C = 0{,}5\\%\\text{ de }V_o\\) e \\(\\Delta i_L = 10\\%\\text{ de }I_L\\).</p>
+    `,
+    simular: { categoria: "conversores_cc_cc_isolados", topologia: "flyback_mcc", vg: 80, vo: 12, r: 2, d: 0.43, fs: 200, dil: 10, dvo: 0.5 },
+    resultado: `
+      <div class="study-res-grid">
+        <div><strong>Potência e Correntes:</strong> \\(I_o = 6\\text{ A}\\) | <strong>\\(P_o = 72\\text{ W}\\)</strong> | \\(I_G = 0{,}90\\text{ A}\\) | \\(I_L = 2{,}093\\text{ A}\\)</div>
+        <div><strong>Relação de Espiras:</strong> <strong>\\(N_1 / N_2 = 5{,}03\\)</strong> (\\(5{,}0292\\))</div>
+        <div><strong>Elementos Armazenadores:</strong> <strong>\\(L = 821{,}78\\,\\mu\\text{H}\\)</strong> (\\(\\approx 0{,}822\\text{ mH}\\)) | <strong>\\(C = 215\\,\\mu\\text{F}\\)</strong></div>
+        <div><strong>Verificação e Esforços:</strong> \\(L_{\\text{crít}} = 41{,}09\\,\\mu\\text{H}\\) (MCC) | \\(V_{Q1,\\text{máx}} = 140{,}35\\text{ V}\\) | \\(V_{D,\\text{máx}} = 27{,}91\\text{ V}\\)</div>
+      </div>
+    `,
+    passos: `
+      <div class="step-box">
+        <div class="step-title">1. Corrente de Saída Io e Potência Po</div>
+        ${SVGS_LISTA1_P2.flyback_circuito}
+        <div class="math-block">\\[ I_o = \\frac{V_o}{R} = \\frac{12}{2} = 6{,}00\\text{ A} \\qquad P_o = V_o \\cdot I_o = 12 \\cdot 6 = 72\\text{ W} \\]</div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">2. Relação de Espiras (N1 / N2)</div>
+        <div class="step-desc">A partir do ganho estático do Flyback em MCC (\\(\\frac{V_o}{V_G} = \\frac{N_2}{N_1}\\cdot\\frac{D}{1-D}\\)):</div>
+        <div class="math-block">\\[ \\frac{N_1}{N_2} = \\frac{V_G}{V_o} \\cdot \\frac{D}{1 - D} = \\frac{80}{12} \\cdot \\frac{0{,}43}{1 - 0{,}43} = \\frac{80}{12} \\cdot \\frac{0{,}43}{0{,}57} = 5{,}0292 \\approx 5{,}03 \\]</div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">3. Correntes Médias (IG, IL), Ondulação ΔiL e Indutância L</div>
+        <div class="step-desc">Considerando conversor ideal (\\(P_{\\text{in}} = P_o = 72\\text{ W}\\)) e sabendo que \\(I_G = D \\cdot I_L\\):</div>
+        <div class="math-block">\\[ I_G = \\frac{P_o}{V_G} = \\frac{72}{80} = 0{,}90\\text{ A} \\qquad I_L = \\frac{I_G}{D} = \\frac{0{,}90}{0{,}43} = 2{,}0930\\text{ A} \\]</div>
+        <div class="math-block">\\[ \\Delta i_L = 0{,}10 \\cdot I_L = 0{,}10 \\cdot 2{,}0930 = 0{,}2093\\text{ A} \\]</div>
+        <div class="math-block">\\[ L = \\frac{V_G \\cdot D}{f_s \\cdot \\Delta i_L} = \\frac{80 \\cdot 0{,}43}{200\\,000 \\cdot 0{,}2093} = \\frac{34{,}4}{41\\,860{,}47} = 821{,}78\\,\\mu\\text{H}\\quad (\\approx 0{,}822\\text{ mH}) \\]</div>
+        <div class="step-desc">Verificação de MCC: \\(L_{\\text{crít}} = \\left(\\frac{N_1}{N_2}\\right)^2 \\frac{(1-D)^2 R}{2 f_s} = 41{,}09\\,\\mu\\text{H}\\). Como \\(L \\gg L_{\\text{crít}}\\), confirma-se operação em <strong>MCC</strong>.</div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">4. Ondulação de Tensão ΔVC e Capacitância C</div>
+        <div class="math-block">\\[ \\Delta V_C = \\Delta V_o = 0{,}005 \\cdot V_o = 0{,}005 \\cdot 12 = 0{,}06\\text{ V} = 60\\text{ mV} \\]</div>
+        <div class="math-block">\\[ C = \\frac{I_o \\cdot D}{f_s \\cdot \\Delta V_o} = \\frac{6 \\cdot 0{,}43}{200\\,000 \\cdot 0{,}06} = \\frac{2{,}58}{12\\,000} = 215\\,\\mu\\text{F} \\]</div>
+      </div>
+      <div class="step-box">
+        <div class="step-title">5. Esforços de Tensão nos Semicondutores (Complemento Teórico)</div>
+        <div class="math-block">\\[ V_{Q1,\\text{máx}} = V_G + \\frac{N_1}{N_2}V_o = \\frac{V_G}{1-D} = \\frac{80}{0{,}57} = 140{,}35\\text{ V} \\qquad V_{D,\\text{máx}} = V_o + \\frac{N_2}{N_1}V_G = \\frac{V_o}{D} = \\frac{12}{0{,}43} = 27{,}91\\text{ V} \\]</div>
+      </div>
+    `
   }
 ];
 
@@ -1180,7 +1405,7 @@ export function renderizarLista1P2() {
         <div>
           <div class="card-title" style="margin-bottom: 4px;">Lista 1 P2 — Conversores CC-CC (Estudo Guiado)</div>
           <div style="font-size: 0.86rem; color: var(--text-muted);">
-            Regime permanente, componentes ideais e Modo de Condução Contínua (MCC) • 13 exercícios da Lista 1 P2 + 3 itens da última aula em sala.
+            Regime permanente, componentes ideais e Modo de Condução Contínua (MCC) • 13 exercícios da Lista 1 P2 + 3 itens da aula Buck-Boost/Buck + 2 itens da aula de Flyback Isolado.
           </div>
         </div>
         <button type="button" id="btn-toggle-global-passos" class="btn-study-global ${estadoLista1P2.ocultarPassos ? "ativo" : ""}" onclick="togglePassosGlobalLista1P2()">
@@ -1189,7 +1414,8 @@ export function renderizarLista1P2() {
       </div>
 
       <div class="study-filter-bar">
-        <button type="button" class="btn-ch-filter ${estadoLista1P2.filtro === "todos" ? "active" : ""}" onclick="filtrarLista1P2('todos')">Todos (16)</button>
+        <button type="button" class="btn-ch-filter ${estadoLista1P2.filtro === "todos" ? "active" : ""}" onclick="filtrarLista1P2('todos')">Todos (18)</button>
+        <button type="button" class="btn-ch-filter ${estadoLista1P2.filtro === "flyback" ? "active" : ""}" onclick="filtrarLista1P2('flyback')">Flyback — Isolado (2)</button>
         <button type="button" class="btn-ch-filter ${estadoLista1P2.filtro === "sala" ? "active" : ""}" onclick="filtrarLista1P2('sala')">Última Aula / Sala (3)</button>
         <button type="button" class="btn-ch-filter ${estadoLista1P2.filtro === "linear" ? "active" : ""}" onclick="filtrarLista1P2('linear')">Fonte Linear (Ex. 1)</button>
         <button type="button" class="btn-ch-filter ${estadoLista1P2.filtro === "buck" ? "active" : ""}" onclick="filtrarLista1P2('buck')">Buck (Ex. 2–5)</button>

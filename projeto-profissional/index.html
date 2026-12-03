@@ -13,7 +13,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
 
-  <link rel="stylesheet" href="css/styles.css?v=2.5">
+  <link rel="stylesheet" href="css/styles.css?v=2.6">
 </head>
 <body>
 
@@ -38,7 +38,7 @@
         Calculadora &amp; Osciloscópio
       </button>
       <button type="button" id="tab-btn-lista1-p2" class="main-tab-btn" onclick="alternarAbaPrincipal('lista1_p2')">
-        Lista 1 P2 — Estudo (Conversores CC-CC) <span class="tab-badge">16 Ex.</span>
+        Lista 1 P2 — Estudo (Conversores CC-CC) <span class="tab-badge">18 Ex.</span>
       </button>
     </nav>
 
@@ -57,6 +57,7 @@
             <option value="trifasicos_controlados">Retificadores Trifásicos controlados</option>
             <option value="conversores_cc_ca">Conversores CC-CA (Inversores de Tensão)</option>
             <option value="conversores_cc_cc">Conversores CC-CC Não Isolados (Aulas 9, 10 e 11)</option>
+            <option value="conversores_cc_cc_isolados">Conversores CC-CC Isolados (Flyback)</option>
           </select>
         </div>
 
@@ -203,6 +204,10 @@
             </div>
             <div style="padding: 7px 10px; background: #161b22; border-left: 3px solid #f0883e; border-radius: 4px;">
               <strong style="color: #f0f6fc;">31. Conversor Buck-Boost em Condução Contínua (MCC):</strong> Conversor abaixador/elevador com inversão de polaridade na saída. Ganho estático \(|V_o/V_g| = \frac{D}{1 - D}\). Opera como abaixador para \(D < 0{,}5\) e elevador para \(D > 0{,}5\).
+            </div>
+            <div style="font-size: 0.8rem; font-weight: bold; color: #a371f7; margin-top: 10px; text-transform: uppercase; letter-spacing: 0.5px;">Conversores CC-CC Isolados</div>
+            <div style="padding: 7px 10px; background: #161b22; border-left: 3px solid #a371f7; border-radius: 4px;">
+              <strong style="color: #f0f6fc;">32. Conversor Flyback em Condução Contínua (MCC):</strong> Derivado isolado do Buck-Boost com transformador de alta frequência de indutor acoplado (\(N_1:N_2\)). Fornece isolamento galvânico e armazenamento de energia na indutância magnetizante \(L\). Ganho estático \(V_o/V_G = \frac{N_2}{N_1}\frac{D}{1 - D}\).
             </div>
           </div>
         </div>
@@ -387,6 +392,6 @@
     </footer>
   </div>
 
-  <script type="module" src="js/main.js?v=2.5"></script>
+  <script type="module" src="js/main.js?v=2.6"></script>
 </body>
 </html>

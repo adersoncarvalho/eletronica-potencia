@@ -3799,10 +3799,130 @@ Rload out 0 ${R.toFixed(3)}
             <div class="math-block">\\[ I_{D1,ef} = \\sqrt{(1 - D) \\left[ I_{L,méd}^2 + \\frac{\\Delta i_L^2}{12} \\right]} = \\sqrt{(1 - ${D.toFixed(4)}) \\left[ ${I_L_med.toFixed(3)}^2 + \\frac{${delta_i.toFixed(3)}^2}{12} \\right]} = ${I_D1_ef.toFixed(3)}\\text{ A} \\]</div>
           </div>
         `;
+      } else if (topologia === "flyback_mcc") {
+        const V_g = parseFloat(document.getElementById("input-vg")?.value || 80);
+        const V_o = parseFloat(document.getElementById("input-vo")?.value || 12);
+        const R = parseFloat(document.getElementById("input-r")?.value || 2);
+        const D = parseFloat(document.getElementById("input-d-dcdc")?.value || 0.43);
+        const fs_kHz = parseFloat(document.getElementById("input-fs")?.value || 200);
+        const f_s = fs_kHz * 1000;
+        const Ts = 1 / f_s;
+        const delta_i_pct = parseFloat(document.getElementById("input-delta-il")?.value || 10);
+        const delta_v_pct = parseFloat(document.getElementById("input-delta-vo")?.value || 0.5);
+        const L_user_uH = parseFloat(document.getElementById("input-l-dcdc")?.value || 0);
+        const C_user_uF = parseFloat(document.getElementById("input-c-dcdc")?.value || 0);
+
+        const ton = D * Ts;
+        const toff = (1 - D) * Ts;
+        const I_o = V_o / R;
+        const P_o = V_o * I_o;
+        const I_g = P_o / V_g;
+
+        // Relação de espiras N1 / N2 (pelo balanço volt-segundo: Vo/VG = (N2/N1) * D/(1-D))
+        const n_ratio = (V_g / V_o) * (D / (1 - D)); // N1 / N2
+        const V_ro = n_ratio * V_o; // Tensão refletida no primário durante toff (= VG * D / (1-D))
+
+        // Corrente média no indutor magnetizante (referida ao primário)
+        const I_L_med = I_g / D;
+        const delta_i_desej = (delta_i_pct / 100) * I_L_med;
+        const L_crit = (n_ratio * n_ratio * Math.pow(1 - D, 2) * R) / (2 * f_s);
+        const L_proj = (V_g * D) / (f_s * delta_i_desej);
+        const L = (L_user_uH > 0) ? (L_user_uH * 1e-6) : L_proj;
+        const delta_i = (V_g * D) / (f_s * L);
+
+        const delta_v_desej = (delta_v_pct / 100) * V_o;
+        const C_proj = (I_o * D) / (f_s * delta_v_desej);
+        const C = (C_user_uF > 0) ? (C_user_uF * 1e-6) : C_proj;
+        const delta_v = (I_o * D) / (f_s * C);
+
+        const IL_max = I_L_med + delta_i / 2;
+        const IL_min = I_L_med - delta_i / 2;
+
+        // Esforços nos semicondutores
+        const V_Q1_max = V_g + V_ro; // = V_g / (1 - D)
+        const I_Q1_pico = IL_max;
+        const I_Q1_med = I_L_med * D; // = I_g
+        const I_Q1_ef = Math.sqrt(D * (I_L_med * I_L_med + (delta_i * delta_i) / 12));
+
+        const V_D_max = V_o + (V_g / n_ratio); // = V_o / D
+        const I_D_pico = n_ratio * IL_max;
+        const I_D_med = n_ratio * I_L_med * (1 - D); // = I_o
+        const I_D_ef = n_ratio * Math.sqrt((1 - D) * (I_L_med * I_L_med + (delta_i * delta_i) / 12));
+
+        plotTitle = `Conversor Flyback Isolado (MCC): VG = ${V_g.toFixed(1)} V → Vo = ${V_o.toFixed(1)} V, Po = ${P_o.toFixed(1)} W, N1/N2 = ${n_ratio.toFixed(2)}`;
+
+        const L_display = (L >= 1e-3)
+          ? `${(L * 1e3).toFixed(3)} mH (${(L * 1e6).toFixed(2)} &micro;H)`
+          : `${(L * 1e6).toFixed(2)} &micro;H`;
+        const L_crit_display = (L_crit >= 1e-3)
+          ? `${(L_crit * 1e3).toFixed(3)} mH`
+          : `${(L_crit * 1e6).toFixed(2)} &micro;H`;
+
+        summaryHTML = `
+          <div class="stat-box"><div class="stat-label">Potência de Saída Po</div><div class="stat-value" style="color: #2ea043;">${P_o.toFixed(2)} W</div></div>
+          <div class="stat-box"><div class="stat-label">Relação N1 / N2</div><div class="stat-value" style="color: #a371f7;">${n_ratio.toFixed(2)} (${n_ratio.toFixed(4)})</div></div>
+          <div class="stat-box"><div class="stat-label">Indutância L</div><div class="stat-value" style="color: #58a6ff;">${L_display}</div></div>
+          <div class="stat-box"><div class="stat-label">Capacitância C</div><div class="stat-value" style="color: #2ea043;">${(C * 1e6).toFixed(2)} &micro;F</div></div>
+          <div class="stat-box"><div class="stat-label">Corrente Saída Io</div><div class="stat-value">${I_o.toFixed(3)} A</div></div>
+          <div class="stat-box"><div class="stat-label">Corrente Entrada IG</div><div class="stat-value">${I_g.toFixed(3)} A</div></div>
+          <div class="stat-box"><div class="stat-label">Corrente Indutor IL</div><div class="stat-value">${I_L_med.toFixed(3)} A</div></div>
+          <div class="stat-box"><div class="stat-label">Indutância Crítica</div><div class="stat-value">${L_crit_display}</div></div>
+          <div class="stat-box"><div class="stat-label">Ondulação &Delta;iL</div><div class="stat-value">${delta_i.toFixed(4)} A (${((delta_i / I_L_med) * 100).toFixed(1)}%)</div></div>
+          <div class="stat-box"><div class="stat-label">Ondulação &Delta;VC</div><div class="stat-value">${(delta_v * 1000).toFixed(1)} mV (${((delta_v / V_o) * 100).toFixed(2)}%)</div></div>
+          <div class="stat-box"><div class="stat-label">Esforço VQ1,máx</div><div class="stat-value">${V_Q1_max.toFixed(2)} V</div></div>
+          <div class="stat-box"><div class="stat-label">Esforço VD,máx</div><div class="stat-value">${V_D_max.toFixed(2)} V</div></div>
+        `;
+
+        stepsHTML = `
+          <div class="step-box">
+            <div class="step-title">Etapa 1: Potência de Saída (Po), Corrente de Saída (Io) e Tempos de Comutação</div>
+            <div class="step-desc">A partir da tensão de saída \\(V_o\\) e da resistência de carga \\(R\\):</div>
+            <div class="math-block">\\[ I_o = \\frac{V_o}{R} = \\frac{${V_o}}{${R}} = ${I_o.toFixed(3)}\\text{ A} \\qquad P_o = V_o \\cdot I_o = \\frac{V_o^2}{R} = ${P_o.toFixed(2)}\\text{ W} \\]</div>
+            <div class="step-desc">Período de chaveamento e intervalos das etapas \\(t_{on}\\) e \\(t_{off}\\):</div>
+            <div class="math-block">\\[ T_s = \\frac{1}{f_s} = \\frac{1}{${f_s}\\text{ Hz}} = ${(Ts * 1e6).toFixed(2)}\\,\\mu\\text{s} \\qquad t_{on} = D T_s = ${(ton * 1e6).toFixed(2)}\\,\\mu\\text{s} \\qquad t_{off} = (1 - D) T_s = ${(toff * 1e6).toFixed(2)}\\,\\mu\\text{s} \\]</div>
+          </div>
+
+          <div class="step-box">
+            <div class="step-title">Etapa 2: Balanço Volt-Segundo, Ganho Estático e Relação de Espiras (N1 / N2)</div>
+            <div class="step-desc">Em \\(t_{on} = D T_s\\) (\\(Q_1\\) fechada, \\(D\\) bloqueado), \\(v_{L1} = V_G\\). Em \\(t_{off} = (1 - D) T_s\\) (\\(Q_1\\) aberta, \\(D\\) conduzindo), a tensão de saída é refletida ao primário com polaridade invertida: \\(v_{L1} = -\\frac{N_1}{N_2} V_o\\). Pelo equilíbrio volt-segundo (\\(\\overline{v_{L1}} = 0\\)):</div>
+            <div class="math-block">\\[ \\frac{V_G \\cdot D T_s - \\frac{N_1}{N_2} V_o (1 - D) T_s}{T_s} = 0 \\implies \\frac{V_o}{V_G} = \\frac{N_2}{N_1} \\cdot \\frac{D}{1 - D} \\]</div>
+            <div class="step-desc">Isolando a relação de transformação \\(N_1 / N_2\\):</div>
+            <div class="math-block">\\[ \\frac{N_1}{N_2} = \\frac{V_G}{V_o} \\cdot \\frac{D}{1 - D} = \\frac{${V_g}}{${V_o}} \\cdot \\frac{${D.toFixed(4)}}{1 - ${D.toFixed(4)}} = ${n_ratio.toFixed(4)} \\approx ${n_ratio.toFixed(2)} \\]</div>
+          </div>
+
+          <div class="step-box">
+            <div class="step-title">Etapa 3: Correntes Médias (IG e IL) e Dimensionamento da Indutância Magnetizante (L)</div>
+            <div class="step-desc">Considerando o conversor ideal (\\(P_{in} = P_o\\)), a corrente média de entrada é \\(I_G\\). Como a chave \\(Q_1\\) conduz \\(i_L\\) apenas durante \\(D T_s\\), tem-se \\(I_G = D \\cdot I_L\\):</div>
+            <div class="math-block">\\[ I_G = \\frac{P_o}{V_G} = \\frac{${P_o.toFixed(2)}}{${V_g}} = ${I_g.toFixed(4)}\\text{ A} \\qquad I_L = \\frac{I_G}{D} = \\frac{${I_g.toFixed(4)}}{${D.toFixed(4)}} = ${I_L_med.toFixed(4)}\\text{ A} \\]</div>
+            <div class="step-desc">Ondulação de corrente (\\(${delta_i_pct}\\%\\) de \\(I_L\\)) e valores de vale e pico no primário:</div>
+            <div class="math-block">\\[ \\Delta i_L = \\frac{${delta_i_pct}}{100} \\cdot I_L = ${delta_i.toFixed(4)}\\text{ A} \\qquad I_{L,mín} = ${IL_min.toFixed(3)}\\text{ A} \\qquad I_{L,máx} = ${IL_max.toFixed(3)}\\text{ A} \\]</div>
+            <div class="step-desc">Da 1ª etapa (\\(v_{L1} = V_G = L\\,\\frac{\\Delta i_L}{D T_s}\\)), isola-se a indutância magnetizante \\(L\\) e verifica-se a indutância crítica \\(L_{crít}\\) de fronteira MCC/MCD:</div>
+            <div class="math-block">\\[ L = \\frac{V_G \\cdot D}{f_s \\cdot \\Delta i_L} = \\frac{${V_g} \\cdot ${D.toFixed(4)}}{${f_s} \\cdot ${delta_i.toFixed(4)}} = ${(L * 1e6).toFixed(2)}\\,\\mu\\text{H} \\quad (${(L * 1e3).toFixed(3)}\\text{ mH}) \\]</div>
+            <div class="math-block">\\[ L_{crít} = \\left(\\frac{N_1}{N_2}\\right)^2 \\frac{(1 - D)^2 R}{2 f_s} = ${(L_crit * 1e6).toFixed(2)}\\,\\mu\\text{H} \\implies ${L >= L_crit ? "\\text{Como } L \\ge L_{crít}\\text{, opera em MCC.}" : "\\text{Atenção: } L < L_{crít}\\text{ (entraria em MCD).}"} \\]</div>
+          </div>
+
+          <div class="step-box">
+            <div class="step-title">Etapa 4: Ondulação de Tensão (&Delta;VC) e Dimensionamento do Capacitor (C)</div>
+            <div class="step-desc">Ondulação especificada (\\(${delta_v_pct}\\%\\) de \\(V_o\\)). Na 1ª etapa (\\(t_{on} = D T_s\\)), o diodo bloqueia e o capacitor sustenta integralmente a carga (\\(|i_C| = I_o = C\\,\\frac{\\Delta V_o}{D T_s}\\)):</div>
+            <div class="math-block">\\[ \\Delta V_C = \\Delta V_o = \\frac{${delta_v_pct}}{100} \\cdot ${V_o} = ${delta_v.toFixed(4)}\\text{ V} = ${(delta_v * 1000).toFixed(1)}\\text{ mV} \\]</div>
+            <div class="math-block">\\[ C = \\frac{I_o \\cdot D}{f_s \\cdot \\Delta V_o} = \\frac{${I_o.toFixed(3)} \\cdot ${D.toFixed(4)}}{${f_s} \\cdot ${delta_v.toFixed(4)}} = ${(C * 1e6).toFixed(2)}\\,\\mu\\text{F} \\]</div>
+          </div>
+
+          <div class="step-box">
+            <div class="step-title">Etapa 5: Esforços de Tensão e Corrente nos Semicondutores (Q1 e D) e Circuito Snubber</div>
+            <div class="step-desc"><strong>• Chave Primária \\(Q_1\\) (MOSFET):</strong> ao bloquear em \\(t_{off}\\), suporta \\(V_G\\) somada à tensão refletida \\(V_{ro} = \\frac{N_1}{N_2}V_o\\):</div>
+            <div class="math-block">\\[ V_{Q1,máx} = V_G + \\frac{N_1}{N_2} V_o = \\frac{V_G}{1 - D} = ${V_g} + ${V_ro.toFixed(2)} = ${V_Q1_max.toFixed(2)}\\text{ V} \\]</div>
+            <div class="math-block">\\[ I_{Q1,pico} = I_{L,máx} = ${I_Q1_pico.toFixed(3)}\\text{ A} \\qquad I_{Q1,méd} = I_G = ${I_Q1_med.toFixed(3)}\\text{ A} \\qquad I_{Q1,ef} = ${I_Q1_ef.toFixed(3)}\\text{ A} \\]</div>
+            <div class="step-desc"><strong>• Diodo Secundário \\(D\\):</strong> durante \\(t_{on}\\), suporta \\(V_o\\) somada à tensão de entrada refletida ao secundário; em \\(t_{off}\\), conduz a corrente do indutor multiplicada por \\(N_1/N_2\\):</div>
+            <div class="math-block">\\[ V_{D,máx} = V_o + \\frac{N_2}{N_1} V_G = \\frac{V_o}{D} = ${V_D_max.toFixed(2)}\\text{ V} \\]</div>
+            <div class="math-block">\\[ I_{D,pico} = \\frac{N_1}{N_2} I_{L,máx} = ${I_D_pico.toFixed(3)}\\text{ A} \\qquad I_{D,méd} = I_o = ${I_D_med.toFixed(3)}\\text{ A} \\qquad I_{D,ef} = ${I_D_ef.toFixed(3)}\\text{ A} \\]</div>
+            <div class="step-desc"><strong>Nota prática (Indutância de Dispersão):</strong> em transformadores reais, a indutância de dispersão \\(L_{lk}\\) gera sobretensão no desligamento de \\(Q_1\\) acima de \\(V_{Q1,máx}\\), exigindo um circuito grampeador (<strong>Snubber RCD</strong>) no primário.</div>
+          </div>
+        `;
       }
 
             // Geração unificada de dados temporais para exatamente 2 PERÍODOS (t em ms ou µs)
-      const isDCDC = (topologia === "buck_mcc" || topologia === "buck_mcd" || topologia === "boost_mcc" || topologia === "buck_boost_mcc");
+      const isDCDC = (topologia === "buck_mcc" || topologia === "buck_mcd" || topologia === "boost_mcc" || topologia === "buck_boost_mcc" || topologia === "flyback_mcc");
       let fs_dcdc = 70000;
       if (isDCDC) {
         fs_dcdc = parseFloat(document.getElementById("input-fs")?.value || 70) * 1000;
@@ -4178,6 +4298,60 @@ Rload out 0 ${R.toFixed(3)}
           i_cap_val = (t_cycle < ton) ? (-I_o) : (i_out_val - I_o);
           const R_carga = (V_o_abs * V_o_abs) / P_o;
           plotData.i_carga.push(Math.abs(v_out_val) / R_carga);
+        } else if (topologia === "flyback_mcc") {
+          const V_g = parseFloat(document.getElementById("input-vg")?.value || 80);
+          const V_o = parseFloat(document.getElementById("input-vo")?.value || 12);
+          const R_carga = parseFloat(document.getElementById("input-r")?.value || 2);
+          const D = parseFloat(document.getElementById("input-d-dcdc")?.value || 0.43);
+          const fs_val = parseFloat(document.getElementById("input-fs")?.value || 200) * 1000;
+          const Ts_sec = 1 / fs_val;
+          const delta_i_pct = parseFloat(document.getElementById("input-delta-il")?.value || 10);
+          const delta_v_pct = parseFloat(document.getElementById("input-delta-vo")?.value || 0.5);
+          const L_user = parseFloat(document.getElementById("input-l-dcdc")?.value || 0);
+          const C_user = parseFloat(document.getElementById("input-c-dcdc")?.value || 0);
+
+          const I_o = V_o / R_carga;
+          const P_o = V_o * I_o;
+          const I_g = P_o / V_g;
+          const n_ratio = (V_g / V_o) * (D / (1 - D)); // N1 / N2
+          const I_L_med = I_g / D;
+          const L = (L_user > 0) ? (L_user * 1e-6) : ((V_g * D) / (fs_val * ((delta_i_pct / 100) * I_L_med)));
+          const delta_i = (V_g * D) / (fs_val * L);
+          const C = (C_user > 0) ? (C_user * 1e-6) : ((I_o * D) / (fs_val * ((delta_v_pct / 100) * V_o)));
+          const delta_v = (I_o * D) / (fs_val * C);
+
+          const IL_min = I_L_med - delta_i / 2;
+          const IL_max = I_L_med + delta_i / 2;
+
+          const t_sec = t_ms * 1e-6;
+          const t_cycle = t_sec % Ts_sec;
+          const ton = D * Ts_sec;
+
+          v_in_val = V_g;
+          v_mod_val = D;
+          v_tri_val = t_cycle / Ts_sec;
+          if (t_cycle < ton) {
+            gate_val = 10;
+            v_d_val = 0; // v_Q1 = 0 (chave fechada)
+            i_out_val = IL_min + delta_i * (t_cycle / ton); // i_L(t) no primário
+            i_d1_val = i_out_val; // i_Q1(t)
+            i_d2_val = 0; // i_D(t) = 0
+            i_fonte_val = i_out_val; // i_G(t) = i_Q1(t)
+            v_out_val = V_o + (delta_v / 2) * (1 - 2 * (t_cycle / ton));
+            v_l_val = V_g; // v_L1(t) = VG
+          } else {
+            gate_val = 0;
+            v_d_val = V_g + n_ratio * V_o; // v_Q1 = VG + (N1/N2)Vo
+            i_out_val = IL_max - delta_i * ((t_cycle - ton) / (Ts_sec - ton)); // i_L(t)
+            i_d1_val = 0; // i_Q1(t) = 0
+            i_d2_val = n_ratio * i_out_val; // i_D(t) refletida ao secundário
+            i_fonte_val = 0; // i_G(t) = 0
+            v_out_val = V_o - (delta_v / 2) + delta_v * ((t_cycle - ton) / (Ts_sec - ton));
+            v_l_val = -n_ratio * V_o; // v_L1(t) = -(N1/N2)Vo
+          }
+          v_cap_val = v_out_val;
+          i_cap_val = (t_cycle < ton) ? (-I_o) : (i_d2_val - I_o);
+          plotData.i_carga.push(v_out_val / R_carga);
         } else if (topologia === "mono_meia_onda_r") {
           const R = parseFloat(document.getElementById("input-r").value);
           if (theta <= Math.PI) {

@@ -969,6 +969,7 @@
 .study-tag-boost { background: rgba(46, 160, 67, 0.16); color: #2ea043; }
 .study-tag-buckboost { background: rgba(240, 136, 62, 0.16); color: #f0883e; }
 .study-tag-sala { background: rgba(236, 72, 153, 0.16); color: #ec4899; }
+.study-tag-flyback { background: rgba(163, 113, 247, 0.18); color: #c084fc; }
 
 .study-ex-actions {
   display: flex;

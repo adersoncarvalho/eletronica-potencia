@@ -862,7 +862,9 @@
       const badgeMode = document.getElementById("osc-badge-mode");
       if (badgeMode) {
         let modoStr = "Monofásico 1Φ";
-        if (plotData.is_inversor) {
+        if (plotData.topologia === "flyback_mcc") {
+          modoStr = "Conversor CC-CC Isolado (Flyback MCC)";
+        } else if (plotData.is_inversor) {
           if (plotData.topologia === "inversor_ponte_spwm_bipolar") {
             modoStr = "Inversor SPWM Bipolar (Aula 8)";
           } else if (plotData.topologia === "inversor_ponte_spwm_unipolar") {
@@ -987,7 +989,10 @@
         boxVD.style.display = "block";
         let labelVD = "vD(t) - Tensão no Diodo Principal (V)";
         let titleVD = "Tensão vD (V)";
-        if (plotData.is_inversor) {
+        if (plotData.topologia === "flyback_mcc") {
+          labelVD = "vQ1(t) - Tensão na Chave Q1 (V)";
+          titleVD = "Tensão vQ1 (V)";
+        } else if (plotData.is_inversor) {
           labelVD = "vS1(t) - Tensão no Interruptor S1 (V)";
           titleVD = "Tensão vS1 (V)";
         } else if (plotData.is_controlado) {
@@ -1084,7 +1089,9 @@
       const boxVL = document.getElementById("box-chartVL");
       if (plotData.tem_vl && plotData.v_l && plotData.v_l.length > 0) {
         if (boxVL) boxVL.style.display = "block";
-        const labelVL = plotData.is_dcdc ? "vL(t) - Tensão no Indutor (V)" : "vL(t) - Tensão no Indutor L (V)";
+        const labelVL = (plotData.topologia === "flyback_mcc")
+          ? "vL1(t) - Tensão no Primário / Indutor Magnetizante (V)"
+          : (plotData.is_dcdc ? "vL(t) - Tensão no Indutor (V)" : "vL(t) - Tensão no Indutor L (V)");
         const titleVL = "Tensão no Indutor vL (V)";
         chartVLInst = criarSubplot("chartVL", labelVL, plotData.v_l, titleVL, false, plotData, "#a371f7");
       } else {
