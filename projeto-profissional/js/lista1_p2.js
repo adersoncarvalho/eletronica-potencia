@@ -951,30 +951,30 @@ export const SVGS_LISTA1_P2 = {
       <!-- Etapa 1 -->
       <rect x="6" y="6" width="268" height="154" rx="6" fill="var(--input-bg)" stroke="var(--card-border)"/>
       <text x="140" y="22" fill="#58a6ff" font-size="11" font-weight="bold" text-anchor="middle">Etapa 1 (0 a DT): Q1 ON, D1 OFF</text>
-      <circle cx="38" cy="86" r="15" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
-      <text x="38" y="90" fill="var(--accent)" font-size="10" font-weight="bold" text-anchor="middle">Vg</text>
+      <circle cx="42" cy="86" r="15" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+      <text x="42" y="90" fill="var(--accent)" font-size="10" font-weight="bold" text-anchor="middle">Vg</text>
       <text x="20" y="75" fill="#2ea043" font-size="10" font-weight="bold">+</text>
       <text x="20" y="102" fill="#f85149" font-size="10" font-weight="bold">−</text>
-      <line x1="38" y1="71" x2="38" y2="48" stroke="#10b981" stroke-width="2.2"/>
-      <line x1="38" y1="48" x2="70" y2="48" stroke="#10b981" stroke-width="2.2"/>
-      <path d="M70,48 Q78,34 86,48 Q94,34 102,48 Q110,34 118,48" fill="none" stroke="#58a6ff" stroke-width="2.2"/>
-      <text x="66" y="62" fill="#2ea043" font-size="9.5" font-weight="bold">+</text>
-      <text x="122" y="62" fill="#f85149" font-size="9.5" font-weight="bold">−</text>
-      <text x="94" y="64" fill="#58a6ff" font-size="9.2" font-weight="bold" text-anchor="middle">vL = Vg</text>
-      <line x1="118" y1="48" x2="148" y2="48" stroke="#10b981" stroke-width="2.2"/>
-      <line x1="148" y1="48" x2="148" y2="128" stroke="#10b981" stroke-width="2.2"/>
-      <line x1="38" y1="101" x2="38" y2="128" stroke="#10b981" stroke-width="2.2"/>
-      <line x1="38" y1="128" x2="148" y2="128" stroke="#10b981" stroke-width="2.2"/>
-      <text x="155" y="76" fill="#f0883e" font-size="9" font-weight="bold">Q1 ON</text>
+      <line x1="42" y1="71" x2="42" y2="48" stroke="#10b981" stroke-width="2.2"/>
+      <line x1="42" y1="48" x2="74" y2="48" stroke="#10b981" stroke-width="2.2"/>
+      <path d="M74,48 Q82,34 90,48 Q98,34 106,48 Q114,34 122,48" fill="none" stroke="#58a6ff" stroke-width="2.2"/>
+      <text x="72" y="36" fill="#2ea043" font-size="10" font-weight="bold" text-anchor="middle">+</text>
+      <text x="124" y="36" fill="#f85149" font-size="10" font-weight="bold" text-anchor="middle">−</text>
+      <text x="98" y="66" fill="#58a6ff" font-size="9.2" font-weight="bold" text-anchor="middle">vL = Vg</text>
+      <line x1="122" y1="48" x2="150" y2="48" stroke="#10b981" stroke-width="2.2"/>
+      <line x1="150" y1="48" x2="150" y2="128" stroke="#10b981" stroke-width="2.2"/>
+      <line x1="42" y1="101" x2="42" y2="128" stroke="#10b981" stroke-width="2.2"/>
+      <line x1="42" y1="128" x2="150" y2="128" stroke="#10b981" stroke-width="2.2"/>
+      <text x="157" y="76" fill="#f0883e" font-size="9" font-weight="bold">Q1 ON</text>
       <!-- Setas da corrente iL (fora das linhas, sentido horário) -->
-      <line x1="44" y1="38" x2="64" y2="38" stroke="#10b981" stroke-width="1.6"/>
-      <polygon points="61,35 67,38 61,41" fill="#10b981"/>
-      <text x="55" y="34" fill="#10b981" font-size="8.8" font-weight="bold" text-anchor="middle">iL</text>
-      <line x1="158" y1="84" x2="158" y2="104" stroke="#10b981" stroke-width="1.6"/>
-      <polygon points="155,101 158,107 161,101" fill="#10b981"/>
-      <text x="165" y="98" fill="#10b981" font-size="8.8" font-weight="bold">iQ1</text>
-      <line x1="108" y1="138" x2="78" y2="138" stroke="#10b981" stroke-width="1.6"/>
-      <polygon points="81,135 75,138 81,141" fill="#10b981"/>
+      <line x1="44" y1="38" x2="62" y2="38" stroke="#10b981" stroke-width="1.6"/>
+      <polygon points="59,35 65,38 59,41" fill="#10b981"/>
+      <text x="53" y="34" fill="#10b981" font-size="8.8" font-weight="bold" text-anchor="middle">iL</text>
+      <line x1="160" y1="84" x2="160" y2="104" stroke="#10b981" stroke-width="1.6"/>
+      <polygon points="157,101 160,107 163,101" fill="#10b981"/>
+      <text x="167" y="98" fill="#10b981" font-size="8.8" font-weight="bold">iQ1</text>
+      <line x1="110" y1="138" x2="80" y2="138" stroke="#10b981" stroke-width="1.6"/>
+      <polygon points="83,135 77,138 83,141" fill="#10b981"/>
       <!-- Bloco C || Ro -->
       <rect x="206" y="54" width="54" height="68" rx="4" fill="none" stroke="#a371f7" stroke-width="1.5" stroke-dasharray="3,2"/>
       <text x="233" y="82" fill="#a371f7" font-size="9" font-weight="bold" text-anchor="middle">C supre</text>
@@ -984,29 +984,29 @@ export const SVGS_LISTA1_P2 = {
       <!-- Etapa 2 -->
       <rect x="286" y="6" width="268" height="154" rx="6" fill="var(--input-bg)" stroke="var(--card-border)"/>
       <text x="420" y="22" fill="#e3b341" font-size="11" font-weight="bold" text-anchor="middle">Etapa 2 (DT a T): Q1 OFF, D1 ON</text>
-      <circle cx="318" cy="86" r="15" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
-      <text x="318" y="90" fill="var(--accent)" font-size="10" font-weight="bold" text-anchor="middle">Vg</text>
+      <circle cx="322" cy="86" r="15" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+      <text x="322" y="90" fill="var(--accent)" font-size="10" font-weight="bold" text-anchor="middle">Vg</text>
       <text x="300" y="75" fill="#2ea043" font-size="10" font-weight="bold">+</text>
       <text x="300" y="102" fill="#f85149" font-size="10" font-weight="bold">−</text>
-      <line x1="318" y1="71" x2="318" y2="48" stroke="#e3b341" stroke-width="2.2"/>
-      <line x1="318" y1="48" x2="352" y2="48" stroke="#e3b341" stroke-width="2.2"/>
-      <path d="M352,48 Q360,34 368,48 Q376,34 384,48 Q392,34 400,48" fill="none" stroke="#58a6ff" stroke-width="2.2"/>
-      <text x="348" y="62" fill="#2ea043" font-size="9.5" font-weight="bold">+</text>
-      <text x="404" y="62" fill="#f85149" font-size="9.5" font-weight="bold">−</text>
-      <text x="376" y="64" fill="#f85149" font-size="9" font-weight="bold" text-anchor="middle">vL=Vg−Vo</text>
-      <line x1="400" y1="48" x2="512" y2="48" stroke="#e3b341" stroke-width="2.2"/>
-      <text x="456" y="34" fill="#e3b341" font-size="9" font-weight="bold" text-anchor="middle">D1 ON (iD1 = iL)</text>
+      <line x1="322" y1="71" x2="322" y2="48" stroke="#e3b341" stroke-width="2.2"/>
+      <line x1="322" y1="48" x2="354" y2="48" stroke="#e3b341" stroke-width="2.2"/>
+      <path d="M354,48 Q362,34 370,48 Q378,34 386,48 Q394,34 402,48" fill="none" stroke="#58a6ff" stroke-width="2.2"/>
+      <text x="352" y="36" fill="#2ea043" font-size="10" font-weight="bold" text-anchor="middle">+</text>
+      <text x="404" y="36" fill="#f85149" font-size="10" font-weight="bold" text-anchor="middle">−</text>
+      <text x="378" y="66" fill="#f85149" font-size="9.2" font-weight="bold" text-anchor="middle">vL = Vg − Vo</text>
+      <line x1="402" y1="48" x2="512" y2="48" stroke="#e3b341" stroke-width="2.2"/>
+      <text x="458" y="34" fill="#e3b341" font-size="9" font-weight="bold" text-anchor="middle">D1 ON (iD1 = iL)</text>
       <!-- Setas da corrente iL (fora das linhas, sentido horário) -->
-      <line x1="438" y1="39" x2="472" y2="39" stroke="#e3b341" stroke-width="1.6"/>
-      <polygon points="469,36 475,39 469,42" fill="#e3b341"/>
+      <line x1="440" y1="39" x2="474" y2="39" stroke="#e3b341" stroke-width="1.6"/>
+      <polygon points="471,36 477,39 471,42" fill="#e3b341"/>
       <rect x="498" y="68" width="28" height="36" rx="3" fill="none" stroke="#2ea043" stroke-width="1.8"/>
       <text x="512" y="90" fill="#2ea043" font-size="9.5" font-weight="bold" text-anchor="middle">Vo</text>
       <text x="532" y="75" fill="#2ea043" font-size="9.5" font-weight="bold">+</text>
       <text x="532" y="103" fill="#f85149" font-size="9.5" font-weight="bold">−</text>
       <line x1="512" y1="48" x2="512" y2="68" stroke="#e3b341" stroke-width="2.2"/>
       <line x1="512" y1="104" x2="512" y2="128" stroke="#e3b341" stroke-width="2.2"/>
-      <line x1="318" y1="101" x2="318" y2="128" stroke="#e3b341" stroke-width="2.2"/>
-      <line x1="318" y1="128" x2="512" y2="128" stroke="#e3b341" stroke-width="2.2"/>
+      <line x1="322" y1="101" x2="322" y2="128" stroke="#e3b341" stroke-width="2.2"/>
+      <line x1="322" y1="128" x2="512" y2="128" stroke="#e3b341" stroke-width="2.2"/>
       <!-- Seta retorno inferior -->
       <line x1="435" y1="138" x2="395" y2="138" stroke="#e3b341" stroke-width="1.6"/>
       <polygon points="398,135 392,138 398,141" fill="#e3b341"/>
