@@ -3571,13 +3571,14 @@ function fecharTodosDrawers() {
 }
 
 function rolarParaTopoConteudo(sectionId) {
-  if (!isTelaDrawer()) return;
-  const alvo = document.getElementById(sectionId);
-  if (alvo) {
-    setTimeout(() => {
-      alvo.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 50);
-  }
+  const sec = document.getElementById(sectionId);
+  if (!sec) return;
+  const content = sec.querySelector(".study-content") || sec;
+  if (content.scrollTop) content.scrollTop = 0;
+  requestAnimationFrame(() => {
+    const topo = Math.max(0, sec.getBoundingClientRect().top + window.scrollY - 12);
+    window.scrollTo({ top: topo, behavior: "smooth" });
+  });
 }
 
 function toggleCalcSidebar() {
