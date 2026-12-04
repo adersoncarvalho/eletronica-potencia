@@ -1216,6 +1216,45 @@ body.light-mode .flyback-live-status.state-off {
   color: #b45309;
 }
 
+.flyback-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 16px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  max-width: 560px;
+  width: 100%;
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.06);
+  border: 1px dashed var(--card-border);
+}
+
+.flyback-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.flyback-legend-dash {
+  display: inline-block;
+  width: 22px;
+  height: 0;
+  border-top: 2.5px dashed #10b981;
+}
+
+.flyback-legend-volt {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.flyback-legend-volt .v-plus { color: #2ea043; }
+.flyback-legend-volt .v-minus { color: #f85149; }
+
 .study-items {
   margin: 8px 0 0 20px;
   display: flex;

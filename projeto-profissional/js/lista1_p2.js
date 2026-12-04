@@ -152,6 +152,10 @@ export const SVGS_LISTA1_P2 = {
         <text x="470" y="142" fill="#f85149" font-size="12" font-weight="bold">−</text>
         <text x="250" y="182" fill="var(--text-muted)" font-size="9.5" font-weight="bold" text-anchor="middle">Dica: clique diretamente na chave Q1 ou use os botões acima</text>
       </svg>
+      <div class="flyback-legend">
+        <span class="flyback-legend-item"><span class="flyback-legend-dash"></span> <strong>Fluxo tracejado animado:</strong> caminho da <strong>corrente (i)</strong></span>
+        <span class="flyback-legend-item"><span class="flyback-legend-volt"><span class="v-plus">+</span>/<span class="v-minus">−</span></span> <strong>Polaridade da tensão (v)</strong> (tensão não circula; fica entre terminais)</span>
+      </div>
       <div class="flyback-live-status state-on" data-fb-status>
         1ª Etapa (Q1 FECHADA): D1 bloqueado • Fonte Vg alimenta a carga e carrega L (iL sobe, vL = Vg − Vo).
       </div>
@@ -916,6 +920,10 @@ export const SVGS_LISTA1_P2 = {
         <text x="470" y="142" fill="#f85149" font-size="12" font-weight="bold">−</text>
         <text x="250" y="182" fill="var(--text-muted)" font-size="9.5" font-weight="bold" text-anchor="middle">Dica: clique diretamente na chave Q1 ou use os botões acima</text>
       </svg>
+      <div class="flyback-legend">
+        <span class="flyback-legend-item"><span class="flyback-legend-dash"></span> <strong>Fluxo tracejado animado:</strong> caminho da <strong>corrente (i)</strong></span>
+        <span class="flyback-legend-item"><span class="flyback-legend-volt"><span class="v-plus">+</span>/<span class="v-minus">−</span></span> <strong>Polaridade da tensão (v)</strong> (tensão não circula; fica entre terminais)</span>
+      </div>
       <div class="flyback-live-status state-on" data-fb-status>
         1ª Etapa (Q1 FECHADA): D1 bloqueado • Fonte Vg carrega L (iL sobe, vL = Vg) • Capacitor C alimenta Ro sozinho.
       </div>
@@ -1112,6 +1120,10 @@ export const SVGS_LISTA1_P2 = {
         <text x="472" y="142" fill="#2ea043" font-size="12" font-weight="bold">+</text>
         <text x="250" y="182" fill="var(--text-muted)" font-size="9.5" font-weight="bold" text-anchor="middle">Dica: clique diretamente na chave Q1 ou use os botões acima</text>
       </svg>
+      <div class="flyback-legend">
+        <span class="flyback-legend-item"><span class="flyback-legend-dash"></span> <strong>Fluxo tracejado animado:</strong> caminho da <strong>corrente (i)</strong></span>
+        <span class="flyback-legend-item"><span class="flyback-legend-volt"><span class="v-plus">+</span>/<span class="v-minus">−</span></span> <strong>Polaridade da tensão (v)</strong> (tensão não circula; fica entre terminais)</span>
+      </div>
       <div class="flyback-live-status state-on" data-fb-status>
         1ª Etapa (Q1 FECHADA): D1 bloqueado • Fonte Vg carrega só o indutor L (iL sobe) • Capacitor C alimenta Ro sozinho.
       </div>
@@ -1298,6 +1310,10 @@ export const SVGS_LISTA1_P2 = {
         <text x="260" y="192" fill="var(--text-muted)" font-size="9.5" font-weight="bold" text-anchor="middle">Dica: clique diretamente na chave Q1 ou use os botões acima para alternar a condução</text>
       </svg>
 
+      <div class="flyback-legend">
+        <span class="flyback-legend-item"><span class="flyback-legend-dash"></span> <strong>Fluxo tracejado animado:</strong> caminho da <strong>corrente (i)</strong></span>
+        <span class="flyback-legend-item"><span class="flyback-legend-volt"><span class="v-plus">+</span>/<span class="v-minus">−</span></span> <strong>Polaridade da tensão (v)</strong> (tensão não circula; fica entre terminais)</span>
+      </div>
       <div class="flyback-live-status state-on" data-fb-status>
         1ª Etapa (Q1 FECHADA): VG carrega o indutor L (iL sobe) • Diodo D bloqueado • Capacitor C alimenta R sozinho.
       </div>
