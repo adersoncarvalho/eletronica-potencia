@@ -178,12 +178,14 @@ export const SVGS_LISTA1_P2 = {
       <!-- Malha superior e indutor L com sinais + e - -->
       <line x1="42" y1="78" x2="42" y2="50" stroke="#10b981" stroke-width="2.4"/>
       <line x1="42" y1="50" x2="108" y2="50" stroke="#10b981" stroke-width="2.4"/>
-      <!-- Setas explícitas do caminho da corrente iL na Etapa 1 (4 lados da malha) -->
-      <polygon points="37,68 42,58 47,68" fill="#10b981"/>
-      <text x="54" y="68" fill="#10b981" font-size="8.5" font-weight="bold">iL</text>
+      <!-- Setas explícitas do caminho da corrente iL na Etapa 1 (FORA das linhas, 4 lados da malha) -->
+      <line x1="52" y1="73" x2="52" y2="57" stroke="#10b981" stroke-width="1.6"/>
+      <polygon points="49,60 52,54 55,60" fill="#10b981"/>
+      <text x="58" y="68" fill="#10b981" font-size="8.5" font-weight="bold">iL</text>
 
-      <polygon points="74,45 84,50 74,55" fill="#10b981"/>
-      <text x="76" y="42" fill="#10b981" font-size="8.8" font-weight="bold" text-anchor="middle">iL (Q1 ON)</text>
+      <line x1="62" y1="41" x2="88" y2="41" stroke="#10b981" stroke-width="1.6"/>
+      <polygon points="85,38 91,41 85,44" fill="#10b981"/>
+      <text x="76" y="35" fill="#10b981" font-size="8.5" font-weight="bold" text-anchor="middle">iL (Q1 ON)</text>
 
       <path d="M108,50 Q116,35 124,50 Q132,35 140,50 Q148,35 156,50" fill="none" stroke="#58a6ff" stroke-width="2.3"/>
       <text x="108" y="38" fill="#2ea043" font-size="11" font-weight="bold" text-anchor="middle">+</text>
@@ -193,8 +195,9 @@ export const SVGS_LISTA1_P2 = {
 
       <!-- Saída Vo com sinais + e - -->
       <line x1="156" y1="50" x2="230" y2="50" stroke="#10b981" stroke-width="2.4"/>
-      <polygon points="188,45 198,50 188,55" fill="#10b981"/>
-      <text x="193" y="42" fill="#10b981" font-size="8.5" font-weight="bold" text-anchor="middle">iL</text>
+      <line x1="178" y1="41" x2="204" y2="41" stroke="#10b981" stroke-width="1.6"/>
+      <polygon points="201,38 207,41 201,44" fill="#10b981"/>
+      <text x="193" y="35" fill="#10b981" font-size="8.5" font-weight="bold" text-anchor="middle">iL</text>
 
       <rect x="215" y="76" width="30" height="36" rx="3" fill="none" stroke="#2ea043" stroke-width="1.9"/>
       <text x="230" y="98" fill="#2ea043" font-size="9.5" font-weight="bold" text-anchor="middle">Vo</text>
@@ -203,21 +206,23 @@ export const SVGS_LISTA1_P2 = {
       <text x="255" y="98" fill="#2ea043" font-size="8.5" font-weight="bold">+Vo</text>
 
       <line x1="230" y1="50" x2="230" y2="76" stroke="#10b981" stroke-width="2.4"/>
-      <polygon points="225,61 230,71 235,61" fill="#10b981"/>
+      <line x1="240" y1="56" x2="240" y2="70" stroke="#10b981" stroke-width="1.6"/>
+      <polygon points="237,67 240,73 243,67" fill="#10b981"/>
 
       <line x1="230" y1="112" x2="230" y2="140" stroke="#10b981" stroke-width="2.4"/>
       <line x1="42" y1="110" x2="42" y2="140" stroke="#10b981" stroke-width="2.4"/>
       <line x1="42" y1="140" x2="230" y2="140" stroke="#10b981" stroke-width="2.4"/>
-      <!-- Seta de retorno embaixo -->
-      <polygon points="142,135 132,140 142,145" fill="#10b981"/>
-      <text x="137" y="153" fill="#10b981" font-size="8.5" font-weight="bold" text-anchor="middle">&larr; retorno iL</text>
+      <!-- Seta de retorno embaixo (FORA da linha) -->
+      <line x1="154" y1="148" x2="120" y2="148" stroke="#10b981" stroke-width="1.6"/>
+      <polygon points="123,145 117,148 123,151" fill="#10b981"/>
+      <text x="137" y="159" fill="#10b981" font-size="8.3" font-weight="bold" text-anchor="middle">retorno iL</text>
 
       <!-- Seta circular horária LTK -->
       <path d="M122,95 A15,15 0 1 1 142,107" fill="none" stroke="#38bdf8" stroke-width="1.6"/>
       <polygon points="145,103 141,111 136,105" fill="#38bdf8"/>
       <text x="134" y="99" fill="#38bdf8" font-size="8.5" font-weight="bold" text-anchor="middle">LTK</text>
       <text x="134" y="128" fill="var(--text-title)" font-size="8.8" font-weight="bold" text-anchor="middle">−Vg + vL + Vo = 0</text>
-      <text x="140" y="169" fill="var(--text-muted)" font-size="8.8" text-anchor="middle">Corrente iL sai de Vg, passa por Q1 e L e volta pela base</text>
+      <text x="140" y="172" fill="var(--text-muted)" font-size="8.6" text-anchor="middle">Corrente iL sai de Vg, passa por Q1 e L e volta pela base</text>
 
       <!-- Etapa 2 -->
       <rect x="286" y="6" width="268" height="172" rx="6" fill="var(--input-bg)" stroke="var(--card-border)"/>
@@ -226,13 +231,15 @@ export const SVGS_LISTA1_P2 = {
       <!-- Diodo D1 fechando a malha à esquerda -->
       <line x1="342" y1="50" x2="388" y2="50" stroke="#f59e0b" stroke-width="2.4"/>
       <line x1="342" y1="50" x2="342" y2="140" stroke="#f59e0b" stroke-width="2.4"/>
-      <!-- Setas explícitas do caminho da corrente iL na Etapa 2 (4 lados da malha) -->
-      <polygon points="337,96 342,84 347,96" fill="#f59e0b"/>
-      <text x="332" y="90" fill="#f59e0b" font-size="9" font-weight="bold" text-anchor="end">iL = iD1</text>
-      <text x="332" y="102" fill="var(--text-muted)" font-size="8" text-anchor="end">D1 ON (0 V)</text>
+      <!-- Setas explícitas do caminho da corrente iL na Etapa 2 (FORA das linhas, 4 lados da malha) -->
+      <line x1="352" y1="106" x2="352" y2="82" stroke="#f59e0b" stroke-width="1.6"/>
+      <polygon points="349,85 352,79 355,85" fill="#f59e0b"/>
+      <text x="334" y="90" fill="#f59e0b" font-size="9" font-weight="bold" text-anchor="end">iL = iD1</text>
+      <text x="334" y="102" fill="var(--text-muted)" font-size="8" text-anchor="end">D1 ON (0 V)</text>
 
-      <polygon points="362,45 372,50 362,55" fill="#f59e0b"/>
-      <text x="366" y="42" fill="#f59e0b" font-size="8.5" font-weight="bold" text-anchor="middle">iL</text>
+      <line x1="352" y1="41" x2="374" y2="41" stroke="#f59e0b" stroke-width="1.6"/>
+      <polygon points="371,38 377,41 371,44" fill="#f59e0b"/>
+      <text x="364" y="35" fill="#f59e0b" font-size="8.5" font-weight="bold" text-anchor="middle">iL</text>
 
       <!-- Indutor L com sinais + e - mantidos iguais -->
       <path d="M388,50 Q396,35 404,50 Q412,35 420,50 Q428,35 436,50" fill="none" stroke="#58a6ff" stroke-width="2.3"/>
@@ -243,8 +250,9 @@ export const SVGS_LISTA1_P2 = {
 
       <!-- Saída Vo com sinais + e - -->
       <line x1="436" y1="50" x2="510" y2="50" stroke="#f59e0b" stroke-width="2.4"/>
-      <polygon points="468,45 478,50 468,55" fill="#f59e0b"/>
-      <text x="473" y="42" fill="#f59e0b" font-size="8.5" font-weight="bold" text-anchor="middle">iL</text>
+      <line x1="458" y1="41" x2="484" y2="41" stroke="#f59e0b" stroke-width="1.6"/>
+      <polygon points="481,38 487,41 481,44" fill="#f59e0b"/>
+      <text x="473" y="35" fill="#f59e0b" font-size="8.5" font-weight="bold" text-anchor="middle">iL</text>
 
       <rect x="495" y="76" width="30" height="36" rx="3" fill="none" stroke="#2ea043" stroke-width="1.9"/>
       <text x="510" y="98" fill="#2ea043" font-size="9.5" font-weight="bold" text-anchor="middle">Vo</text>
@@ -253,20 +261,22 @@ export const SVGS_LISTA1_P2 = {
       <text x="535" y="98" fill="#2ea043" font-size="8.5" font-weight="bold">+Vo</text>
 
       <line x1="510" y1="50" x2="510" y2="76" stroke="#f59e0b" stroke-width="2.4"/>
-      <polygon points="505,61 510,71 515,61" fill="#f59e0b"/>
+      <line x1="520" y1="56" x2="520" y2="70" stroke="#f59e0b" stroke-width="1.6"/>
+      <polygon points="517,67 520,73 523,67" fill="#f59e0b"/>
 
       <line x1="510" y1="112" x2="510" y2="140" stroke="#f59e0b" stroke-width="2.4"/>
       <line x1="342" y1="140" x2="510" y2="140" stroke="#f59e0b" stroke-width="2.4"/>
-      <!-- Seta de retorno embaixo -->
-      <polygon points="432,135 422,140 432,145" fill="#f59e0b"/>
-      <text x="427" y="153" fill="#f59e0b" font-size="8.5" font-weight="bold" text-anchor="middle">&larr; retorno iL</text>
+      <!-- Seta de retorno embaixo (FORA da linha) -->
+      <line x1="444" y1="148" x2="410" y2="148" stroke="#f59e0b" stroke-width="1.6"/>
+      <polygon points="413,145 407,148 413,151" fill="#f59e0b"/>
+      <text x="427" y="159" fill="#f59e0b" font-size="8.3" font-weight="bold" text-anchor="middle">retorno iL</text>
 
       <!-- Seta circular horária LTK -->
       <path d="M414,95 A15,15 0 1 1 434,107" fill="none" stroke="#38bdf8" stroke-width="1.6"/>
       <polygon points="437,103 433,111 428,105" fill="#38bdf8"/>
       <text x="426" y="99" fill="#38bdf8" font-size="8.5" font-weight="bold" text-anchor="middle">LTK</text>
       <text x="426" y="128" fill="var(--text-title)" font-size="8.8" font-weight="bold" text-anchor="middle">vL + Vo = 0</text>
-      <text x="420" y="169" fill="var(--text-muted)" font-size="8.8" text-anchor="middle">Corrente iL gira em roda livre: L &rarr; Vo &rarr; base &rarr; D1 &rarr; L</text>
+      <text x="420" y="172" fill="var(--text-muted)" font-size="8.6" text-anchor="middle">Corrente iL gira em roda livre: L &rarr; Vo &rarr; base &rarr; D1 &rarr; L</text>
     </svg>
   `,
 
@@ -472,35 +482,38 @@ export const SVGS_LISTA1_P2 = {
       <path d="M72,62 Q82,42 92,62 Q102,42 112,62 Q122,42 132,62 Q142,42 152,62" fill="none" stroke="#58a6ff" stroke-width="2.6"/>
       <text x="112" y="42" fill="#58a6ff" font-size="11" font-weight="bold" text-anchor="middle">L</text>
 
-      <!-- Fio do Indutor até o Nó de Saída com seta iL(t) -->
-      <line x1="152" y1="62" x2="262" y2="62" stroke="#10b981" stroke-width="2.8"/>
-      <polygon points="222,55 236,62 222,69" fill="#10b981"/>
-      <text x="206" y="48" fill="#10b981" font-size="11" font-weight="bold" text-anchor="middle">iL(t) →</text>
-      <text x="206" y="78" fill="#10b981" font-size="9" text-anchor="middle">ENTRA no nó</text>
+      <!-- Fio do Indutor até o Nó de Saída com seta iL(t) FORA da linha -->
+      <line x1="152" y1="62" x2="262" y2="62" stroke="#10b981" stroke-width="2.6"/>
+      <line x1="184" y1="51" x2="224" y2="51" stroke="#10b981" stroke-width="1.9"/>
+      <polygon points="220,47 229,51 220,55" fill="#10b981"/>
+      <text x="205" y="44" fill="#10b981" font-size="10.5" font-weight="bold" text-anchor="middle">iL(t)</text>
+      <text x="205" y="76" fill="#10b981" font-size="9" text-anchor="middle">ENTRA no nó</text>
 
       <!-- Nó de Saída destacado -->
       <circle cx="262" cy="62" r="11" fill="rgba(245, 158, 11, 0.22)" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="3,2"/>
       <circle cx="262" cy="62" r="4.5" fill="#f59e0b"/>
-      <text x="262" y="43" fill="#f59e0b" font-size="10" font-weight="bold" text-anchor="middle">Nó de Saída</text>
+      <text x="262" y="42" fill="#f59e0b" font-size="10" font-weight="bold" text-anchor="middle">Nó de Saída</text>
 
-      <!-- Ramo do Capacitor C (descendo do nó) -->
-      <line x1="262" y1="62" x2="262" y2="96" stroke="#a371f7" stroke-width="2.6"/>
-      <polygon points="256,82 262,94 268,82" fill="#a371f7"/>
+      <!-- Ramo do Capacitor C (seta FORA da linha) -->
+      <line x1="262" y1="62" x2="262" y2="98" stroke="#a371f7" stroke-width="2.4"/>
+      <line x1="250" y1="73" x2="250" y2="91" stroke="#a371f7" stroke-width="1.8"/>
+      <polygon points="246,87 250,95 254,87" fill="#a371f7"/>
       <line x1="244" y1="98" x2="280" y2="98" stroke="#38bdf8" stroke-width="2.6"/>
       <line x1="244" y1="108" x2="280" y2="108" stroke="#38bdf8" stroke-width="2.6"/>
       <line x1="262" y1="108" x2="262" y2="138" stroke="var(--text-main)" stroke-width="2"/>
       <text x="290" y="107" fill="#38bdf8" font-size="11" font-weight="bold">C</text>
-      <text x="242" y="88" fill="#a371f7" font-size="10.5" font-weight="bold" text-anchor="end">iC(t) ↓</text>
+      <text x="242" y="88" fill="#a371f7" font-size="10.5" font-weight="bold" text-anchor="end">iC(t)</text>
       <text x="242" y="124" fill="#a371f7" font-size="8.8" text-anchor="end">ondulação</text>
       <text x="242" y="135" fill="#a371f7" font-size="8.5" text-anchor="end">(XC ≪ Ro)</text>
 
-      <!-- Ramo da Carga Ro (indo para direita e descendo) -->
-      <line x1="262" y1="62" x2="405" y2="62" stroke="#e3b341" stroke-width="2.6"/>
-      <polygon points="348,56 360,62 348,68" fill="#e3b341"/>
+      <!-- Ramo da Carga Ro (seta FORA da linha) -->
+      <line x1="262" y1="62" x2="405" y2="62" stroke="#e3b341" stroke-width="2.4"/>
+      <line x1="330" y1="51" x2="370" y2="51" stroke="#e3b341" stroke-width="1.9"/>
+      <polygon points="366,47 375,51 366,55" fill="#e3b341"/>
       <line x1="405" y1="62" x2="405" y2="82" stroke="#e3b341" stroke-width="2.4"/>
       <polyline points="405,82 397,87 413,94 397,101 413,108 397,115 413,122 405,127" fill="none" stroke="#e3b341" stroke-width="2.2"/>
       <line x1="405" y1="127" x2="405" y2="138" stroke="var(--text-main)" stroke-width="2"/>
-      <text x="352" y="49" fill="#e3b341" font-size="10.5" font-weight="bold" text-anchor="middle">io(t) ≈ Io →</text>
+      <text x="352" y="44" fill="#e3b341" font-size="10.5" font-weight="bold" text-anchor="middle">io(t) ≈ Io</text>
       <text x="424" y="106" fill="#e3b341" font-size="11" font-weight="bold">Ro</text>
       <text x="424" y="120" fill="var(--text-muted)" font-size="8.8">(só CC)</text>
 
@@ -530,35 +543,38 @@ export const SVGS_LISTA1_P2 = {
       <line x1="114" y1="49" x2="114" y2="75" stroke="#e3b341" stroke-width="2.8"/>
       <text x="100" y="42" fill="#e3b341" font-size="11" font-weight="bold" text-anchor="middle">D1</text>
 
-      <!-- Fio do Diodo até o Nó de Saída com seta iD1(t) -->
-      <line x1="114" y1="62" x2="262" y2="62" stroke="#10b981" stroke-width="2.8"/>
-      <polygon points="216,55 230,62 216,69" fill="#10b981"/>
-      <text x="192" y="48" fill="#10b981" font-size="11" font-weight="bold" text-anchor="middle">iD1(t) →</text>
-      <text x="192" y="78" fill="#10b981" font-size="9" text-anchor="middle">ENTRA no nó</text>
+      <!-- Fio do Diodo até o Nó de Saída com seta iD1(t) FORA da linha -->
+      <line x1="114" y1="62" x2="262" y2="62" stroke="#10b981" stroke-width="2.6"/>
+      <line x1="172" y1="51" x2="216" y2="51" stroke="#10b981" stroke-width="1.9"/>
+      <polygon points="212,47 221,51 212,55" fill="#10b981"/>
+      <text x="194" y="44" fill="#10b981" font-size="10.5" font-weight="bold" text-anchor="middle">iD1(t)</text>
+      <text x="194" y="76" fill="#10b981" font-size="9" text-anchor="middle">ENTRA no nó</text>
 
       <!-- Nó de Saída destacado -->
       <circle cx="262" cy="62" r="11" fill="rgba(245, 158, 11, 0.22)" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="3,2"/>
       <circle cx="262" cy="62" r="4.5" fill="#f59e0b"/>
-      <text x="262" y="43" fill="#f59e0b" font-size="10" font-weight="bold" text-anchor="middle">Nó de Saída</text>
+      <text x="262" y="42" fill="#f59e0b" font-size="10" font-weight="bold" text-anchor="middle">Nó de Saída</text>
 
-      <!-- Ramo do Capacitor C -->
-      <line x1="262" y1="62" x2="262" y2="96" stroke="#a371f7" stroke-width="2.6"/>
-      <polygon points="256,82 262,94 268,82" fill="#a371f7"/>
+      <!-- Ramo do Capacitor C (seta FORA da linha) -->
+      <line x1="262" y1="62" x2="262" y2="98" stroke="#a371f7" stroke-width="2.4"/>
+      <line x1="250" y1="73" x2="250" y2="91" stroke="#a371f7" stroke-width="1.8"/>
+      <polygon points="246,87 250,95 254,87" fill="#a371f7"/>
       <line x1="244" y1="98" x2="280" y2="98" stroke="#38bdf8" stroke-width="2.6"/>
       <line x1="244" y1="108" x2="280" y2="108" stroke="#38bdf8" stroke-width="2.6"/>
       <line x1="262" y1="108" x2="262" y2="138" stroke="var(--text-main)" stroke-width="2"/>
       <text x="290" y="107" fill="#38bdf8" font-size="11" font-weight="bold">C</text>
-      <text x="242" y="88" fill="#a371f7" font-size="10.5" font-weight="bold" text-anchor="end">iC(t) ↓</text>
+      <text x="242" y="88" fill="#a371f7" font-size="10.5" font-weight="bold" text-anchor="end">iC(t)</text>
       <text x="242" y="124" fill="#a371f7" font-size="8.8" text-anchor="end">sustenta Ro</text>
       <text x="242" y="135" fill="#a371f7" font-size="8.5" text-anchor="end">quando D1=0</text>
 
-      <!-- Ramo da Carga Ro -->
-      <line x1="262" y1="62" x2="405" y2="62" stroke="#e3b341" stroke-width="2.6"/>
-      <polygon points="348,56 360,62 348,68" fill="#e3b341"/>
+      <!-- Ramo da Carga Ro (seta FORA da linha) -->
+      <line x1="262" y1="62" x2="405" y2="62" stroke="#e3b341" stroke-width="2.4"/>
+      <line x1="330" y1="51" x2="370" y2="51" stroke="#e3b341" stroke-width="1.9"/>
+      <polygon points="366,47 375,51 366,55" fill="#e3b341"/>
       <line x1="405" y1="62" x2="405" y2="82" stroke="#e3b341" stroke-width="2.4"/>
       <polyline points="405,82 397,87 413,94 397,101 413,108 397,115 413,122 405,127" fill="none" stroke="#e3b341" stroke-width="2.2"/>
       <line x1="405" y1="127" x2="405" y2="138" stroke="var(--text-main)" stroke-width="2"/>
-      <text x="352" y="49" fill="#e3b341" font-size="10.5" font-weight="bold" text-anchor="middle">io(t) ≈ Io →</text>
+      <text x="352" y="44" fill="#e3b341" font-size="10.5" font-weight="bold" text-anchor="middle">io(t) ≈ Io</text>
       <text x="424" y="106" fill="#e3b341" font-size="11" font-weight="bold">Ro</text>
       <text x="424" y="120" fill="var(--text-muted)" font-size="8.8">(só CC)</text>
 
