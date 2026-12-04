@@ -1724,8 +1724,12 @@ const EXERCICIOS_LISTA1_P2 = [
       </div>
       <div class="step-box">
         <div class="step-title">Item i) Expressão para a indutância L</div>
-        <div class="step-desc"><p>Isolando \\(L\\) na expressão de \\(\\Delta i_L\\) do item e) e substituindo \\(T = 1/f_s\\):</p></div>
-        <div class="math-block">\\[ L = \\frac{(V_g - V_o)\\cdot D}{f_s \\cdot \\Delta i_L} \\]</div>
+        <div class="step-desc"><p>1. Partimos da expressão de \\(\\Delta i_L\\) obtida no item e):</p></div>
+        <div class="math-block">\\[ \\Delta i_L = \\frac{(V_g - V_o)\\cdot DT}{L} \\]</div>
+        <div class="step-desc"><p>2. Passamos \\(L\\) multiplicando para o lado esquerdo e \\(\\Delta i_L\\) dividindo para o lado direito (trocando \\(L\\) e \\(\\Delta i_L\\) de lugar):</p></div>
+        <div class="math-block">\\[ L \\cdot \\Delta i_L = (V_g - V_o)\\cdot DT \\implies L = \\frac{(V_g - V_o)\\cdot DT}{\\Delta i_L} \\]</div>
+        <div class="step-desc"><p>3. Como o período é o inverso da frequência de comutação (\\(T = \\frac{1}{f_s}\\)), substituímos \\(T\\) por \\(\\frac{1}{f_s}\\):</p></div>
+        <div class="math-block">\\[ L = \\frac{(V_g - V_o)\\cdot D \\cdot \\frac{1}{f_s}}{\\Delta i_L} = \\frac{(V_g - V_o)\\cdot D}{f_s \\cdot \\Delta i_L} \\]</div>
         <div class="study-memorize-box">
           <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
           <ol class="study-memorize-list">
@@ -2011,8 +2015,12 @@ const EXERCICIOS_LISTA1_P2 = [
       </div>
       <div class="step-box">
         <div class="step-title">Item i) Expressão para a indutância L</div>
-        <div class="step-desc"><p>Isolando \\(L\\) na equação de \\(\\Delta i_L\\) do item e) e substituindo \\(T = 1/f_s\\):</p></div>
-        <div class="math-block">\\[ L = \\frac{V_g \\cdot D}{f_s \\cdot \\Delta i_L} \\]</div>
+        <div class="step-desc"><p>1. Partimos da expressão de \\(\\Delta i_L\\) obtida no item e):</p></div>
+        <div class="math-block">\\[ \\Delta i_L = \\frac{V_g \\cdot DT}{L} \\]</div>
+        <div class="step-desc"><p>2. Passamos \\(L\\) multiplicando para o lado esquerdo e \\(\\Delta i_L\\) dividindo para o lado direito:</p></div>
+        <div class="math-block">\\[ L \\cdot \\Delta i_L = V_g \\cdot DT \\implies L = \\frac{V_g \\cdot DT}{\\Delta i_L} \\]</div>
+        <div class="step-desc"><p>3. Substituindo o período pela frequência de comutação (\\(T = \\frac{1}{f_s}\\)):</p></div>
+        <div class="math-block">\\[ L = \\frac{V_g \\cdot D \\cdot \\frac{1}{f_s}}{\\Delta i_L} = \\frac{V_g \\cdot D}{f_s \\cdot \\Delta i_L} \\]</div>
         <div class="study-memorize-box">
           <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
           <ol class="study-memorize-list">
@@ -2278,8 +2286,12 @@ const EXERCICIOS_LISTA1_P2 = [
       </div>
       <div class="step-box">
         <div class="step-title">Item i) Expressão para a indutância L</div>
-        <div class="step-desc"><p>Isolando \\(L\\) em \\(\\Delta i_L\\) do item e) e substituindo \\(T = 1/f_s\\):</p></div>
-        <div class="math-block">\\[ L = \\frac{V_g \\cdot D}{f_s \\cdot \\Delta i_L} \\]</div>
+        <div class="step-desc"><p>1. Partimos da expressão de \\(\\Delta i_L\\) obtida no item e):</p></div>
+        <div class="math-block">\\[ \\Delta i_L = \\frac{V_g \\cdot DT}{L} \\]</div>
+        <div class="step-desc"><p>2. Passamos \\(L\\) multiplicando para o lado esquerdo e \\(\\Delta i_L\\) dividindo para o lado direito:</p></div>
+        <div class="math-block">\\[ L \\cdot \\Delta i_L = V_g \\cdot DT \\implies L = \\frac{V_g \\cdot DT}{\\Delta i_L} \\]</div>
+        <div class="step-desc"><p>3. Substituindo o período pela frequência de comutação (\\(T = \\frac{1}{f_s}\\)):</p></div>
+        <div class="math-block">\\[ L = \\frac{V_g \\cdot D \\cdot \\frac{1}{f_s}}{\\Delta i_L} = \\frac{V_g \\cdot D}{f_s \\cdot \\Delta i_L} \\]</div>
         <div class="study-memorize-box">
           <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
           <ol class="study-memorize-list">
