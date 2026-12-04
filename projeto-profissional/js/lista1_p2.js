@@ -591,39 +591,47 @@ export const SVGS_LISTA1_P2 = {
   `,
 
   buck_onda_il_iq1_id1: `
-    <svg viewBox="0 0 540 198" class="study-svg" role="img" aria-label="Formas de onda alinhadas iL, iQ1 e iD1 no Buck">
-      <!-- iL(t) -->
+    <svg viewBox="0 0 540 286" class="study-svg" role="img" aria-label="Três gráficos alinhados: iL(t), iQ1(t) e iD1(t) no Buck">
+      <!-- 1. iL(t) -->
       <text x="10" y="20" fill="#2ea043" font-size="11" font-weight="bold">iL(t)</text>
-      <line x1="65" y1="84" x2="512" y2="84" stroke="var(--text-muted)" stroke-width="1.1"/>
-      <line x1="65" y1="14" x2="65" y2="84" stroke="var(--text-muted)" stroke-width="1.1"/>
-      <line x1="65" y1="48" x2="510" y2="48" stroke="#e3b341" stroke-width="1.1" stroke-dasharray="4,4"/>
-      <polyline points="65,64 185,30 335,64 455,30 510,47" fill="none" stroke="#2ea043" stroke-width="2.4"/>
-      <text x="60" y="34" fill="#2ea043" font-size="9" font-weight="bold" text-anchor="end">ILmax</text>
-      <text x="60" y="51" fill="#e3b341" font-size="9" text-anchor="end">IL=Io</text>
-      <text x="60" y="67" fill="#2ea043" font-size="9" font-weight="bold" text-anchor="end">ILmin</text>
-      <text x="60" y="86" fill="var(--text-muted)" font-size="9" text-anchor="end">0</text>
+      <line x1="65" y1="80" x2="512" y2="80" stroke="var(--text-muted)" stroke-width="1.1"/>
+      <line x1="65" y1="14" x2="65" y2="80" stroke="var(--text-muted)" stroke-width="1.1"/>
+      <line x1="65" y1="46" x2="510" y2="46" stroke="#e3b341" stroke-width="1.1" stroke-dasharray="4,4"/>
+      <polyline points="65,62 185,28 335,62 455,28 510,45" fill="none" stroke="#2ea043" stroke-width="2.5"/>
+      <text x="60" y="32" fill="#2ea043" font-size="9" font-weight="bold" text-anchor="end">ILmax</text>
+      <text x="60" y="49" fill="#e3b341" font-size="9" text-anchor="end">IL=Io</text>
+      <text x="60" y="65" fill="#2ea043" font-size="9" font-weight="bold" text-anchor="end">ILmin</text>
+      <text x="60" y="82" fill="var(--text-muted)" font-size="9" text-anchor="end">0</text>
 
-      <!-- iQ1(t) e iD1(t) -->
-      <text x="10" y="114" fill="#f0883e" font-size="10.5" font-weight="bold">iQ1 / iD1</text>
-      <line x1="65" y1="176" x2="512" y2="176" stroke="var(--text-muted)" stroke-width="1.1"/>
-      <line x1="65" y1="104" x2="65" y2="176" stroke="var(--text-muted)" stroke-width="1.1"/>
-      <polyline points="65,176 65,154 185,122 185,176 335,176 335,154 455,122 455,176" fill="none" stroke="#f0883e" stroke-width="2.4"/>
-      <polyline points="65,176 185,176 185,122 335,154 335,176 455,176 455,122 510,136" fill="none" stroke="#e3b341" stroke-width="2.3" stroke-dasharray="5,2"/>
-      <text x="60" y="126" fill="#f0883e" font-size="9" text-anchor="end">ILmax</text>
-      <text x="60" y="157" fill="#e3b341" font-size="9" text-anchor="end">ILmin</text>
-      <text x="60" y="178" fill="var(--text-muted)" font-size="9" text-anchor="end">0</text>
-      <text x="125" y="116" fill="#f0883e" font-size="9.5" font-weight="bold" text-anchor="middle">iQ1 (0 a DT)</text>
-      <text x="260" y="116" fill="#e3b341" font-size="9.5" font-weight="bold" text-anchor="middle">iD1 (DT a T)</text>
+      <!-- 2. iQ1(t) -->
+      <text x="10" y="110" fill="#f0883e" font-size="11" font-weight="bold">iQ1(t)</text>
+      <line x1="65" y1="170" x2="512" y2="170" stroke="var(--text-muted)" stroke-width="1.1"/>
+      <line x1="65" y1="102" x2="65" y2="170" stroke="var(--text-muted)" stroke-width="1.1"/>
+      <polyline points="65,170 65,148 185,116 185,170 335,170 335,148 455,116 455,170 510,170" fill="none" stroke="#f0883e" stroke-width="2.5"/>
+      <text x="60" y="120" fill="#f0883e" font-size="9" font-weight="bold" text-anchor="end">ILmax</text>
+      <text x="60" y="151" fill="#f0883e" font-size="9" text-anchor="end">ILmin</text>
+      <text x="60" y="172" fill="var(--text-muted)" font-size="9" text-anchor="end">0</text>
+      <text x="125" y="112" fill="#f0883e" font-size="9" font-weight="bold" text-anchor="middle">Q1 conduz (0 a DT)</text>
 
-      <!-- Guias verticais -->
-      <line x1="185" y1="16" x2="185" y2="178" stroke="var(--card-border)" stroke-dasharray="2,3"/>
-      <line x1="335" y1="16" x2="335" y2="178" stroke="var(--card-border)" stroke-dasharray="2,3"/>
-      <line x1="455" y1="16" x2="455" y2="178" stroke="var(--card-border)" stroke-dasharray="2,3"/>
-      <text x="65" y="191" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">0</text>
-      <text x="185" y="191" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">DT</text>
-      <text x="335" y="191" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T</text>
-      <text x="455" y="191" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T+DT</text>
-      <text x="512" y="191" fill="var(--text-muted)" font-size="9.5" text-anchor="end">t</text>
+      <!-- 3. iD1(t) -->
+      <text x="10" y="200" fill="#e3b341" font-size="11" font-weight="bold">iD1(t)</text>
+      <line x1="65" y1="262" x2="512" y2="262" stroke="var(--text-muted)" stroke-width="1.1"/>
+      <line x1="65" y1="192" x2="65" y2="262" stroke="var(--text-muted)" stroke-width="1.1"/>
+      <polyline points="65,262 185,262 185,208 335,240 335,262 455,262 455,208 510,222" fill="none" stroke="#e3b341" stroke-width="2.5"/>
+      <text x="60" y="212" fill="#e3b341" font-size="9" font-weight="bold" text-anchor="end">ILmax</text>
+      <text x="60" y="243" fill="#e3b341" font-size="9" text-anchor="end">ILmin</text>
+      <text x="60" y="264" fill="var(--text-muted)" font-size="9" text-anchor="end">0</text>
+      <text x="260" y="204" fill="#e3b341" font-size="9" font-weight="bold" text-anchor="middle">D1 conduz (DT a T)</text>
+
+      <!-- Guias verticais alinhando os 3 gráficos -->
+      <line x1="185" y1="16" x2="185" y2="264" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <line x1="335" y1="16" x2="335" y2="264" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <line x1="455" y1="16" x2="455" y2="264" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <text x="65" y="278" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">0</text>
+      <text x="185" y="278" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">DT</text>
+      <text x="335" y="278" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T</text>
+      <text x="455" y="278" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T+DT</text>
+      <text x="512" y="278" fill="var(--text-muted)" font-size="9.5" text-anchor="end">t</text>
     </svg>
   `,
 
@@ -704,38 +712,47 @@ export const SVGS_LISTA1_P2 = {
   `,
 
   boost_onda_il_iq1_id1: `
-    <svg viewBox="0 0 540 198" class="study-svg" role="img" aria-label="Formas de onda alinhadas iL, iQ1 e iD1">
-      <!-- iL(t) -->
+    <svg viewBox="0 0 540 286" class="study-svg" role="img" aria-label="Três gráficos alinhados: iL(t), iQ1(t) e iD1(t)">
+      <!-- 1. iL(t) -->
       <text x="10" y="20" fill="#2ea043" font-size="11" font-weight="bold">iL(t)</text>
-      <line x1="68" y1="84" x2="512" y2="84" stroke="var(--text-muted)" stroke-width="1.1"/>
-      <line x1="68" y1="14" x2="68" y2="84" stroke="var(--text-muted)" stroke-width="1.1"/>
-      <line x1="68" y1="48" x2="510" y2="48" stroke="#e3b341" stroke-width="1.1" stroke-dasharray="4,4"/>
-      <polyline points="68,64 208,30 332,64 472,30 510,41" fill="none" stroke="#2ea043" stroke-width="2.4"/>
-      <text x="62" y="34" fill="#2ea043" font-size="9" font-weight="bold" text-anchor="end">ILmax</text>
-      <text x="62" y="51" fill="#e3b341" font-size="9" text-anchor="end">IL</text>
-      <text x="62" y="67" fill="#2ea043" font-size="9" font-weight="bold" text-anchor="end">ILmin</text>
-      <text x="62" y="86" fill="var(--text-muted)" font-size="9" text-anchor="end">0</text>
+      <line x1="68" y1="80" x2="512" y2="80" stroke="var(--text-muted)" stroke-width="1.1"/>
+      <line x1="68" y1="14" x2="68" y2="80" stroke="var(--text-muted)" stroke-width="1.1"/>
+      <line x1="68" y1="46" x2="510" y2="46" stroke="#e3b341" stroke-width="1.1" stroke-dasharray="4,4"/>
+      <polyline points="68,62 208,28 332,62 472,28 510,39" fill="none" stroke="#2ea043" stroke-width="2.5"/>
+      <text x="62" y="32" fill="#2ea043" font-size="9" font-weight="bold" text-anchor="end">ILmax</text>
+      <text x="62" y="49" fill="#e3b341" font-size="9" text-anchor="end">IL</text>
+      <text x="62" y="65" fill="#2ea043" font-size="9" font-weight="bold" text-anchor="end">ILmin</text>
+      <text x="62" y="82" fill="var(--text-muted)" font-size="9" text-anchor="end">0</text>
 
-      <!-- iQ1(t) e iD1(t) -->
-      <text x="10" y="114" fill="#f0883e" font-size="10.5" font-weight="bold">iQ1 / iD1</text>
-      <line x1="68" y1="176" x2="512" y2="176" stroke="var(--text-muted)" stroke-width="1.1"/>
-      <line x1="68" y1="104" x2="68" y2="176" stroke="var(--text-muted)" stroke-width="1.1"/>
-      <polyline points="68,176 68,154 208,122 208,176 332,176 332,154 472,122 472,176" fill="none" stroke="#f0883e" stroke-width="2.4"/>
-      <polyline points="68,176 208,176 208,122 332,154 332,176 472,176 472,122 510,132" fill="none" stroke="#e3b341" stroke-width="2.3" stroke-dasharray="5,2"/>
-      <text x="62" y="126" fill="#f0883e" font-size="9" text-anchor="end">ILmax</text>
-      <text x="62" y="157" fill="#e3b341" font-size="9" text-anchor="end">ILmin</text>
-      <text x="62" y="178" fill="var(--text-muted)" font-size="9" text-anchor="end">0</text>
-      <text x="138" y="116" fill="#f0883e" font-size="9.5" font-weight="bold" text-anchor="middle">iQ1 (0 a DT)</text>
-      <text x="270" y="116" fill="#e3b341" font-size="9.5" font-weight="bold" text-anchor="middle">iD1 (DT a T) → saída</text>
+      <!-- 2. iQ1(t) -->
+      <text x="10" y="110" fill="#f0883e" font-size="11" font-weight="bold">iQ1(t)</text>
+      <line x1="68" y1="170" x2="512" y2="170" stroke="var(--text-muted)" stroke-width="1.1"/>
+      <line x1="68" y1="102" x2="68" y2="170" stroke="var(--text-muted)" stroke-width="1.1"/>
+      <polyline points="68,170 68,148 208,116 208,170 332,170 332,148 472,116 472,170 510,170" fill="none" stroke="#f0883e" stroke-width="2.5"/>
+      <text x="62" y="120" fill="#f0883e" font-size="9" font-weight="bold" text-anchor="end">ILmax</text>
+      <text x="62" y="151" fill="#f0883e" font-size="9" text-anchor="end">ILmin</text>
+      <text x="62" y="172" fill="var(--text-muted)" font-size="9" text-anchor="end">0</text>
+      <text x="138" y="112" fill="#f0883e" font-size="9" font-weight="bold" text-anchor="middle">Q1 conduz (0 a DT)</text>
 
-      <line x1="208" y1="16" x2="208" y2="178" stroke="var(--card-border)" stroke-dasharray="2,3"/>
-      <line x1="332" y1="16" x2="332" y2="178" stroke="var(--card-border)" stroke-dasharray="2,3"/>
-      <line x1="472" y1="16" x2="472" y2="178" stroke="var(--card-border)" stroke-dasharray="2,3"/>
-      <text x="68" y="191" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">0</text>
-      <text x="208" y="191" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">DT</text>
-      <text x="332" y="191" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T</text>
-      <text x="472" y="191" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T+DT</text>
-      <text x="512" y="191" fill="var(--text-muted)" font-size="9.5" text-anchor="end">t</text>
+      <!-- 3. iD1(t) -->
+      <text x="10" y="200" fill="#e3b341" font-size="11" font-weight="bold">iD1(t)</text>
+      <line x1="68" y1="262" x2="512" y2="262" stroke="var(--text-muted)" stroke-width="1.1"/>
+      <line x1="68" y1="192" x2="68" y2="262" stroke="var(--text-muted)" stroke-width="1.1"/>
+      <polyline points="68,262 208,262 208,208 332,240 332,262 472,262 472,208 510,218" fill="none" stroke="#e3b341" stroke-width="2.5"/>
+      <text x="62" y="212" fill="#e3b341" font-size="9" font-weight="bold" text-anchor="end">ILmax</text>
+      <text x="62" y="243" fill="#e3b341" font-size="9" text-anchor="end">ILmin</text>
+      <text x="62" y="264" fill="var(--text-muted)" font-size="9" text-anchor="end">0</text>
+      <text x="270" y="204" fill="#e3b341" font-size="9" font-weight="bold" text-anchor="middle">D1 conduz (DT a T) → saída</text>
+
+      <!-- Guias verticais alinhando os 3 gráficos -->
+      <line x1="208" y1="16" x2="208" y2="264" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <line x1="332" y1="16" x2="332" y2="264" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <line x1="472" y1="16" x2="472" y2="264" stroke="var(--card-border)" stroke-dasharray="2,3"/>
+      <text x="68" y="278" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">0</text>
+      <text x="208" y="278" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">DT</text>
+      <text x="332" y="278" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T</text>
+      <text x="472" y="278" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">T+DT</text>
+      <text x="512" y="278" fill="var(--text-muted)" font-size="9.5" text-anchor="end">t</text>
     </svg>
   `,
 
