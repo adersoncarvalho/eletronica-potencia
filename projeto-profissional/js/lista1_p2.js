@@ -1642,13 +1642,13 @@ const EXERCICIOS_LISTA1_P2 = [
     `,
     passos: `
       <div class="step-box">
-        <div class="step-title">a) Circuito Completo Interativo e Etapas Equivalentes (1 e 2)</div>
+        <div class="step-title">Item a) Circuito Completo Interativo e Etapas Equivalentes (1 e 2)</div>
         <div class="step-desc"><p>Visualize primeiro o circuito completo alternando a chave \\(Q_1\\) abaixo, e em seguida veja as duas malhas equivalentes já com os sinais \\(+\\) e \\(-\\) da LTK:</p></div>
         ${SVGS_LISTA1_P2.buck_circuito}
         ${SVGS_LISTA1_P2.buck_etapas}
       </div>
       <div class="step-box">
-        <div class="step-title">b) Equações de vL pela Lei das Tensões de Kirchhoff (LTK)</div>
+        <div class="step-title">Item b) Equações de vL pela Lei das Tensões de Kirchhoff (LTK)</div>
         <div class="math-block">\\[ \\text{Etapa 1 } (0 \\le t < DT):\\quad -V_g + v_L + V_o = 0 \\implies v_L = V_g - V_o > 0 \\]</div>
         <div class="math-block">\\[ \\text{Etapa 2 } (DT \\le t < T):\\quad v_L + V_o = 0 \\implies v_L = -V_o < 0 \\]</div>
         <div class="study-memorize-box">
@@ -1667,9 +1667,9 @@ const EXERCICIOS_LISTA1_P2 = [
       </div>
       <div class="step-box">
         <div class="step-title">Item d) Inclinação diL/dt em cada etapa</div>
-        <div class="step-desc"><p>Aplicando \\(v_L = L\\frac{di_L}{dt}\\), como \\(v_L\\) é constante em cada etapa, a inclinação também é constante — logo, a corrente varia de forma linear (retas, não exponencial):</p></div>
-        <div class="math-block">\\[ \\text{Etapa 1 } (0 \\le t < DT):\\quad \\frac{di_L}{dt} = \\frac{V_g - V_o}{L} > 0\\quad (\\text{linear crescente}) \\]</div>
-        <div class="math-block">\\[ \\text{Etapa 2 } (DT \\le t < T):\\quad \\frac{di_L}{dt} = \\frac{-V_o}{L} < 0\\quad (\\text{linear decrescente}) \\]</div>
+        <div class="step-desc"><p>Partindo da equação do indutor \\(v_L = L\\dfrac{di_L}{dt}\\) e isolando a derivada, temos \\(\\dfrac{di_L}{dt} = \\dfrac{v_L}{L}\\). Como \\(v_L\\) é constante em cada etapa (item b), a inclinação também é constante — logo a corrente varia em <strong>linha reta</strong> (não exponencial):</p></div>
+        <div class="math-block">\\[ \\text{Etapa 1 } (0 \\le t < DT):\\quad \\frac{di_L}{dt} = \\frac{v_L}{L} = \\frac{V_g - V_o}{L} > 0\\quad (\\text{linear crescente}) \\]</div>
+        <div class="math-block">\\[ \\text{Etapa 2 } (DT \\le t < T):\\quad \\frac{di_L}{dt} = \\frac{v_L}{L} = \\frac{-V_o}{L} < 0\\quad (\\text{linear decrescente}) \\]</div>
       </div>
       <div class="step-box">
         <div class="step-title">Item e) Gráfico de iL(t) e dedução de ΔiL</div>
@@ -1958,36 +1958,52 @@ const EXERCICIOS_LISTA1_P2 = [
         <div class="step-title">Item b) Equações de vL pela Lei das Tensões de Kirchhoff (LTK)</div>
         <div class="math-block">\\[ \\text{Etapa 1 } (0 \\le t < DT):\\quad -V_g + v_L = 0 \\implies v_L = V_g > 0 \\]</div>
         <div class="math-block">\\[ \\text{Etapa 2 } (DT \\le t < T):\\quad -V_g + v_L + V_o = 0 \\implies v_L = V_g - V_o < 0 \\]</div>
-        <div class="step-desc"><p>No sentido horário, na Etapa 1 a chave \\(Q_1\\) liga o indutor direto à fonte (\\(-V_g + v_L = 0\\)); na Etapa 2 a malha passa pela fonte, pelo indutor e pela saída (\\(-V_g + v_L + V_o = 0\\)), e como \\(V_o > V_g\\), \\(v_L\\) fica negativo.</p></div>
+        <div class="study-memorize-box">
+          <div class="study-memorize-label">Como montar a LTK sem errar o sinal (Sentido Horário)</div>
+          <ol class="study-memorize-list">
+            <li><strong>Regra de ouro:</strong> percorra a malha no sentido horário (acompanhando a corrente); o sinal por onde você <strong>entra</strong> no componente é o sinal que vai na equação.</li>
+            <li><strong>Etapa 1:</strong> subindo por \\(V_g\\) você entra pelo <strong>−</strong> (\\(-V_g\\)), atravessando o indutor entra pelo <strong>+</strong> (\\(+v_L\\)) e desce pela chave \\(Q_1\\) fechada (\\(0\\text{ V}\\)) \\(\\Rightarrow -V_g + v_L = 0 \\Rightarrow v_L = V_g > 0\\).</li>
+            <li><strong>Etapa 2:</strong> subindo por \\(V_g\\) entra pelo <strong>−</strong> (\\(-V_g\\)), atravessando \\(L\\) entra pelo <strong>+</strong> (\\(+v_L\\)), passa por \\(D_1\\) ideal (\\(0\\text{ V}\\)) e descendo por \\(V_o\\) entra pelo <strong>+</strong> (\\(+V_o\\)) \\(\\Rightarrow -V_g + v_L + V_o = 0 \\Rightarrow v_L = V_g - V_o < 0\\) (pois \\(V_o > V_g\\)).</li>
+          </ol>
+        </div>
       </div>
       <div class="step-box">
         <div class="step-title">Item c) Gráfico de vL(t) indicando os níveis de tensão</div>
-        <div class="step-desc"><p>A tensão \\(v_L(t)\\) é uma onda retangular que permanece no nível positivo \\(+V_g\\) durante \\(0 \\le t < DT\\) e no nível negativo \\(V_g - V_o\\) durante \\(DT \\le t < T\\).</p></div>
+        <div class="step-desc"><p>A tensão \\(v_L(t)\\) é uma onda retangular que permanece no nível positivo \\(+V_g\\) durante \\(0 \\le t < DT\\) (Etapa 1) e no nível negativo \\(V_g - V_o\\) durante \\(DT \\le t < T\\) (Etapa 2).</p></div>
         ${SVGS_LISTA1_P2.boost_onda_vl}
       </div>
       <div class="step-box">
         <div class="step-title">Item d) Inclinação diL/dt em cada etapa</div>
-        <div class="step-desc"><p>Como \\(v_L\\) é constante em cada etapa, \\(i_L(t)\\) varia linearmente (retas):</p></div>
-        <div class="math-block">\\[ \\text{Etapa 1: } \\frac{di_L}{dt} = \\frac{V_g}{L} > 0\\;(\\text{linear crescente}) \\qquad \\text{Etapa 2: } \\frac{di_L}{dt} = \\frac{V_g - V_o}{L} < 0\\;(\\text{linear decrescente}) \\]</div>
+        <div class="step-desc"><p>Partindo da equação do indutor \\(v_L = L\\dfrac{di_L}{dt}\\) e isolando a derivada, temos \\(\\dfrac{di_L}{dt} = \\dfrac{v_L}{L}\\). Como \\(v_L\\) é constante em cada etapa (item b), a inclinação também é constante — logo a corrente varia em <strong>linha reta</strong> (não exponencial):</p></div>
+        <div class="math-block">\\[ \\text{Etapa 1 } (0 \\le t < DT):\\quad \\frac{di_L}{dt} = \\frac{v_L}{L} = \\frac{V_g}{L} > 0\\quad (\\text{linear crescente}) \\]</div>
+        <div class="math-block">\\[ \\text{Etapa 2 } (DT \\le t < T):\\quad \\frac{di_L}{dt} = \\frac{v_L}{L} = \\frac{V_g - V_o}{L} < 0\\quad (\\text{linear decrescente}) \\]</div>
       </div>
       <div class="step-box">
         <div class="step-title">Item e) Gráfico de iL(t) e dedução de ΔiL</div>
-        <div class="step-desc"><p>A corrente \\(i_L(t)\\) é triangular sempre positiva (MCC), subindo de \\(I_{L,\\text{mín}}\\) até \\(I_{L,\\text{máx}}\\) na Etapa 1 (\\(\\Delta t = DT\\)) e descendo na Etapa 2:</p></div>
+        <div class="step-desc"><p>Em MCC, \\(i_L(t)\\) tem formato triangular sempre positivo em torno de \\(I_L\\), subindo de \\(I_{L,\\text{mín}}\\) até \\(I_{L,\\text{máx}}\\) na Etapa 1 (\\(\\Delta t = DT\\)) e descendo de volta na Etapa 2:</p></div>
         ${SVGS_LISTA1_P2.boost_onda_il}
         <div class="step-desc">
-          <p><strong>Passo a passo da dedução de \\(\\Delta i_L\\):</strong> como \\(i_L(t)\\) sobe em linha reta na Etapa 1, podemos trocar \\(\\dfrac{di_L}{dt}\\) por \\(\\dfrac{\\Delta i_L}{\\Delta t}\\) na equação do indutor \\(v_L = L\\dfrac{di_L}{dt}\\). Usando \\(v_L = V_g\\) (do item b) e \\(\\Delta t = DT\\):</p>
+          <p><strong>Como chegamos na fórmula de \\(\\Delta i_L\\) passo a passo:</strong></p>
+          <p>1. Partimos da equação física do indutor: \\(v_L = L\\dfrac{di_L}{dt}\\).</p>
+          <p>2. Como \\(v_L\\) é constante na Etapa 1, o gráfico de \\(i_L(t)\\) é uma <strong>reta</strong>. Em uma reta, a derivada \\(\\dfrac{di_L}{dt}\\) é igual à variação total dividida pelo tempo total: \\(\\dfrac{\\Delta i_L}{\\Delta t}\\).</p>
+          <p>3. Substituímos os valores da Etapa 1: a tensão é \\(v_L = V_g\\) (do item b), a variação da corrente é \\(\\Delta i_L = I_{L,\\text{máx}} - I_{L,\\text{mín}}\\), e o tempo de duração da subida é \\(\\Delta t = DT - 0 = DT\\):</p>
         </div>
-        <div class="math-block">\\[ v_L = L\\frac{\\Delta i_L}{\\Delta t} \\implies V_g = L\\frac{\\Delta i_L}{DT} \\implies \\Delta i_L = \\frac{V_g \\cdot DT}{L} \\]</div>
+        <div class="math-block">\\[ v_L = L\\frac{\\Delta i_L}{\\Delta t} \\implies V_g = L\\frac{\\Delta i_L}{DT} \\]</div>
+        <div class="step-desc"><p>4. Isolando \\(\\Delta i_L\\) passo a passo (primeiro multiplica os dois lados por \\(DT\\), depois divide os dois lados por \\(L\\)):</p></div>
+        <div class="math-block">\\[ V_g \\cdot DT = L\\cdot \\Delta i_L \\implies \\Delta i_L = \\frac{V_g \\cdot DT}{L} \\]</div>
       </div>
       <div class="step-box">
         <div class="step-title">Item f) Valor médio de iL pela corrente no diodo e relação com Ig</div>
         <div class="step-desc">
           <p><strong>Passo a passo de como chegamos em \\(I_L\\):</strong></p>
-          <p>1. <strong>LKC no nó de saída:</strong> quem chega no nó de saída é a corrente do diodo (\\(i_{D1} = i_C + i_o\\)). Tirando a média no período e sabendo que em regime permanente \\(\\langle i_C \\rangle = 0\\), concluímos que a corrente média do diodo é igual à corrente da carga: \\(I_{D1} = I_o\\).</p>
-          <p>2. <strong>Média da corrente no diodo:</strong> o diodo conduz \\(i_L\\) somente durante a Etapa 2, que dura \\((1 - D)T\\). Logo, a média de \\(i_{D1}\\) no período \\(T\\) é a fração \\((1 - D)\\) da corrente média \\(I_L\\):</p>
+          <p>1. <strong>Lei das Correntes de Kirchhoff (LKC) no nó de saída:</strong> quem chega no nó de saída é a corrente do diodo \\(i_{D1}(t)\\), que se divide entre o capacitor e a carga:</p>
         </div>
-        <div class="math-block">\\[ I_{D1} = I_L (1 - D) = I_o \\implies I_L = \\frac{I_o}{1 - D} \\]</div>
-        <div class="step-desc"><p>3. <strong>Relação com \\(I_g\\):</strong> no Boost, o indutor está ligado diretamente em série com a fonte \\(V_g\\), então a corrente da fonte é a própria corrente do indutor (\\(I_L = I_g\\)). Pela conservação de potência ideal (\\(P_g = P_o \\Rightarrow V_g I_g = P_o\\)), também temos \\(I_L = I_g = P_o/V_g\\).</p></div>
+        <div class="math-block">\\[ i_{D1}(t) = i_C(t) + i_o(t) \\]</div>
+        <div class="step-desc"><p>2. Aplicamos o <strong>valor médio em um período \\(T\\)</strong>. Pela regra do capacitor em regime permanente (balanço de carga), \\(\\langle i_C(t) \\rangle = 0\\) — logo a corrente média no diodo iguala a corrente da carga:</p></div>
+        <div class="math-block">\\[ \\langle i_{D1} \\rangle = \\langle i_C \\rangle + \\langle i_o \\rangle \\implies I_{D1} = 0 + I_o = I_o \\]</div>
+        <div class="step-desc"><p>3. <strong>Relacionando \\(I_{D1}\\) com \\(I_L\\):</strong> o diodo conduz \\(i_L\\) somente durante a Etapa 2, que dura a fração \\((1 - D)\\) do período. Logo \\(I_{D1} = I_L(1 - D)\\). Substituindo \\(I_{D1} = I_o\\) e isolando \\(I_L\\):</p></div>
+        <div class="math-block">\\[ I_L (1 - D) = I_o \\implies I_L = \\frac{I_o}{1 - D} \\]</div>
+        <div class="step-desc"><p>4. <strong>Relação com \\(I_g\\):</strong> no Boost, o indutor está em série direta com a fonte \\(V_g\\), logo \\(I_L = I_g\\). Pela conservação de potência ideal (\\(P_g = P_o \\Rightarrow V_g I_g = P_o\\)), também temos \\(I_L = I_g = \\dfrac{P_o}{V_g}\\).</p></div>
       </div>
       <div class="step-box">
         <div class="step-title">Item g) Ganho estático M = Vo/Vg pelo balanço volt-segundo</div>
@@ -2232,36 +2248,51 @@ const EXERCICIOS_LISTA1_P2 = [
         <div class="step-title">Item b) Equações de vL pela Lei das Tensões de Kirchhoff (LTK)</div>
         <div class="math-block">\\[ \\text{Etapa 1 } (0 \\le t < DT):\\quad -V_g + v_L = 0 \\implies v_L = V_g > 0 \\]</div>
         <div class="math-block">\\[ \\text{Etapa 2 } (DT \\le t < T):\\quad v_L - V_o = 0 \\implies v_L = V_o = -|V_o| < 0 \\]</div>
-        <div class="step-desc"><p>Na Etapa 1 a fonte aplica \\(V_g\\) diretamente no indutor; na Etapa 2 o indutor descarrega pelo diodo na saída com polaridade invertida, ficando submetido a \\(-|V_o|\\).</p></div>
+        <div class="study-memorize-box">
+          <div class="study-memorize-label">Como montar a LTK sem errar o sinal (Acompanhando a Corrente)</div>
+          <ol class="study-memorize-list">
+            <li><strong>Regra de ouro:</strong> percorra a malha acompanhando a corrente \\(i_L\\); o sinal por onde você <strong>entra</strong> no componente é o sinal que vai na equação.</li>
+            <li><strong>Etapa 1 (sentido horário):</strong> subindo por \\(V_g\\) você entra pelo <strong>−</strong> (\\(-V_g\\)), passa por \\(Q_1\\) fechada (\\(0\\text{ V}\\)) e descendo por \\(L\\) entra pelo <strong>+</strong> (\\(+v_L\\)) \\(\\Rightarrow -V_g + v_L = 0 \\Rightarrow v_L = V_g > 0\\).</li>
+            <li><strong>Etapa 2 (sentido anti-horário):</strong> descendo por \\(L\\) entra pelo <strong>+</strong> (\\(+v_L\\)), segue pela base e sobe pela saída entrando pelo terminal <strong>+</strong> inferior da carga (\\(+|V_o|\\)) e volta por \\(D_1\\) (\\(0\\text{ V}\\)) \\(\\Rightarrow v_L + |V_o| = 0 \\Rightarrow v_L = -|V_o| = V_o < 0\\).</li>
+          </ol>
+        </div>
       </div>
       <div class="step-box">
         <div class="step-title">Item c) Gráfico de vL(t) indicando os níveis de tensão</div>
-        <div class="step-desc"><p>A tensão \\(v_L(t)\\) é retangular, alternando entre \\(+V_g\\) durante \\(0 \\le t < DT\\) e \\(-|V_o|\\) durante \\(DT \\le t < T\\).</p></div>
+        <div class="step-desc"><p>A tensão \\(v_L(t)\\) é retangular, alternando entre \\(+V_g\\) durante \\(0 \\le t < DT\\) (Etapa 1) e \\(-|V_o|\\) durante \\(DT \\le t < T\\) (Etapa 2).</p></div>
         ${SVGS_LISTA1_P2.buckboost_onda_vl}
       </div>
       <div class="step-box">
         <div class="step-title">Item d) Inclinação diL/dt em cada etapa</div>
-        <div class="step-desc"><p>Como \\(v_L\\) é constante em cada etapa, \\(i_L(t)\\) varia em linha reta:</p></div>
-        <div class="math-block">\\[ \\text{Etapa 1: } \\frac{di_L}{dt} = \\frac{V_g}{L} > 0\\;(\\text{linear crescente}) \\qquad \\text{Etapa 2: } \\frac{di_L}{dt} = -\\frac{|V_o|}{L} < 0\\;(\\text{linear decrescente}) \\]</div>
+        <div class="step-desc"><p>Partindo da equação do indutor \\(v_L = L\\dfrac{di_L}{dt}\\) e isolando a derivada, temos \\(\\dfrac{di_L}{dt} = \\dfrac{v_L}{L}\\). Como \\(v_L\\) é constante em cada etapa (item b), a inclinação também é constante — logo a corrente varia em <strong>linha reta</strong> (não exponencial):</p></div>
+        <div class="math-block">\\[ \\text{Etapa 1 } (0 \\le t < DT):\\quad \\frac{di_L}{dt} = \\frac{v_L}{L} = \\frac{V_g}{L} > 0\\quad (\\text{linear crescente}) \\]</div>
+        <div class="math-block">\\[ \\text{Etapa 2 } (DT \\le t < T):\\quad \\frac{di_L}{dt} = \\frac{v_L}{L} = -\\frac{|V_o|}{L} < 0\\quad (\\text{linear decrescente}) \\]</div>
       </div>
       <div class="step-box">
         <div class="step-title">Item e) Gráfico de iL(t) e dedução de ΔiL</div>
-        <div class="step-desc"><p>Em MCC, \\(i_L(t)\\) é triangular sempre positiva, crescendo de \\(I_{L,\\text{mín}}\\) até \\(I_{L,\\text{máx}}\\) na Etapa 1 (\\(\\Delta t = DT\\)):</p></div>
+        <div class="step-desc"><p>Em MCC, \\(i_L(t)\\) tem formato triangular sempre positivo em torno de \\(I_L\\), subindo de \\(I_{L,\\text{mín}}\\) até \\(I_{L,\\text{máx}}\\) na Etapa 1 (\\(\\Delta t = DT\\)) e descendo de volta na Etapa 2:</p></div>
         ${SVGS_LISTA1_P2.buckboost_onda_il}
         <div class="step-desc">
-          <p><strong>Passo a passo da dedução de \\(\\Delta i_L\\):</strong> como a corrente sobe em linha reta na Etapa 1, trocamos \\(\\dfrac{di_L}{dt}\\) por \\(\\dfrac{\\Delta i_L}{\\Delta t}\\) em \\(v_L = L\\dfrac{di_L}{dt}\\), substituindo \\(v_L = V_g\\) e \\(\\Delta t = DT\\):</p>
+          <p><strong>Como chegamos na fórmula de \\(\\Delta i_L\\) passo a passo:</strong></p>
+          <p>1. Partimos da equação física do indutor: \\(v_L = L\\dfrac{di_L}{dt}\\).</p>
+          <p>2. Como \\(v_L\\) é constante na Etapa 1, o gráfico de \\(i_L(t)\\) é uma <strong>reta</strong>. Em uma reta, a derivada \\(\\dfrac{di_L}{dt}\\) é igual à variação total dividida pelo tempo total: \\(\\dfrac{\\Delta i_L}{\\Delta t}\\).</p>
+          <p>3. Substituímos os valores da Etapa 1: a tensão é \\(v_L = V_g\\) (do item b), a variação da corrente é \\(\\Delta i_L = I_{L,\\text{máx}} - I_{L,\\text{mín}}\\), e o tempo de duração da subida é \\(\\Delta t = DT - 0 = DT\\):</p>
         </div>
-        <div class="math-block">\\[ v_L = L\\frac{\\Delta i_L}{\\Delta t} \\implies V_g = L\\frac{\\Delta i_L}{DT} \\implies \\Delta i_L = \\frac{V_g \\cdot DT}{L} \\]</div>
+        <div class="math-block">\\[ v_L = L\\frac{\\Delta i_L}{\\Delta t} \\implies V_g = L\\frac{\\Delta i_L}{DT} \\]</div>
+        <div class="step-desc"><p>4. Isolando \\(\\Delta i_L\\) passo a passo (primeiro multiplica os dois lados por \\(DT\\), depois divide os dois lados por \\(L\\)):</p></div>
+        <div class="math-block">\\[ V_g \\cdot DT = L\\cdot \\Delta i_L \\implies \\Delta i_L = \\frac{V_g \\cdot DT}{L} \\]</div>
       </div>
       <div class="step-box">
         <div class="step-title">Item f) Valor médio de iL e demonstração de IL = Ig + Io</div>
         <div class="step-desc">
           <p><strong>Passo a passo de como chegamos em \\(I_L = I_g + I_o\\):</strong></p>
-          <p>1. <strong>LKC no nó de saída:</strong> \\(i_{D1} = i_C + i_o\\). Como em regime permanente \\(\\langle i_C \\rangle = 0\\), a corrente média do diodo é \\(I_{D1} = I_o\\). Como \\(D_1\\) conduz \\(i_L\\) só durante \\((1 - D)T\\):</p>
+          <p>1. <strong>Lei das Correntes de Kirchhoff (LKC) no nó de saída:</strong> quem chega ao conjunto \\(C \\parallel R_o\\) é a corrente do diodo \\(i_{D1}(t)\\), que se divide entre o capacitor e a carga:</p>
         </div>
+        <div class="math-block">\\[ i_{D1}(t) = i_C(t) + i_o(t) \\]</div>
+        <div class="step-desc"><p>2. Aplicamos o <strong>valor médio em um período \\(T\\)</strong>. Pela regra do capacitor em regime permanente (balanço de carga), \\(\\langle i_C(t) \\rangle = 0\\) — logo \\(I_{D1} = I_o\\). Como \\(D_1\\) conduz \\(i_L\\) só durante a fração \\((1 - D)\\) do período:</p></div>
         <div class="math-block">\\[ I_o = I_{D1} = I_L(1 - D) \\implies I_L = \\frac{I_o}{1 - D} \\]</div>
-        <div class="step-desc"><p>2. <strong>Corrente média na entrada:</strong> a fonte só fornece corrente quando \\(Q_1\\) está fechada (durante \\(DT\\)), então \\(I_g = I_{Q1} = I_L \\cdot D\\).</p>
-        <p>3. <strong>Somando \\(I_g + I_o\\):</strong></p></div>
+        <div class="step-desc"><p>3. <strong>Corrente média na entrada:</strong> a fonte só entrega corrente quando \\(Q_1\\) está fechada (fração \\(D\\) do período), logo \\(I_g = I_{Q1} = I_L \\cdot D\\).</p>
+        <p>4. <strong>Somando \\(I_g + I_o\\) e colocando \\(I_L\\) em evidência:</strong></p></div>
         <div class="math-block">\\[ I_g + I_o = I_L \\cdot D + I_L(1 - D) = I_L(D + 1 - D) = I_L \\implies I_L = I_g + I_o = \\frac{P_o}{V_g} + \\frac{P_o}{|V_o|} \\]</div>
       </div>
       <div class="step-box">
