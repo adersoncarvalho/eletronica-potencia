@@ -1852,14 +1852,33 @@ const EXERCICIOS_LISTA1_P2 = [
       </div>
       <div class="step-box">
         <div class="step-title">Item c) Dimensionamento da Indutância L</div>
-        <div class="step-desc">No Buck em MCC, \\(I_L = I_o = 2{,}0833\\text{ A}\\). Calculando \\(\\Delta i_L = 20\\%\\) de \\(I_L\\):</div>
+        <div class="step-desc"><p><strong>1. Ondulação de corrente permitida:</strong> no Buck em MCC, \\(I_L = I_o = 2{,}0833\\text{ A}\\). Calculando \\(\\Delta i_L = 20\\%\\) de \\(I_L\\):</p></div>
         <div class="math-block">\\[ \\Delta i_L = 0{,}20 \\cdot I_L = 0{,}20 \\cdot 2{,}0833 = 0{,}4167\\text{ A} \\]</div>
-        <div class="math-block">\\[ L = \\frac{(V_g - V_o)\\cdot D}{f_s \\cdot \\Delta i_L} = \\frac{(30 - 12)\\cdot 0{,}40}{60\\,000 \\cdot 0{,}4167} = \\frac{7{,}2}{25\\,000} = 288{,}0\\,\\mu\\text{H} \\]</div>
+        <div class="step-desc">
+          <p><strong>2. Como chegamos na equação de \\(L\\) (destrinchando passo a passo):</strong></p>
+          <p>• Partimos da equação física do indutor: \\(v_L = L\\dfrac{di_L}{dt}\\). Como na Etapa 1 a corrente sobe em linha reta, trocamos \\(\\dfrac{di_L}{dt}\\) por \\(\\dfrac{\\Delta i_L}{\\Delta t}\\).</p>
+          <p>• Na Etapa 1 do Buck, a tensão no indutor é \\(v_L = V_g - V_o\\) e a duração é \\(\\Delta t = DT\\). Substituindo:</p>
+        </div>
+        <div class="math-block">\\[ V_g - V_o = L\\frac{\\Delta i_L}{DT} \\]</div>
+        <div class="step-desc"><p>• Isolando \\(L\\) (multiplica os dois lados por \\(DT\\) e divide os dois lados por \\(\\Delta i_L\\)):</p></div>
+        <div class="math-block">\\[ (V_g - V_o)\\cdot DT = L \\cdot \\Delta i_L \\implies L = \\frac{(V_g - V_o)\\cdot DT}{\\Delta i_L} \\]</div>
+        <div class="step-desc"><p>• Como o período é o inverso da frequência de comutação (\\(T = \\dfrac{1}{f_s}\\)), substituímos \\(T\\) por \\(\\dfrac{1}{f_s}\\):</p></div>
+        <div class="math-block">\\[ L = \\frac{(V_g - V_o)\\cdot D \\cdot \\frac{1}{f_s}}{\\Delta i_L} = \\frac{(V_g - V_o)\\cdot D}{f_s \\cdot \\Delta i_L} \\]</div>
+        <div class="step-desc"><p><strong>3. Substituindo os valores numéricos</strong> (\\(f_s = 60\\text{ kHz} = 60\\,000\\text{ Hz}\\)):</p></div>
+        <div class="math-block">\\[ L = \\frac{(30 - 12)\\cdot 0{,}40}{60\\,000 \\cdot 0{,}4167} = \\frac{18 \\cdot 0{,}40}{25\\,000} = \\frac{7{,}2}{25\\,000} = 0{,}000288\\text{ H} = 288{,}0 \\times 10^{-6}\\text{ H} = 288{,}0\\,\\mu\\text{H} \\]</div>
       </div>
       <div class="step-box">
         <div class="step-title">Item d) Dimensionamento da Capacitância C</div>
-        <div class="step-desc">Ondulação de tensão permitida (\\(1\\%\\) de \\(V_o\\)): \\(\\Delta V_o = 0{,}01 \\cdot 12 = 0{,}12\\text{ V}\\).</div>
-        <div class="math-block">\\[ C = \\frac{\\Delta i_L}{8 \\cdot f_s \\cdot \\Delta V_o} = \\frac{0{,}4167}{8 \\cdot 60\\,000 \\cdot 0{,}12} = \\frac{0{,}4167}{57\\,600} = 7{,}23\\,\\mu\\text{F} \\]</div>
+        <div class="step-desc"><p><strong>1. Ondulação de tensão permitida:</strong> \\(\\Delta V_o = 1\\%\\) de \\(V_o\\):</p></div>
+        <div class="math-block">\\[ \\Delta V_o = 0{,}01 \\cdot 12 = 0{,}12\\text{ V} \\]</div>
+        <div class="step-desc">
+          <p><strong>2. Como chegamos na equação de \\(C\\) no Buck:</strong></p>
+          <p>• Pela equação do capacitor, \\(\\Delta Q = C \\cdot \\Delta V_o \\implies C = \\dfrac{\\Delta Q}{\\Delta V_o}\\), onde \\(\\Delta Q\\) é a área do triângulo positivo de \\(i_C(t)\\).</p>
+          <p>• No Buck, esse triângulo tem base \\(\\frac{T}{2}\\) e altura \\(\\frac{\\Delta i_L}{2}\\), logo sua área é \\(\\Delta Q = \\frac{1}{2}\\cdot \\frac{T}{2}\\cdot \\frac{\\Delta i_L}{2} = \\frac{\\Delta i_L \\cdot T}{8} = \\frac{\\Delta i_L}{8 f_s}\\). Substituindo em \\(C = \\frac{\\Delta Q}{\\Delta V_o}\\):</p>
+        </div>
+        <div class="math-block">\\[ C = \\frac{\\Delta i_L}{8 \\cdot f_s \\cdot \\Delta V_o} \\]</div>
+        <div class="step-desc"><p><strong>3. Substituindo os valores numéricos:</strong></p></div>
+        <div class="math-block">\\[ C = \\frac{0{,}4167}{8 \\cdot 60\\,000 \\cdot 0{,}12} = \\frac{0{,}4167}{57\\,600} = 7{,}23 \\times 10^{-6}\\text{ F} = 7{,}23\\,\\mu\\text{F} \\]</div>
       </div>
     `
   },
@@ -2106,13 +2125,24 @@ const EXERCICIOS_LISTA1_P2 = [
       </div>
       <div class="step-box">
         <div class="step-title">Item c) Dimensionamento da Indutância L</div>
+        <div class="step-desc"><p><strong>1. Ondulação de corrente permitida (\\(20\\%\\) de \\(I_L\\)):</strong></p></div>
         <div class="math-block">\\[ \\Delta i_L = 0{,}20 \\cdot I_L = 0{,}20 \\cdot 2{,}50 = 0{,}50\\text{ A} \\]</div>
-        <div class="math-block">\\[ L = \\frac{V_g \\cdot D}{f_s \\cdot \\Delta i_L} = \\frac{12 \\cdot 0{,}60}{60\\,000 \\cdot 0{,}50} = \\frac{7{,}2}{30\\,000} = 240{,}0\\,\\mu\\text{H} \\]</div>
+        <div class="step-desc">
+          <p><strong>2. Como chegamos na equação de \\(L\\) (destrinchando passo a passo):</strong></p>
+          <p>• Da equação do indutor na Etapa 1 do Boost (\\(v_L = V_g\\), \\(\\Delta t = DT\\)): \\(v_L = L\\dfrac{\\Delta i_L}{\\Delta t} \\implies V_g = L\\dfrac{\\Delta i_L}{DT}\\).</p>
+          <p>• Isolando \\(L\\) e substituindo \\(T = \\dfrac{1}{f_s}\\):</p>
+        </div>
+        <div class="math-block">\\[ V_g \\cdot DT = L \\cdot \\Delta i_L \\implies L = \\frac{V_g \\cdot DT}{\\Delta i_L} = \\frac{V_g \\cdot D}{f_s \\cdot \\Delta i_L} \\]</div>
+        <div class="step-desc"><p><strong>3. Substituindo os valores numéricos</strong> (\\(f_s = 60\\,000\\text{ Hz}\\)):</p></div>
+        <div class="math-block">\\[ L = \\frac{12 \\cdot 0{,}60}{60\\,000 \\cdot 0{,}50} = \\frac{7{,}2}{30\\,000} = 0{,}000240\\text{ H} = 240{,}0 \\times 10^{-6}\\text{ H} = 240{,}0\\,\\mu\\text{H} \\]</div>
       </div>
       <div class="step-box">
         <div class="step-title">Item d) Dimensionamento da Capacitância C</div>
-        <div class="step-desc">Ondulação de tensão permitida: \\(\\Delta V_o = 0{,}01 \\cdot 30 = 0{,}30\\text{ V}\\).</div>
-        <div class="math-block">\\[ C = \\frac{I_o \\cdot D}{f_s \\cdot \\Delta V_o} = \\frac{1{,}00 \\cdot 0{,}60}{60\\,000 \\cdot 0{,}30} = \\frac{0{,}60}{18\\,000} = 33{,}33\\,\\mu\\text{F} \\]</div>
+        <div class="step-desc"><p><strong>1. Ondulação de tensão permitida:</strong> \\(\\Delta V_o = 0{,}01 \\cdot 30 = 0{,}30\\text{ V}\\).</p>
+        <p><strong>2. Como chegamos na equação de \\(C\\) no Boost:</strong> na Etapa 1 (duração \\(\\Delta t = DT = D/f_s\\)), o capacitor alimenta a carga sozinho com corrente constante \\(|i_C| = I_o\\). Pela equação do capacitor \\(|i_C| = C\\dfrac{\\Delta V_o}{\\Delta t}\\):</p></div>
+        <div class="math-block">\\[ I_o = C\\frac{\\Delta V_o}{DT} \\implies C = \\frac{I_o \\cdot DT}{\\Delta V_o} = \\frac{I_o \\cdot D}{f_s \\cdot \\Delta V_o} \\]</div>
+        <div class="step-desc"><p><strong>3. Substituindo os valores numéricos:</strong></p></div>
+        <div class="math-block">\\[ C = \\frac{1{,}00 \\cdot 0{,}60}{60\\,000 \\cdot 0{,}30} = \\frac{0{,}60}{18\\,000} = 33{,}33 \\times 10^{-6}\\text{ F} = 33{,}33\\,\\mu\\text{F} \\]</div>
       </div>
     `
   },
@@ -2361,13 +2391,23 @@ const EXERCICIOS_LISTA1_P2 = [
       </div>
       <div class="step-box">
         <div class="step-title">Item c) Dimensionamento da Indutância L</div>
+        <div class="step-desc"><p><strong>1. Ondulação de corrente permitida (\\(20\\%\\) de \\(I_L\\)):</strong></p></div>
         <div class="math-block">\\[ \\Delta i_L = 0{,}20 \\cdot I_L = 0{,}20 \\cdot 2{,}50 = 0{,}50\\text{ A} \\]</div>
-        <div class="math-block">\\[ L = \\frac{V_g \\cdot D}{f_s \\cdot \\Delta i_L} = \\frac{24 \\cdot 0{,}60}{60\\,000 \\cdot 0{,}50} = \\frac{14{,}4}{30\\,000} = 480{,}0\\,\\mu\\text{H} \\]</div>
+        <div class="step-desc">
+          <p><strong>2. Como chegamos na equação de \\(L\\) (destrinchando passo a passo):</strong></p>
+          <p>• Na Etapa 1 do Buck-Boost, \\(v_L = V_g\\) durante \\(\\Delta t = DT\\). Aplicando \\(v_L = L\\dfrac{\\Delta i_L}{\\Delta t}\\), isolando \\(L\\) e trocando \\(T = \\dfrac{1}{f_s}\\):</p>
+        </div>
+        <div class="math-block">\\[ V_g = L\\frac{\\Delta i_L}{DT} \\implies V_g \\cdot DT = L \\cdot \\Delta i_L \\implies L = \\frac{V_g \\cdot D}{f_s \\cdot \\Delta i_L} \\]</div>
+        <div class="step-desc"><p><strong>3. Substituindo os valores numéricos</strong> (\\(f_s = 60\\,000\\text{ Hz}\\)):</p></div>
+        <div class="math-block">\\[ L = \\frac{24 \\cdot 0{,}60}{60\\,000 \\cdot 0{,}50} = \\frac{14{,}4}{30\\,000} = 0{,}000480\\text{ H} = 480{,}0 \\times 10^{-6}\\text{ H} = 480{,}0\\,\\mu\\text{H} \\]</div>
       </div>
       <div class="step-box">
         <div class="step-title">Item d) Dimensionamento da Capacitância C</div>
-        <div class="step-desc">Ondulação de tensão permitida: \\(\\Delta V_o = 0{,}01 \\cdot 36 = 0{,}36\\text{ V}\\).</div>
-        <div class="math-block">\\[ C = \\frac{I_o \\cdot D}{f_s \\cdot \\Delta V_o} = \\frac{1{,}00 \\cdot 0{,}60}{60\\,000 \\cdot 0{,}36} = \\frac{0{,}60}{21\\,600} = 27{,}78\\,\\mu\\text{F} \\]</div>
+        <div class="step-desc"><p><strong>1. Ondulação de tensão permitida:</strong> \\(\\Delta V_o = 0{,}01 \\cdot 36 = 0{,}36\\text{ V}\\).</p>
+        <p><strong>2. Como chegamos na equação de \\(C\\) no Buck-Boost:</strong> na Etapa 1 (\\(\\Delta t = DT = D/f_s\\)), o capacitor sustenta a carga sozinho com corrente constante \\(|i_C| = I_o\\). Da equação \\(|i_C| = C\\dfrac{\\Delta V_o}{\\Delta t}\\):</p></div>
+        <div class="math-block">\\[ I_o = C\\frac{\\Delta V_o}{DT} \\implies C = \\frac{I_o \\cdot DT}{\\Delta V_o} = \\frac{I_o \\cdot D}{f_s \\cdot \\Delta V_o} \\]</div>
+        <div class="step-desc"><p><strong>3. Substituindo os valores numéricos:</strong></p></div>
+        <div class="math-block">\\[ C = \\frac{1{,}00 \\cdot 0{,}60}{60\\,000 \\cdot 0{,}36} = \\frac{0{,}60}{21\\,600} = 27{,}78 \\times 10^{-6}\\text{ F} = 27{,}78\\,\\mu\\text{F} \\]</div>
       </div>
     `
   }
