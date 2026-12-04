@@ -1988,15 +1988,17 @@ const EXERCICIOS_LISTA1_P2 = [
       <div class="step-box">
         <div class="step-title">Item g) Ganho estático M = Vo/Vg pelo balanço volt-segundo</div>
         <div class="step-desc">
-          <p><strong>De onde saiu essa equação?</strong> Do <strong>Balanço Volt-Segundo</strong>: em regime permanente, a tensão média no indutor durante um período \\(T\\) precisa ser zero (\\(\\langle v_L \\rangle = 0\\)), ou seja, a área positiva do gráfico de \\(v_L(t)\\) (Etapa 1) cancela a área negativa (Etapa 2).</p>
-          <p>1. Montando a média das duas etapas no período \\(T\\) e cancelando \\(T\\):</p>
+          <p><strong>De onde saiu essa equação?</strong> Do <strong>Balanço Volt-Segundo</strong>: em regime permanente, a corrente \\(i_L\\) sobe na Etapa 1 e desce exatamente o mesmo tanto na Etapa 2, logo a <strong>tensão média no indutor em um período \\(T\\) precisa ser zero</strong> (\\(\\langle v_L \\rangle = 0\\)).</p>
+          <p>1. <strong>Montando a média pelas áreas do gráfico do item c):</strong> na Etapa 1 (de \\(0\\) a \\(DT\\)), altura \\(= V_g\\) e largura \\(= DT\\); na Etapa 2 (de \\(DT\\) a \\(T\\)), altura \\(= V_g - V_o\\) e largura \\(= T - DT = (1 - D)T\\). Somando as duas áreas e dividindo pelo período \\(T\\):</p>
         </div>
-        <div class="math-block">\\[ \\frac{1}{T}\\Big[ V_g \\cdot DT + (V_g - V_o)\\cdot (1 - D)T \\Big] = 0 \\implies V_g D + (V_g - V_o)(1 - D) = 0 \\]</div>
-        <div class="step-desc"><p>2. <strong>Distributiva no segundo termo:</strong> separamos \\(V_g(1 - D) = V_g - V_g D\\) e mantemos \\(-V_o(1 - D)\\):</p></div>
+        <div class="math-block">\\[ \\langle v_L \\rangle = \\frac{1}{T}\\Big[ \\underbrace{V_g \\cdot DT}_{\\text{área positiva (Etapa 1)}} + \\underbrace{(V_g - V_o)\\cdot (1 - D)T}_{\\text{área negativa (Etapa 2)}} \\Big] = 0 \\]</div>
+        <div class="step-desc"><p>2. <strong>Como o \\(T\\) some?</strong> Colocamos \\(T\\) em evidência para fora dos colchetes e cortamos com o \\(1/T\\) (\\(T/T = 1\\)):</p></div>
+        <div class="math-block">\\[ \\frac{T}{T}\\Big[ V_g D + (V_g - V_o)(1 - D) \\Big] = 0 \\implies V_g D + (V_g - V_o)(1 - D) = 0 \\]</div>
+        <div class="step-desc"><p>3. <strong>Distributiva no segundo termo:</strong> separamos \\(V_g(1 - D) = V_g - V_g D\\) e mantemos \\(-V_o(1 - D)\\):</p></div>
         <div class="math-block">\\[ V_g D + V_g - V_g D - V_o(1 - D) = 0 \\]</div>
-        <div class="step-desc"><p>3. <strong>Cancelando termos opostos:</strong> \\(+V_g D\\) e \\(-V_g D\\) se anulam:</p></div>
+        <div class="step-desc"><p>4. <strong>Cancelando termos opostos:</strong> \\(+V_g D\\) e \\(-V_g D\\) se anulam:</p></div>
         <div class="math-block">\\[ V_g - V_o(1 - D) = 0 \\]</div>
-        <div class="step-desc"><p>4. <strong>Isolando \\(M = V_o / V_g\\):</strong> passa \\(-V_o(1 - D)\\) para o outro lado somando, depois divide os dois lados por \\(V_g\\) e por \\((1 - D)\\):</p></div>
+        <div class="step-desc"><p>5. <strong>Isolando \\(M = V_o / V_g\\):</strong> passa \\(-V_o(1 - D)\\) para o outro lado somando, depois divide os dois lados por \\(V_g\\) e por \\((1 - D)\\):</p></div>
         <div class="math-block">\\[ V_g = V_o(1 - D) \\implies M = \\frac{V_o}{V_g} = \\frac{1}{1 - D} \\]</div>
       </div>
       <div class="step-box">
@@ -2253,13 +2255,15 @@ const EXERCICIOS_LISTA1_P2 = [
       <div class="step-box">
         <div class="step-title">Item g) Ganho estático M = Vo/Vg pelo balanço volt-segundo</div>
         <div class="step-desc">
-          <p><strong>De onde saiu essa equação?</strong> Do <strong>Balanço Volt-Segundo</strong>: em regime permanente, a tensão média no indutor em um período completo \\(T\\) é zero (\\(\\langle v_L \\rangle = 0\\)), ou seja, a área positiva do gráfico de \\(v_L(t)\\) na Etapa 1 anula a área negativa na Etapa 2.</p>
-          <p>1. Montando a média no período \\(T\\) (usando \\(v_L = V_g\\) em \\(DT\\) e \\(v_L = V_o\\) em \\((1-D)T\\)) e cancelando \\(T\\):</p>
+          <p><strong>De onde saiu essa equação?</strong> Do <strong>Balanço Volt-Segundo</strong>: em regime permanente, a corrente \\(i_L\\) sobe na Etapa 1 e desce o mesmo tanto na Etapa 2, logo a <strong>tensão média no indutor em um período completo \\(T\\) é zero</strong> (\\(\\langle v_L \\rangle = 0\\)).</p>
+          <p>1. <strong>Montando a média pelas áreas do gráfico do item c):</strong> na Etapa 1 (\\(0\\) a \\(DT\\)), altura \\(= V_g\\) e largura \\(= DT\\); na Etapa 2 (\\(DT\\) a \\(T\\)), altura \\(= V_o\\) e largura \\(= T - DT = (1 - D)T\\). Somando as duas áreas e dividindo por \\(T\\):</p>
         </div>
-        <div class="math-block">\\[ \\frac{1}{T}\\Big[ V_g \\cdot DT + V_o \\cdot (1 - D)T \\Big] = 0 \\implies V_g D + V_o(1 - D) = 0 \\]</div>
-        <div class="step-desc"><p>2. <strong>Passando \\(V_g D\\) para o outro lado</strong> com sinal negativo:</p></div>
+        <div class="math-block">\\[ \\langle v_L \\rangle = \\frac{1}{T}\\Big[ \\underbrace{V_g \\cdot DT}_{\\text{área positiva (Etapa 1)}} + \\underbrace{V_o \\cdot (1 - D)T}_{\\text{área negativa (Etapa 2)}} \\Big] = 0 \\]</div>
+        <div class="step-desc"><p>2. <strong>Como o \\(T\\) some?</strong> Colocamos \\(T\\) em evidência para fora dos colchetes e cortamos com o \\(1/T\\) (\\(T/T = 1\\)):</p></div>
+        <div class="math-block">\\[ \\frac{T}{T}\\Big[ V_g D + V_o(1 - D) \\Big] = 0 \\implies V_g D + V_o(1 - D) = 0 \\]</div>
+        <div class="step-desc"><p>3. <strong>Passando \\(V_g D\\) para o outro lado</strong> com sinal negativo:</p></div>
         <div class="math-block">\\[ V_o(1 - D) = -V_g D \\]</div>
-        <div class="step-desc"><p>3. <strong>Isolando \\(M = V_o / V_g\\):</strong> divide os dois lados por \\(V_g\\) e por \\((1 - D)\\):</p></div>
+        <div class="step-desc"><p>4. <strong>Isolando \\(M = V_o / V_g\\):</strong> divide os dois lados por \\(V_g\\) e por \\((1 - D)\\):</p></div>
         <div class="math-block">\\[ M = \\frac{V_o}{V_g} = -\\frac{D}{1 - D} \\]</div>
       </div>
       <div class="step-box">
