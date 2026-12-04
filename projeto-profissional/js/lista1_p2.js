@@ -1998,8 +1998,12 @@ const EXERCICIOS_LISTA1_P2 = [
         <div class="math-block">\\[ V_g D + V_g - V_g D - V_o(1 - D) = 0 \\]</div>
         <div class="step-desc"><p>4. <strong>Cancelando termos opostos:</strong> \\(+V_g D\\) e \\(-V_g D\\) se anulam:</p></div>
         <div class="math-block">\\[ V_g - V_o(1 - D) = 0 \\]</div>
-        <div class="step-desc"><p>5. <strong>Isolando \\(M = V_o / V_g\\):</strong> passa \\(-V_o(1 - D)\\) para o outro lado somando, depois divide os dois lados por \\(V_g\\) e por \\((1 - D)\\):</p></div>
-        <div class="math-block">\\[ V_g = V_o(1 - D) \\implies M = \\frac{V_o}{V_g} = \\frac{1}{1 - D} \\]</div>
+        <div class="step-desc"><p>5. <strong>Passando \\(-V_o(1 - D)\\) para o outro lado</strong> com sinal positivo:</p></div>
+        <div class="math-block">\\[ V_g = V_o(1 - D) \\]</div>
+        <div class="step-desc"><p>6. <strong>Isolando \\(M = V_o / V_g\\) passo a passo:</strong> primeiro dividimos os dois lados por \\(V_g\\) (note que \\(\\frac{V_g}{V_g} = 1\\)):</p></div>
+        <div class="math-block">\\[ \\frac{V_g}{V_g} = \\frac{V_o}{V_g}(1 - D) \\implies 1 = \\frac{V_o}{V_g}(1 - D) \\]</div>
+        <div class="step-desc"><p>7. Agora passamos \\((1 - D)\\) dividindo para o outro lado:</p></div>
+        <div class="math-block">\\[ \\frac{1}{1 - D} = \\frac{V_o}{V_g} \\implies M = \\frac{V_o}{V_g} = \\frac{1}{1 - D} \\]</div>
       </div>
       <div class="step-box">
         <div class="step-title">Item h) Por que é elevador e comportamento quando D → 1</div>
@@ -2263,7 +2267,9 @@ const EXERCICIOS_LISTA1_P2 = [
         <div class="math-block">\\[ \\frac{T}{T}\\Big[ V_g D + V_o(1 - D) \\Big] = 0 \\implies V_g D + V_o(1 - D) = 0 \\]</div>
         <div class="step-desc"><p>3. <strong>Passando \\(V_g D\\) para o outro lado</strong> com sinal negativo:</p></div>
         <div class="math-block">\\[ V_o(1 - D) = -V_g D \\]</div>
-        <div class="step-desc"><p>4. <strong>Isolando \\(M = V_o / V_g\\):</strong> divide os dois lados por \\(V_g\\) e por \\((1 - D)\\):</p></div>
+        <div class="step-desc"><p>4. <strong>Isolando \\(M = V_o / V_g\\) passo a passo:</strong> primeiro dividimos os dois lados por \\(V_g\\):</p></div>
+        <div class="math-block">\\[ \\frac{V_o}{V_g}(1 - D) = -\\frac{V_g D}{V_g} \\implies \\frac{V_o}{V_g}(1 - D) = -D \\]</div>
+        <div class="step-desc"><p>5. Agora passamos \\((1 - D)\\) dividindo para o outro lado:</p></div>
         <div class="math-block">\\[ M = \\frac{V_o}{V_g} = -\\frac{D}{1 - D} \\]</div>
       </div>
       <div class="step-box">
