@@ -76,13 +76,32 @@ export const SVGS_LISTA1_P2 = {
           <path d="M48,75 L48,40 L225,40" fill="none" stroke="#10b981" stroke-width="3.2" class="fb-flow"/>
           <path d="M305,40 L420,40 L420,66" fill="none" stroke="#10b981" stroke-width="3.2" class="fb-flow"/>
           <path d="M420,118 L420,152 L48,152 L48,115" fill="none" stroke="#10b981" stroke-width="3.2" class="fb-flow"/>
-          <text x="86" y="30" fill="#10b981" font-size="10" font-weight="bold" text-anchor="middle">iQ1 = iL &rarr;</text>
         </g>
 
         <!-- Fluxo animado Q1 ABERTA (toff): L -> C||Ro -> D1 (roda livre) -> L -->
         <g class="fb-off-only">
           <path d="M305,40 L420,40 L420,66" fill="none" stroke="#f59e0b" stroke-width="3.2" class="fb-flow"/>
           <path d="M420,118 L420,152 L190,152 L190,40 L225,40" fill="none" stroke="#f59e0b" stroke-width="3.2" class="fb-flow"/>
+        </g>
+
+        <!-- Sentidos fixos de referência das correntes (sempre visíveis): iQ1, iD1, iL, iC, Io -->
+        <g>
+          <!-- iQ1 -->
+          <polygon points="88,35 98,40 88,45" fill="#f0883e"/>
+          <text x="82" y="29" fill="#f0883e" font-size="10" font-weight="bold" text-anchor="middle">iQ1</text>
+          <!-- iD1 (subindo pelo diodo) -->
+          <line x1="176" y1="136" x2="176" y2="116" stroke="#e3b341" stroke-width="1.8"/>
+          <polygon points="172,120 176,112 180,120" fill="#e3b341"/>
+          <text x="169" y="130" fill="#e3b341" font-size="10" font-weight="bold" text-anchor="end">iD1</text>
+          <!-- iL (direita no indutor) -->
+          <polygon points="316,35 326,40 316,45" fill="#58a6ff"/>
+          <!-- iC (descendo no capacitor) -->
+          <line x1="357" y1="51" x2="357" y2="71" stroke="#a371f7" stroke-width="1.8"/>
+          <polygon points="353,67 357,75 361,67" fill="#a371f7"/>
+          <text x="364" y="66" fill="#a371f7" font-size="10" font-weight="bold">iC</text>
+          <!-- Io (indo para a carga Ro) -->
+          <polygon points="384,35 394,40 384,45" fill="#2ea043"/>
+          <text x="386" y="29" fill="#2ea043" font-size="10" font-weight="bold" text-anchor="middle">Io</text>
         </g>
 
         <!-- Chave Q1 clicável -->
@@ -817,7 +836,7 @@ export const SVGS_LISTA1_P2 = {
           <path d="M175,40 L205,40 L205,152 L48,152 L48,115" fill="none" stroke="#10b981" stroke-width="3.2" class="fb-flow"/>
           <path d="M345,84 L345,40 L420,40 L420,66" fill="none" stroke="#38bdf8" stroke-width="3" class="fb-flow"/>
           <path d="M420,118 L420,152 L345,152 L345,100" fill="none" stroke="#38bdf8" stroke-width="3" class="fb-flow"/>
-          <text x="383" y="30" fill="#38bdf8" font-size="9.5" font-weight="bold" text-anchor="middle">C &rarr; Ro</text>
+          <text x="383" y="22" fill="#38bdf8" font-size="9" font-weight="bold" text-anchor="middle">C &rarr; Ro</text>
         </g>
 
         <!-- Fluxo animado Q1 ABERTA (toff): Vg -> L -> D1 -> C || Ro -> Vg (âmbar) -->
@@ -827,7 +846,27 @@ export const SVGS_LISTA1_P2 = {
           <path d="M420,118 L420,152 L48,152 L48,115" fill="none" stroke="#f59e0b" stroke-width="3.2" class="fb-flow"/>
           <path d="M345,40 L345,84" fill="none" stroke="#38bdf8" stroke-width="2.5" class="fb-flow"/>
           <path d="M345,100 L345,152" fill="none" stroke="#38bdf8" stroke-width="2.5" class="fb-flow"/>
-          <text x="383" y="30" fill="#f59e0b" font-size="9.5" font-weight="bold" text-anchor="middle">Recarrega C + Ro</text>
+          <text x="383" y="22" fill="#f59e0b" font-size="9" font-weight="bold" text-anchor="middle">Recarrega C + Ro</text>
+        </g>
+
+        <!-- Sentidos fixos de referência das correntes (sempre visíveis): iL, iQ1, iD1, iC, Io -->
+        <g>
+          <!-- iL (direita entrando em L) -->
+          <polygon points="74,35 84,40 74,45" fill="#58a6ff"/>
+          <!-- iQ1 (descendo por Q1) -->
+          <line x1="217" y1="82" x2="217" y2="104" stroke="#f0883e" stroke-width="1.8"/>
+          <polygon points="213,100 217,108 221,100" fill="#f0883e"/>
+          <text x="224" y="99" fill="#f0883e" font-size="10" font-weight="bold">iQ1</text>
+          <!-- iD1 (direita saindo de D1) -->
+          <polygon points="298,35 308,40 298,45" fill="#e3b341"/>
+          <text x="298" y="29" fill="#e3b341" font-size="10" font-weight="bold" text-anchor="middle">iD1</text>
+          <!-- iC (descendo no capacitor) -->
+          <line x1="357" y1="51" x2="357" y2="71" stroke="#a371f7" stroke-width="1.8"/>
+          <polygon points="353,67 357,75 361,67" fill="#a371f7"/>
+          <text x="364" y="66" fill="#a371f7" font-size="10" font-weight="bold">iC</text>
+          <!-- Io (indo para a carga Ro) -->
+          <polygon points="384,35 394,40 384,45" fill="#2ea043"/>
+          <text x="389" y="54" fill="#2ea043" font-size="10" font-weight="bold" text-anchor="middle">Io</text>
         </g>
 
         <!-- Chave Q1 clicável para o terra -->
@@ -989,7 +1028,7 @@ export const SVGS_LISTA1_P2 = {
           <path d="M192,126 L192,152 L48,152 L48,115" fill="none" stroke="#10b981" stroke-width="3.2" class="fb-flow"/>
           <path d="M345,100 L345,152 L420,152 L420,118" fill="none" stroke="#38bdf8" stroke-width="3" class="fb-flow"/>
           <path d="M420,66 L420,40 L345,40 L345,84" fill="none" stroke="#38bdf8" stroke-width="3" class="fb-flow"/>
-          <text x="383" y="30" fill="#38bdf8" font-size="9.5" font-weight="bold" text-anchor="middle">C &rarr; Ro</text>
+          <text x="383" y="22" fill="#38bdf8" font-size="9" font-weight="bold" text-anchor="middle">C &rarr; Ro</text>
         </g>
 
         <!-- Fluxo animado Q1 ABERTA (toff): L (desce) -> base -> sobe em Ro e C -> D1 (esq) -> topo de L -->
@@ -998,7 +1037,25 @@ export const SVGS_LISTA1_P2 = {
           <path d="M420,66 L420,40 L192,40 L192,62" fill="none" stroke="#f59e0b" stroke-width="3.2" class="fb-flow"/>
           <path d="M345,152 L345,100" fill="none" stroke="#38bdf8" stroke-width="2.5" class="fb-flow"/>
           <path d="M345,84 L345,40" fill="none" stroke="#38bdf8" stroke-width="2.5" class="fb-flow"/>
-          <text x="383" y="30" fill="#f59e0b" font-size="9.5" font-weight="bold" text-anchor="middle">&larr; Polaridade invertida</text>
+          <text x="383" y="22" fill="#f59e0b" font-size="9" font-weight="bold" text-anchor="middle">&larr; Polaridade invertida</text>
+        </g>
+
+        <!-- Sentidos fixos de referência das correntes (sempre visíveis): iQ1, iL, iD1, iC, Io -->
+        <g>
+          <!-- iQ1 (direita entrando em Q1) -->
+          <polygon points="80,35 90,40 80,45" fill="#f0883e"/>
+          <text x="78" y="29" fill="#f0883e" font-size="10" font-weight="bold" text-anchor="middle">iQ1</text>
+          <!-- iD1 (esquerda pelo diodo) -->
+          <polygon points="300,35 290,40 300,45" fill="#e3b341"/>
+          <text x="298" y="29" fill="#e3b341" font-size="10" font-weight="bold" text-anchor="middle">iD1</text>
+          <!-- iC (subindo do + inferior para o − superior) -->
+          <line x1="357" y1="134" x2="357" y2="114" stroke="#a371f7" stroke-width="1.8"/>
+          <polygon points="353,118 357,110 361,118" fill="#a371f7"/>
+          <text x="364" y="128" fill="#a371f7" font-size="10" font-weight="bold">iC</text>
+          <!-- Io (subindo na carga Ro, do + para o −) -->
+          <line x1="406" y1="142" x2="406" y2="122" stroke="#2ea043" stroke-width="1.8"/>
+          <polygon points="402,126 406,118 410,126" fill="#2ea043"/>
+          <text x="398" y="136" fill="#2ea043" font-size="10" font-weight="bold" text-anchor="end">Io</text>
         </g>
 
         <!-- Chave Q1 clicável -->
