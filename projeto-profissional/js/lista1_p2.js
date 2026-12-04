@@ -931,44 +931,70 @@ export const SVGS_LISTA1_P2 = {
   `,
 
   boost_etapas: `
-    <svg viewBox="0 0 560 155" class="study-svg" role="img" aria-label="Etapas 1 e 2 do Conversor Boost">
+    <svg viewBox="0 0 560 166" class="study-svg" role="img" aria-label="Etapas 1 e 2 do Conversor Boost com caminho da corrente e polaridades">
       <!-- Etapa 1 -->
-      <rect x="6" y="6" width="268" height="142" rx="6" fill="var(--input-bg)" stroke="var(--card-border)"/>
-      <text x="140" y="23" fill="#58a6ff" font-size="11" font-weight="bold" text-anchor="middle">Etapa 1 (0 a DT): Q1 ON, D1 OFF</text>
-      <circle cx="36" cy="84" r="15" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
-      <text x="36" y="88" fill="var(--accent)" font-size="10" font-weight="bold" text-anchor="middle">Vg</text>
-      <line x1="36" y1="69" x2="36" y2="46" stroke="#2ea043" stroke-width="2.2"/>
-      <line x1="36" y1="46" x2="68" y2="46" stroke="#2ea043" stroke-width="2.2"/>
-      <path d="M68,46 Q76,32 84,46 Q92,32 100,46 Q108,32 116,46" fill="none" stroke="#58a6ff" stroke-width="2.2"/>
-      <text x="92" y="64" fill="#58a6ff" font-size="9.5" text-anchor="middle">vL = Vg &gt; 0</text>
-      <line x1="116" y1="46" x2="145" y2="46" stroke="#2ea043" stroke-width="2.2"/>
-      <line x1="145" y1="46" x2="145" y2="128" stroke="#2ea043" stroke-width="2.2"/>
-      <line x1="36" y1="99" x2="36" y2="128" stroke="#2ea043" stroke-width="2.2"/>
-      <line x1="36" y1="128" x2="145" y2="128" stroke="#2ea043" stroke-width="2.2"/>
-      <text x="152" y="90" fill="#f0883e" font-size="9">Q1 ON</text>
-      <rect x="205" y="56" width="52" height="64" rx="4" fill="none" stroke="#a371f7" stroke-width="1.5" stroke-dasharray="3,2"/>
-      <text x="231" y="84" fill="#a371f7" font-size="9" text-anchor="middle">C supre</text>
-      <text x="231" y="98" fill="#a371f7" font-size="9" text-anchor="middle">Ro (Io)</text>
-      <text x="140" y="142" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">Fonte carrega L; C alimenta a carga sozinho</text>
+      <rect x="6" y="6" width="268" height="154" rx="6" fill="var(--input-bg)" stroke="var(--card-border)"/>
+      <text x="140" y="22" fill="#58a6ff" font-size="11" font-weight="bold" text-anchor="middle">Etapa 1 (0 a DT): Q1 ON, D1 OFF</text>
+      <circle cx="38" cy="86" r="15" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+      <text x="38" y="90" fill="var(--accent)" font-size="10" font-weight="bold" text-anchor="middle">Vg</text>
+      <text x="20" y="75" fill="#2ea043" font-size="10" font-weight="bold">+</text>
+      <text x="20" y="102" fill="#f85149" font-size="10" font-weight="bold">−</text>
+      <line x1="38" y1="71" x2="38" y2="48" stroke="#10b981" stroke-width="2.2"/>
+      <line x1="38" y1="48" x2="70" y2="48" stroke="#10b981" stroke-width="2.2"/>
+      <path d="M70,48 Q78,34 86,48 Q94,34 102,48 Q110,34 118,48" fill="none" stroke="#58a6ff" stroke-width="2.2"/>
+      <text x="66" y="62" fill="#2ea043" font-size="9.5" font-weight="bold">+</text>
+      <text x="122" y="62" fill="#f85149" font-size="9.5" font-weight="bold">−</text>
+      <text x="94" y="64" fill="#58a6ff" font-size="9.2" font-weight="bold" text-anchor="middle">vL = Vg</text>
+      <line x1="118" y1="48" x2="148" y2="48" stroke="#10b981" stroke-width="2.2"/>
+      <line x1="148" y1="48" x2="148" y2="128" stroke="#10b981" stroke-width="2.2"/>
+      <line x1="38" y1="101" x2="38" y2="128" stroke="#10b981" stroke-width="2.2"/>
+      <line x1="38" y1="128" x2="148" y2="128" stroke="#10b981" stroke-width="2.2"/>
+      <text x="155" y="76" fill="#f0883e" font-size="9" font-weight="bold">Q1 ON</text>
+      <!-- Setas da corrente iL (fora das linhas, sentido horário) -->
+      <line x1="44" y1="38" x2="64" y2="38" stroke="#10b981" stroke-width="1.6"/>
+      <polygon points="61,35 67,38 61,41" fill="#10b981"/>
+      <text x="55" y="34" fill="#10b981" font-size="8.8" font-weight="bold" text-anchor="middle">iL</text>
+      <line x1="158" y1="84" x2="158" y2="104" stroke="#10b981" stroke-width="1.6"/>
+      <polygon points="155,101 158,107 161,101" fill="#10b981"/>
+      <text x="165" y="98" fill="#10b981" font-size="8.8" font-weight="bold">iQ1</text>
+      <line x1="108" y1="138" x2="78" y2="138" stroke="#10b981" stroke-width="1.6"/>
+      <polygon points="81,135 75,138 81,141" fill="#10b981"/>
+      <!-- Bloco C || Ro -->
+      <rect x="206" y="54" width="54" height="68" rx="4" fill="none" stroke="#a371f7" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <text x="233" y="82" fill="#a371f7" font-size="9" font-weight="bold" text-anchor="middle">C supre</text>
+      <text x="233" y="95" fill="#a371f7" font-size="9" text-anchor="middle">Ro (Io ↓)</text>
+      <text x="140" y="153" fill="var(--text-muted)" font-size="9.2" text-anchor="middle">Fonte carrega L (iL sobe); C alimenta Ro</text>
 
       <!-- Etapa 2 -->
-      <rect x="286" y="6" width="268" height="142" rx="6" fill="var(--input-bg)" stroke="var(--card-border)"/>
-      <text x="420" y="23" fill="#e3b341" font-size="11" font-weight="bold" text-anchor="middle">Etapa 2 (DT a T): Q1 OFF, D1 ON</text>
-      <circle cx="316" cy="84" r="15" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
-      <text x="316" y="88" fill="var(--accent)" font-size="10" font-weight="bold" text-anchor="middle">Vg</text>
-      <line x1="316" y1="69" x2="316" y2="46" stroke="#e3b341" stroke-width="2.2"/>
-      <line x1="316" y1="46" x2="352" y2="46" stroke="#e3b341" stroke-width="2.2"/>
-      <path d="M352,46 Q360,32 368,46 Q376,32 384,46 Q392,32 400,46" fill="none" stroke="#58a6ff" stroke-width="2.2"/>
-      <text x="376" y="64" fill="#f85149" font-size="9.5" text-anchor="middle">vL = Vg − Vo &lt; 0</text>
-      <line x1="400" y1="46" x2="512" y2="46" stroke="#e3b341" stroke-width="2.2"/>
-      <text x="456" y="40" fill="#e3b341" font-size="9" text-anchor="middle">D1 ON →</text>
+      <rect x="286" y="6" width="268" height="154" rx="6" fill="var(--input-bg)" stroke="var(--card-border)"/>
+      <text x="420" y="22" fill="#e3b341" font-size="11" font-weight="bold" text-anchor="middle">Etapa 2 (DT a T): Q1 OFF, D1 ON</text>
+      <circle cx="318" cy="86" r="15" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+      <text x="318" y="90" fill="var(--accent)" font-size="10" font-weight="bold" text-anchor="middle">Vg</text>
+      <text x="300" y="75" fill="#2ea043" font-size="10" font-weight="bold">+</text>
+      <text x="300" y="102" fill="#f85149" font-size="10" font-weight="bold">−</text>
+      <line x1="318" y1="71" x2="318" y2="48" stroke="#e3b341" stroke-width="2.2"/>
+      <line x1="318" y1="48" x2="352" y2="48" stroke="#e3b341" stroke-width="2.2"/>
+      <path d="M352,48 Q360,34 368,48 Q376,34 384,48 Q392,34 400,48" fill="none" stroke="#58a6ff" stroke-width="2.2"/>
+      <text x="348" y="62" fill="#2ea043" font-size="9.5" font-weight="bold">+</text>
+      <text x="404" y="62" fill="#f85149" font-size="9.5" font-weight="bold">−</text>
+      <text x="376" y="64" fill="#f85149" font-size="9" font-weight="bold" text-anchor="middle">vL=Vg−Vo</text>
+      <line x1="400" y1="48" x2="512" y2="48" stroke="#e3b341" stroke-width="2.2"/>
+      <text x="456" y="34" fill="#e3b341" font-size="9" font-weight="bold" text-anchor="middle">D1 ON (iD1 = iL)</text>
+      <!-- Setas da corrente iL (fora das linhas, sentido horário) -->
+      <line x1="438" y1="39" x2="472" y2="39" stroke="#e3b341" stroke-width="1.6"/>
+      <polygon points="469,36 475,39 469,42" fill="#e3b341"/>
       <rect x="498" y="68" width="28" height="36" rx="3" fill="none" stroke="#2ea043" stroke-width="1.8"/>
       <text x="512" y="90" fill="#2ea043" font-size="9.5" font-weight="bold" text-anchor="middle">Vo</text>
-      <line x1="512" y1="46" x2="512" y2="68" stroke="#e3b341" stroke-width="2.2"/>
+      <text x="532" y="75" fill="#2ea043" font-size="9.5" font-weight="bold">+</text>
+      <text x="532" y="103" fill="#f85149" font-size="9.5" font-weight="bold">−</text>
+      <line x1="512" y1="48" x2="512" y2="68" stroke="#e3b341" stroke-width="2.2"/>
       <line x1="512" y1="104" x2="512" y2="128" stroke="#e3b341" stroke-width="2.2"/>
-      <line x1="316" y1="99" x2="316" y2="128" stroke="#e3b341" stroke-width="2.2"/>
-      <line x1="316" y1="128" x2="512" y2="128" stroke="#e3b341" stroke-width="2.2"/>
-      <text x="420" y="142" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">Vg + L transferem energia para C e carga</text>
+      <line x1="318" y1="101" x2="318" y2="128" stroke="#e3b341" stroke-width="2.2"/>
+      <line x1="318" y1="128" x2="512" y2="128" stroke="#e3b341" stroke-width="2.2"/>
+      <!-- Seta retorno inferior -->
+      <line x1="435" y1="138" x2="395" y2="138" stroke="#e3b341" stroke-width="1.6"/>
+      <polygon points="398,135 392,138 398,141" fill="#e3b341"/>
+      <text x="415" y="153" fill="var(--text-muted)" font-size="9.2" text-anchor="middle">Vg + L transferem energia para C e carga</text>
     </svg>
   `,
 
@@ -1131,41 +1157,73 @@ export const SVGS_LISTA1_P2 = {
   `,
 
   buckboost_etapas: `
-    <svg viewBox="0 0 560 155" class="study-svg" role="img" aria-label="Etapas 1 e 2 do Conversor Buck-Boost">
+    <svg viewBox="0 0 560 166" class="study-svg" role="img" aria-label="Etapas 1 e 2 do Conversor Buck-Boost com caminho da corrente e polaridades">
       <!-- Etapa 1 -->
-      <rect x="6" y="6" width="268" height="142" rx="6" fill="var(--input-bg)" stroke="var(--card-border)"/>
-      <text x="140" y="23" fill="#58a6ff" font-size="11" font-weight="bold" text-anchor="middle">Etapa 1 (0 a DT): Q1 ON, D1 OFF</text>
-      <circle cx="38" cy="84" r="15" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
-      <text x="38" y="88" fill="var(--accent)" font-size="10" font-weight="bold" text-anchor="middle">Vg</text>
-      <line x1="38" y1="69" x2="38" y2="46" stroke="#2ea043" stroke-width="2.2"/>
-      <line x1="38" y1="46" x2="140" y2="46" stroke="#2ea043" stroke-width="2.2"/>
-      <text x="89" y="40" fill="#2ea043" font-size="9" text-anchor="middle">Q1 ON →</text>
-      <path d="M140,62 Q154,70 140,78 Q154,86 140,94 Q154,102 140,110" fill="none" stroke="#58a6ff" stroke-width="2.2"/>
-      <line x1="140" y1="46" x2="140" y2="62" stroke="#2ea043" stroke-width="2.2"/>
-      <line x1="140" y1="110" x2="140" y2="128" stroke="#2ea043" stroke-width="2.2"/>
-      <line x1="38" y1="99" x2="38" y2="128" stroke="#2ea043" stroke-width="2.2"/>
-      <line x1="38" y1="128" x2="140" y2="128" stroke="#2ea043" stroke-width="2.2"/>
-      <text x="104" y="90" fill="#58a6ff" font-size="9.5" text-anchor="middle">vL = Vg</text>
-      <rect x="196" y="56" width="62" height="64" rx="4" fill="none" stroke="#a371f7" stroke-width="1.5" stroke-dasharray="3,2"/>
-      <text x="227" y="84" fill="#a371f7" font-size="9" text-anchor="middle">C supre</text>
-      <text x="227" y="98" fill="#a371f7" font-size="9" text-anchor="middle">Ro (Io)</text>
-      <text x="140" y="142" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">Fonte carrega apenas L; carga isolada</text>
+      <rect x="6" y="6" width="268" height="154" rx="6" fill="var(--input-bg)" stroke="var(--card-border)"/>
+      <text x="140" y="22" fill="#58a6ff" font-size="11" font-weight="bold" text-anchor="middle">Etapa 1 (0 a DT): Q1 ON, D1 OFF</text>
+      <circle cx="38" cy="86" r="15" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+      <text x="38" y="90" fill="var(--accent)" font-size="10" font-weight="bold" text-anchor="middle">Vg</text>
+      <text x="20" y="75" fill="#2ea043" font-size="10" font-weight="bold">+</text>
+      <text x="20" y="102" fill="#f85149" font-size="10" font-weight="bold">−</text>
+      <line x1="38" y1="71" x2="38" y2="48" stroke="#10b981" stroke-width="2.2"/>
+      <line x1="38" y1="48" x2="140" y2="48" stroke="#10b981" stroke-width="2.2"/>
+      <!-- Seta topo iQ1 = iL -->
+      <line x1="72" y1="39" x2="104" y2="39" stroke="#10b981" stroke-width="1.6"/>
+      <polygon points="101,36 107,39 101,42" fill="#10b981"/>
+      <text x="89" y="34" fill="#10b981" font-size="8.8" font-weight="bold" text-anchor="middle">Q1 ON (iQ1=iL)</text>
+      <path d="M140,64 Q154,72 140,80 Q154,88 140,96 Q154,104 140,112" fill="none" stroke="#58a6ff" stroke-width="2.2"/>
+      <line x1="140" y1="48" x2="140" y2="64" stroke="#10b981" stroke-width="2.2"/>
+      <line x1="140" y1="112" x2="140" y2="128" stroke="#10b981" stroke-width="2.2"/>
+      <text x="128" y="64" fill="#2ea043" font-size="9.5" font-weight="bold">+</text>
+      <text x="128" y="114" fill="#f85149" font-size="9.5" font-weight="bold">−</text>
+      <text x="102" y="90" fill="#58a6ff" font-size="9.2" font-weight="bold" text-anchor="middle">vL = Vg</text>
+      <!-- Seta descendo ao lado de L -->
+      <line x1="158" y1="76" x2="158" y2="98" stroke="#10b981" stroke-width="1.6"/>
+      <polygon points="155,95 158,101 161,95" fill="#10b981"/>
+      <text x="165" y="91" fill="#10b981" font-size="8.8" font-weight="bold">iL</text>
+      <line x1="38" y1="101" x2="38" y2="128" stroke="#10b981" stroke-width="2.2"/>
+      <line x1="38" y1="128" x2="140" y2="128" stroke="#10b981" stroke-width="2.2"/>
+      <!-- Seta retorno inferior -->
+      <line x1="104" y1="138" x2="72" y2="138" stroke="#10b981" stroke-width="1.6"/>
+      <polygon points="75,135 69,138 75,141" fill="#10b981"/>
+      <!-- Bloco C || Ro -->
+      <rect x="200" y="54" width="60" height="68" rx="4" fill="none" stroke="#a371f7" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <text x="230" y="82" fill="#a371f7" font-size="9" font-weight="bold" text-anchor="middle">C supre</text>
+      <text x="230" y="95" fill="#a371f7" font-size="9" text-anchor="middle">Ro (Io ↑)</text>
+      <text x="140" y="153" fill="var(--text-muted)" font-size="9.2" text-anchor="middle">Fonte carrega apenas L; carga isolada</text>
 
       <!-- Etapa 2 -->
-      <rect x="286" y="6" width="268" height="142" rx="6" fill="var(--input-bg)" stroke="var(--card-border)"/>
-      <text x="420" y="23" fill="#e3b341" font-size="11" font-weight="bold" text-anchor="middle">Etapa 2 (DT a T): Q1 OFF, D1 ON</text>
-      <path d="M356,62 Q370,70 356,78 Q370,86 356,94 Q370,102 356,110" fill="none" stroke="#58a6ff" stroke-width="2.2"/>
-      <line x1="356" y1="46" x2="356" y2="62" stroke="#e3b341" stroke-width="2.2"/>
-      <line x1="356" y1="110" x2="356" y2="128" stroke="#e3b341" stroke-width="2.2"/>
-      <line x1="356" y1="46" x2="495" y2="46" stroke="#e3b341" stroke-width="2.2"/>
-      <text x="426" y="40" fill="#e3b341" font-size="9" text-anchor="middle">← D1 ON (inverte polaridade)</text>
-      <rect x="480" y="68" width="32" height="36" rx="3" fill="none" stroke="#2ea043" stroke-width="1.8"/>
-      <text x="496" y="90" fill="#2ea043" font-size="9.5" font-weight="bold" text-anchor="middle">|Vo|</text>
-      <line x1="495" y1="46" x2="495" y2="68" stroke="#e3b341" stroke-width="2.2"/>
+      <rect x="286" y="6" width="268" height="154" rx="6" fill="var(--input-bg)" stroke="var(--card-border)"/>
+      <text x="420" y="22" fill="#e3b341" font-size="11" font-weight="bold" text-anchor="middle">Etapa 2 (DT a T): Q1 OFF, D1 ON</text>
+      <path d="M356,64 Q370,72 356,80 Q370,88 356,96 Q370,104 356,112" fill="none" stroke="#58a6ff" stroke-width="2.2"/>
+      <line x1="356" y1="48" x2="356" y2="64" stroke="#e3b341" stroke-width="2.2"/>
+      <line x1="356" y1="112" x2="356" y2="128" stroke="#e3b341" stroke-width="2.2"/>
+      <text x="342" y="64" fill="#2ea043" font-size="9.5" font-weight="bold">+</text>
+      <text x="342" y="114" fill="#f85149" font-size="9.5" font-weight="bold">−</text>
+      <!-- Seta descendo ao lado de L -->
+      <line x1="376" y1="76" x2="376" y2="98" stroke="#e3b341" stroke-width="1.6"/>
+      <polygon points="373,95 376,101 379,95" fill="#e3b341"/>
+      <text x="383" y="91" fill="#e3b341" font-size="8.8" font-weight="bold">iL</text>
+      <line x1="356" y1="48" x2="495" y2="48" stroke="#e3b341" stroke-width="2.2"/>
+      <!-- Seta topo apontando para a esquerda (iD1 = iL) -->
+      <line x1="444" y1="39" x2="410" y2="39" stroke="#e3b341" stroke-width="1.6"/>
+      <polygon points="413,36 407,39 413,42" fill="#e3b341"/>
+      <text x="426" y="34" fill="#e3b341" font-size="8.8" font-weight="bold" text-anchor="middle">D1 ON (iD1 = iL)</text>
+      <rect x="479" y="68" width="32" height="36" rx="3" fill="none" stroke="#2ea043" stroke-width="1.8"/>
+      <text x="495" y="90" fill="#2ea043" font-size="9.5" font-weight="bold" text-anchor="middle">|Vo|</text>
+      <text x="518" y="74" fill="#f85149" font-size="10" font-weight="bold">−</text>
+      <text x="518" y="104" fill="#2ea043" font-size="10" font-weight="bold">+</text>
+      <!-- Seta subindo ao lado da carga -->
+      <line x1="470" y1="98" x2="470" y2="76" stroke="#e3b341" stroke-width="1.6"/>
+      <polygon points="467,79 470,73 473,79" fill="#e3b341"/>
+      <line x1="495" y1="48" x2="495" y2="68" stroke="#e3b341" stroke-width="2.2"/>
       <line x1="495" y1="104" x2="495" y2="128" stroke="#e3b341" stroke-width="2.2"/>
       <line x1="356" y1="128" x2="495" y2="128" stroke="#e3b341" stroke-width="2.2"/>
-      <text x="320" y="90" fill="#f85149" font-size="9.5" text-anchor="middle">vL = −|Vo|</text>
-      <text x="420" y="142" fill="var(--text-muted)" font-size="9.5" text-anchor="middle">Fonte isolada; L transfere energia para C e Ro</text>
+      <!-- Seta inferior apontando para a direita -->
+      <line x1="408" y1="138" x2="442" y2="138" stroke="#e3b341" stroke-width="1.6"/>
+      <polygon points="439,135 445,138 439,141" fill="#e3b341"/>
+      <text x="318" y="90" fill="#f85149" font-size="9" font-weight="bold" text-anchor="middle">vL=−|Vo|</text>
+      <text x="420" y="153" fill="var(--text-muted)" font-size="9.2" text-anchor="middle">Fonte isolada; L transfere energia para C e Ro</text>
     </svg>
   `,
 
@@ -1321,43 +1379,59 @@ export const SVGS_LISTA1_P2 = {
   `,
 
   flyback_etapas: `
-    <svg viewBox="0 0 560 155" class="study-svg" role="img" aria-label="Etapas 1 e 2 do Conversor Flyback">
+    <svg viewBox="0 0 560 162" class="study-svg" role="img" aria-label="Etapas 1 e 2 do Conversor Flyback com sentidos das correntes">
       <!-- Etapa 1 -->
-      <rect x="6" y="6" width="268" height="142" rx="6" fill="var(--input-bg)" stroke="var(--card-border)"/>
-      <text x="140" y="23" fill="#58a6ff" font-size="10.5" font-weight="bold" text-anchor="middle">1ª Etapa (ton = DTs): Q1 Fechada, D Bloqueado</text>
+      <rect x="6" y="6" width="268" height="150" rx="6" fill="var(--input-bg)" stroke="var(--card-border)"/>
+      <text x="140" y="22" fill="#58a6ff" font-size="10.5" font-weight="bold" text-anchor="middle">1ª Etapa (ton = DTs): Q1 Fechada, D Bloqueado</text>
       <circle cx="38" cy="84" r="15" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
       <text x="38" y="88" fill="var(--accent)" font-size="10" font-weight="bold" text-anchor="middle">VG</text>
-      <line x1="38" y1="69" x2="38" y2="46" stroke="#2ea043" stroke-width="2.2"/>
-      <line x1="38" y1="46" x2="118" y2="46" stroke="#2ea043" stroke-width="2.2"/>
+      <text x="20" y="74" fill="#2ea043" font-size="9.5" font-weight="bold">+</text>
+      <text x="20" y="100" fill="#f85149" font-size="9.5" font-weight="bold">−</text>
+      <line x1="38" y1="69" x2="38" y2="46" stroke="#10b981" stroke-width="2.2"/>
+      <line x1="38" y1="46" x2="118" y2="46" stroke="#10b981" stroke-width="2.2"/>
+      <!-- Setas da corrente iL = iQ1 (fora das linhas) -->
+      <line x1="62" y1="38" x2="90" y2="38" stroke="#10b981" stroke-width="1.6"/>
+      <polygon points="87,35 93,38 87,41" fill="#10b981"/>
+      <text x="78" y="34" fill="#10b981" font-size="8.8" font-weight="bold" text-anchor="middle">iL = iQ1</text>
       <path d="M118,54 A6,6 0 0 1 118,66 A6,6 0 0 1 118,78 A6,6 0 0 1 118,90 A6,6 0 0 1 118,102" fill="none" stroke="#a371f7" stroke-width="2.2"/>
-      <line x1="118" y1="46" x2="118" y2="54" stroke="#2ea043" stroke-width="2.2"/>
-      <line x1="118" y1="102" x2="118" y2="122" stroke="#2ea043" stroke-width="2.2"/>
-      <line x1="38" y1="99" x2="38" y2="122" stroke="#2ea043" stroke-width="2.2"/>
-      <line x1="38" y1="122" x2="118" y2="122" stroke="#2ea043" stroke-width="2.2"/>
-      <text x="80" y="84" fill="#a371f7" font-size="9.5" font-weight="bold" text-anchor="middle">vL1 = VG</text>
-      <text x="198" y="64" fill="#f85149" font-size="9.5" font-weight="bold" text-anchor="middle">iD = 0 (D aberto)</text>
-      <text x="198" y="84" fill="#38bdf8" font-size="9.5" text-anchor="middle">iC = −Io</text>
-      <text x="198" y="102" fill="var(--text-muted)" font-size="9" text-anchor="middle">C alimenta a carga R</text>
-      <text x="140" y="140" fill="var(--text-muted)" font-size="9.2" text-anchor="middle">Energia armazenada no núcleo (iL cresce)</text>
+      <line x1="118" y1="46" x2="118" y2="54" stroke="#10b981" stroke-width="2.2"/>
+      <line x1="118" y1="102" x2="118" y2="122" stroke="#10b981" stroke-width="2.2"/>
+      <line x1="132" y1="70" x2="132" y2="90" stroke="#10b981" stroke-width="1.6"/>
+      <polygon points="129,87 132,93 135,87" fill="#10b981"/>
+      <line x1="38" y1="99" x2="38" y2="122" stroke="#10b981" stroke-width="2.2"/>
+      <line x1="38" y1="122" x2="118" y2="122" stroke="#10b981" stroke-width="2.2"/>
+      <line x1="90" y1="131" x2="64" y2="131" stroke="#10b981" stroke-width="1.6"/>
+      <polygon points="67,128 61,131 67,134" fill="#10b981"/>
+      <text x="80" y="84" fill="#a371f7" font-size="9.2" font-weight="bold" text-anchor="middle">vL1 = VG</text>
+      <text x="200" y="64" fill="#f85149" font-size="9.5" font-weight="bold" text-anchor="middle">iD = 0 (D aberto)</text>
+      <text x="200" y="84" fill="#38bdf8" font-size="9.5" text-anchor="middle">iC = −Io</text>
+      <text x="200" y="102" fill="var(--text-muted)" font-size="9" text-anchor="middle">C alimenta a carga R</text>
+      <text x="140" y="148" fill="var(--text-muted)" font-size="9.2" text-anchor="middle">Energia armazenada no núcleo (iL cresce)</text>
 
       <!-- Etapa 2 -->
-      <rect x="286" y="6" width="268" height="142" rx="6" fill="var(--input-bg)" stroke="var(--card-border)"/>
-      <text x="420" y="23" fill="#e3b341" font-size="10.5" font-weight="bold" text-anchor="middle">2ª Etapa (toff = (1−D)Ts): Q1 Aberta, D Conduz</text>
+      <rect x="286" y="6" width="268" height="150" rx="6" fill="var(--input-bg)" stroke="var(--card-border)"/>
+      <text x="420" y="22" fill="#e3b341" font-size="10.5" font-weight="bold" text-anchor="middle">2ª Etapa (toff = (1−D)Ts): Q1 Aberta, D Conduz</text>
       <text x="342" y="64" fill="#f85149" font-size="9.5" font-weight="bold" text-anchor="middle">iQ1 = 0</text>
       <text x="342" y="84" fill="#a371f7" font-size="9.2" font-weight="bold" text-anchor="middle">vL1 = −(N1/N2)Vo</text>
       <text x="342" y="104" fill="var(--text-muted)" font-size="8.8" text-anchor="middle">Fonte VG isolada</text>
-      <line x1="402" y1="46" x2="532" y2="46" stroke="#e3b341" stroke-width="2.2"/>
+      <line x1="402" y1="46" x2="515" y2="46" stroke="#e3b341" stroke-width="2.2"/>
+      <!-- Setas da corrente iD no secundário (fora das linhas) -->
+      <line x1="438" y1="38" x2="472" y2="38" stroke="#e3b341" stroke-width="1.6"/>
+      <polygon points="469,35 475,38 469,41" fill="#e3b341"/>
+      <text x="456" y="34" fill="#2ea043" font-size="8.8" font-weight="bold" text-anchor="middle">D ON (iD)</text>
       <path d="M402,54 A6,6 0 0 0 402,66 A6,6 0 0 0 402,78 A6,6 0 0 0 402,90 A6,6 0 0 0 402,102" fill="none" stroke="#f0883e" stroke-width="2.2"/>
       <line x1="402" y1="46" x2="402" y2="54" stroke="#e3b341" stroke-width="2.2"/>
       <line x1="402" y1="102" x2="402" y2="122" stroke="#e3b341" stroke-width="2.2"/>
-      <line x1="402" y1="122" x2="532" y2="122" stroke="#e3b341" stroke-width="2.2"/>
+      <line x1="402" y1="122" x2="515" y2="122" stroke="#e3b341" stroke-width="2.2"/>
+      <!-- Seta retorno inferior -->
+      <line x1="472" y1="131" x2="438" y2="131" stroke="#e3b341" stroke-width="1.6"/>
+      <polygon points="441,128 435,131 441,134" fill="#e3b341"/>
       <rect x="498" y="66" width="34" height="36" rx="3" fill="none" stroke="#2ea043" stroke-width="1.8"/>
       <text x="515" y="88" fill="#2ea043" font-size="9" font-weight="bold" text-anchor="middle">C || R</text>
       <line x1="515" y1="46" x2="515" y2="66" stroke="#e3b341" stroke-width="2"/>
       <line x1="515" y1="102" x2="515" y2="122" stroke="#e3b341" stroke-width="2"/>
-      <text x="456" y="40" fill="#2ea043" font-size="9" font-weight="bold" text-anchor="middle">D ON → iD</text>
       <text x="456" y="86" fill="#38bdf8" font-size="9" text-anchor="middle">iC = iD − Io</text>
-      <text x="420" y="140" fill="var(--text-muted)" font-size="9.2" text-anchor="middle">Núcleo desmagnetiza e transfere energia p/ saída</text>
+      <text x="420" y="148" fill="var(--text-muted)" font-size="9.2" text-anchor="middle">Núcleo desmagnetiza e transfere energia p/ saída</text>
     </svg>
   `,
 
