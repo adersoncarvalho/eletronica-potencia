@@ -84,24 +84,28 @@ export const SVGS_LISTA1_P2 = {
           <path d="M420,118 L420,152 L190,152 L190,40 L225,40" fill="none" stroke="#f59e0b" stroke-width="3.2" class="fb-flow"/>
         </g>
 
-        <!-- Sentidos fixos de referência das correntes (sempre visíveis): iQ1, iD1, iL, iC, Io -->
+        <!-- Sentidos fixos de referência das correntes (fora das linhas, sempre visíveis): iQ1, iD1, iL, iC, Io -->
         <g>
-          <!-- iQ1 -->
-          <polygon points="88,35 98,40 88,45" fill="#f0883e"/>
-          <text x="82" y="29" fill="#f0883e" font-size="10" font-weight="bold" text-anchor="middle">iQ1</text>
-          <!-- iD1 (subindo pelo diodo) -->
+          <!-- iQ1 (acima do fio, fora da linha) -->
+          <line x1="64" y1="28" x2="92" y2="28" stroke="#f0883e" stroke-width="1.8"/>
+          <polygon points="88,24 96,28 88,32" fill="#f0883e"/>
+          <text x="80" y="21" fill="#f0883e" font-size="10" font-weight="bold" text-anchor="middle">iQ1</text>
+          <!-- iD1 (subindo ao lado do diodo) -->
           <line x1="176" y1="136" x2="176" y2="116" stroke="#e3b341" stroke-width="1.8"/>
           <polygon points="172,120 176,112 180,120" fill="#e3b341"/>
           <text x="169" y="130" fill="#e3b341" font-size="10" font-weight="bold" text-anchor="end">iD1</text>
-          <!-- iL (direita no indutor) -->
-          <polygon points="316,35 326,40 316,45" fill="#58a6ff"/>
-          <!-- iC (descendo no capacitor) -->
+          <!-- iL (abaixo do indutor, fora da linha) -->
+          <line x1="250" y1="53" x2="278" y2="53" stroke="#58a6ff" stroke-width="1.8"/>
+          <polygon points="274,49 282,53 274,57" fill="#58a6ff"/>
+          <text x="266" y="66" fill="#58a6ff" font-size="10" font-weight="bold" text-anchor="middle">iL</text>
+          <!-- iC (descendo ao lado do capacitor) -->
           <line x1="357" y1="51" x2="357" y2="71" stroke="#a371f7" stroke-width="1.8"/>
           <polygon points="353,67 357,75 361,67" fill="#a371f7"/>
           <text x="364" y="66" fill="#a371f7" font-size="10" font-weight="bold">iC</text>
-          <!-- Io (indo para a carga Ro) -->
-          <polygon points="384,35 394,40 384,45" fill="#2ea043"/>
-          <text x="386" y="29" fill="#2ea043" font-size="10" font-weight="bold" text-anchor="middle">Io</text>
+          <!-- Io (acima do fio indo para Ro, fora da linha) -->
+          <line x1="372" y1="28" x2="400" y2="28" stroke="#2ea043" stroke-width="1.8"/>
+          <polygon points="396,24 404,28 396,32" fill="#2ea043"/>
+          <text x="388" y="21" fill="#2ea043" font-size="10" font-weight="bold" text-anchor="middle">Io</text>
         </g>
 
         <!-- Chave Q1 clicável -->
@@ -128,7 +132,6 @@ export const SVGS_LISTA1_P2 = {
         <!-- Indutor L -->
         <path d="M225,40 Q235,20 245,40 Q255,20 265,40 Q275,20 285,40 Q295,20 305,40" fill="none" stroke="#58a6ff" stroke-width="2.5"/>
         <text x="265" y="18" fill="#58a6ff" font-size="11" font-weight="bold" text-anchor="middle">L</text>
-        <text x="265" y="56" fill="#58a6ff" font-size="10" font-weight="bold" text-anchor="middle">iL &rarr;</text>
 
         <!-- Capacitor C -->
         <circle cx="345" cy="40" r="3.5" fill="var(--text-title)"/>
@@ -825,7 +828,6 @@ export const SVGS_LISTA1_P2 = {
         <!-- Indutor L na entrada -->
         <path d="M95,40 Q105,20 115,40 Q125,20 135,40 Q145,20 155,40 Q165,20 175,40" fill="none" stroke="#58a6ff" stroke-width="2.5"/>
         <text x="135" y="18" fill="#58a6ff" font-size="11" font-weight="bold" text-anchor="middle">L</text>
-        <text x="135" y="56" fill="#58a6ff" font-size="10" font-weight="bold" text-anchor="middle">iL = ig &rarr;</text>
         <line x1="175" y1="40" x2="235" y2="40" stroke="var(--text-main)" stroke-width="2"/>
         <circle cx="205" cy="40" r="3.5" fill="var(--text-title)"/>
         <circle cx="205" cy="152" r="3" fill="var(--text-title)"/>
@@ -849,24 +851,28 @@ export const SVGS_LISTA1_P2 = {
           <text x="383" y="22" fill="#f59e0b" font-size="9" font-weight="bold" text-anchor="middle">Recarrega C + Ro</text>
         </g>
 
-        <!-- Sentidos fixos de referência das correntes (sempre visíveis): iL, iQ1, iD1, iC, Io -->
+        <!-- Sentidos fixos de referência das correntes (fora das linhas, sempre visíveis): iL, iQ1, iD1, iC, Io -->
         <g>
-          <!-- iL (direita entrando em L) -->
-          <polygon points="74,35 84,40 74,45" fill="#58a6ff"/>
-          <!-- iQ1 (descendo por Q1) -->
+          <!-- iL = ig (abaixo do indutor, fora da linha) -->
+          <line x1="118" y1="53" x2="148" y2="53" stroke="#58a6ff" stroke-width="1.8"/>
+          <polygon points="144,49 152,53 144,57" fill="#58a6ff"/>
+          <text x="135" y="67" fill="#58a6ff" font-size="10" font-weight="bold" text-anchor="middle">iL = ig</text>
+          <!-- iQ1 (descendo ao lado de Q1) -->
           <line x1="217" y1="82" x2="217" y2="104" stroke="#f0883e" stroke-width="1.8"/>
           <polygon points="213,100 217,108 221,100" fill="#f0883e"/>
           <text x="224" y="99" fill="#f0883e" font-size="10" font-weight="bold">iQ1</text>
-          <!-- iD1 (direita saindo de D1) -->
-          <polygon points="298,35 308,40 298,45" fill="#e3b341"/>
-          <text x="298" y="29" fill="#e3b341" font-size="10" font-weight="bold" text-anchor="middle">iD1</text>
-          <!-- iC (descendo no capacitor) -->
+          <!-- iD1 (acima do fio após D1, fora da linha) -->
+          <line x1="286" y1="28" x2="314" y2="28" stroke="#e3b341" stroke-width="1.8"/>
+          <polygon points="310,24 318,28 310,32" fill="#e3b341"/>
+          <text x="302" y="21" fill="#e3b341" font-size="10" font-weight="bold" text-anchor="middle">iD1</text>
+          <!-- iC (descendo ao lado do capacitor) -->
           <line x1="357" y1="51" x2="357" y2="71" stroke="#a371f7" stroke-width="1.8"/>
           <polygon points="353,67 357,75 361,67" fill="#a371f7"/>
           <text x="364" y="66" fill="#a371f7" font-size="10" font-weight="bold">iC</text>
-          <!-- Io (indo para a carga Ro) -->
-          <polygon points="384,35 394,40 384,45" fill="#2ea043"/>
-          <text x="389" y="54" fill="#2ea043" font-size="10" font-weight="bold" text-anchor="middle">Io</text>
+          <!-- Io (abaixo do fio indo para Ro, fora da linha) -->
+          <line x1="380" y1="52" x2="404" y2="52" stroke="#2ea043" stroke-width="1.8"/>
+          <polygon points="400,48 408,52 400,56" fill="#2ea043"/>
+          <text x="394" y="65" fill="#2ea043" font-size="10" font-weight="bold" text-anchor="middle">Io</text>
         </g>
 
         <!-- Chave Q1 clicável para o terra -->
@@ -1040,19 +1046,21 @@ export const SVGS_LISTA1_P2 = {
           <text x="383" y="22" fill="#f59e0b" font-size="9" font-weight="bold" text-anchor="middle">&larr; Polaridade invertida</text>
         </g>
 
-        <!-- Sentidos fixos de referência das correntes (sempre visíveis): iQ1, iL, iD1, iC, Io -->
+        <!-- Sentidos fixos de referência das correntes (fora das linhas, sempre visíveis): iQ1, iL, iD1, iC, Io -->
         <g>
-          <!-- iQ1 (direita entrando em Q1) -->
-          <polygon points="80,35 90,40 80,45" fill="#f0883e"/>
-          <text x="78" y="29" fill="#f0883e" font-size="10" font-weight="bold" text-anchor="middle">iQ1</text>
-          <!-- iD1 (esquerda pelo diodo) -->
-          <polygon points="300,35 290,40 300,45" fill="#e3b341"/>
-          <text x="298" y="29" fill="#e3b341" font-size="10" font-weight="bold" text-anchor="middle">iD1</text>
-          <!-- iC (subindo do + inferior para o − superior) -->
+          <!-- iQ1 (acima do fio antes de Q1, fora da linha) -->
+          <line x1="62" y1="28" x2="90" y2="28" stroke="#f0883e" stroke-width="1.8"/>
+          <polygon points="86,24 94,28 86,32" fill="#f0883e"/>
+          <text x="78" y="21" fill="#f0883e" font-size="10" font-weight="bold" text-anchor="middle">iQ1</text>
+          <!-- iD1 (acima do fio após D1 apontando para a esquerda, fora da linha) -->
+          <line x1="316" y1="28" x2="288" y2="28" stroke="#e3b341" stroke-width="1.8"/>
+          <polygon points="292,24 284,28 292,32" fill="#e3b341"/>
+          <text x="300" y="21" fill="#e3b341" font-size="10" font-weight="bold" text-anchor="middle">iD1</text>
+          <!-- iC (subindo ao lado do capacitor) -->
           <line x1="357" y1="134" x2="357" y2="114" stroke="#a371f7" stroke-width="1.8"/>
           <polygon points="353,118 357,110 361,118" fill="#a371f7"/>
           <text x="364" y="128" fill="#a371f7" font-size="10" font-weight="bold">iC</text>
-          <!-- Io (subindo na carga Ro, do + para o −) -->
+          <!-- Io (subindo ao lado de Ro) -->
           <line x1="406" y1="142" x2="406" y2="122" stroke="#2ea043" stroke-width="1.8"/>
           <polygon points="402,126 406,118 410,126" fill="#2ea043"/>
           <text x="398" y="136" fill="#2ea043" font-size="10" font-weight="bold" text-anchor="end">Io</text>
