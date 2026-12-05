@@ -2558,7 +2558,15 @@ const EXERCICIOS_LISTA1_P2 = [
       </div>
       <div class="step-box">
         <div class="step-title">Item b) Razão Cíclica D, Correntes Io, Ig, IL, Resistência Ro e Regime</div>
+        <div class="step-desc"><p><strong>1. Como isolar \\(D\\) a partir do ganho estático do Buck-Boost:</strong></p></div>
+        <div class="math-block">\\[ \\frac{|V_o|}{V_g} = \\frac{D}{1 - D} \\]</div>
+        <div class="step-desc"><p>• Multiplicando em cruz e aplicando a distributiva:</p></div>
+        <div class="math-block">\\[ |V_o|(1 - D) = V_g \\cdot D \\implies |V_o| - |V_o|\\,D = V_g\\,D \\]</div>
+        <div class="step-desc"><p>• Reunindo os termos com \\(D\\) do mesmo lado e colocando \\(D\\) em evidência:</p></div>
+        <div class="math-block">\\[ |V_o| = V_g\\,D + |V_o|\\,D \\implies |V_o| = D\\,(V_g + |V_o|) \\]</div>
+        <div class="step-desc"><p>• Isolando \\(D\\) e substituindo \\(V_g = 24\\text{ V}\\) e \\(|V_o| = 36\\text{ V}\\):</p></div>
         <div class="math-block">\\[ D = \\frac{|V_o|}{V_g + |V_o|} = \\frac{36}{24 + 36} = \\frac{36}{60} = 0{,}60\\quad (60\\%) \\]</div>
+        <div class="step-desc"><p><strong>2. Corrente de saída \\(I_o\\) e resistência de carga \\(R_o\\):</strong></p></div>
         <div class="math-block">\\[ I_o = \\frac{P_o}{|V_o|} = \\frac{36}{36} = 1{,}00\\text{ A} \\qquad R_o = \\frac{|V_o|}{I_o} = \\frac{36}{1{,}00} = 36\\,\\Omega \\]</div>
         <div class="step-desc">Pelo método do professor (\\(I_g = P_o/V_g\\) e \\(I_L = I_g + I_o\\)):</div>
         <div class="math-block">\\[ I_g = \\frac{P_o}{V_g} = \\frac{36}{24} = 1{,}50\\text{ A} \\qquad I_L = I_g + I_o = 1{,}50 + 1{,}00 = 2{,}50\\text{ A} \\]</div>
