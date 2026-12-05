@@ -230,12 +230,15 @@ export const SVGS_LISTA1_P2 = {
 
       <!-- Diodo D1 fechando a malha à esquerda -->
       <line x1="342" y1="50" x2="388" y2="50" stroke="#f59e0b" stroke-width="2.4"/>
-      <line x1="342" y1="50" x2="342" y2="140" stroke="#f59e0b" stroke-width="2.4"/>
+      <line x1="342" y1="50" x2="342" y2="82" stroke="#f59e0b" stroke-width="2.4"/>
+      <line x1="333" y1="82" x2="351" y2="82" stroke="#f59e0b" stroke-width="2.4"/>
+      <polygon points="342,82 333,102 351,102" fill="var(--input-bg)" stroke="#f59e0b" stroke-width="2.1"/>
+      <line x1="342" y1="102" x2="342" y2="140" stroke="#f59e0b" stroke-width="2.4"/>
       <!-- Setas explícitas do caminho da corrente iL na Etapa 2 (FORA das linhas, 4 lados da malha) -->
-      <line x1="352" y1="106" x2="352" y2="82" stroke="#f59e0b" stroke-width="1.6"/>
-      <polygon points="349,85 352,79 355,85" fill="#f59e0b"/>
-      <text x="334" y="90" fill="#f59e0b" font-size="9" font-weight="bold" text-anchor="end">iL = iD1</text>
-      <text x="334" y="102" fill="var(--text-muted)" font-size="8" text-anchor="end">D1 ON (0 V)</text>
+      <line x1="358" y1="104" x2="358" y2="80" stroke="#f59e0b" stroke-width="1.6"/>
+      <polygon points="355,83 358,77 361,83" fill="#f59e0b"/>
+      <text x="328" y="90" fill="#f59e0b" font-size="9" font-weight="bold" text-anchor="end">iL = iD1</text>
+      <text x="328" y="102" fill="var(--text-muted)" font-size="8" text-anchor="end">D1 ON (0 V)</text>
 
       <line x1="352" y1="41" x2="374" y2="41" stroke="#f59e0b" stroke-width="1.6"/>
       <polygon points="371,38 377,41 371,44" fill="#f59e0b"/>
@@ -992,6 +995,15 @@ export const SVGS_LISTA1_P2 = {
       <text x="167" y="98" fill="#10b981" font-size="8.8" font-weight="bold">iQ1</text>
       <line x1="110" y1="138" x2="80" y2="138" stroke="#10b981" stroke-width="1.6"/>
       <polygon points="83,135 77,138 83,141" fill="#10b981"/>
+      <!-- Diodo D1 bloqueado na Etapa 1 (tracejado) -->
+      <g opacity="0.45">
+        <circle cx="150" cy="48" r="2.2" fill="var(--text-muted)"/>
+        <line x1="150" y1="48" x2="170" y2="48" stroke="var(--text-muted)" stroke-width="1.4" stroke-dasharray="3,2"/>
+        <polygon points="170,41 170,55 184,48" fill="var(--input-bg)" stroke="var(--text-muted)" stroke-width="1.6"/>
+        <line x1="184" y1="41" x2="184" y2="55" stroke="var(--text-muted)" stroke-width="1.8"/>
+        <line x1="184" y1="48" x2="206" y2="48" stroke="var(--text-muted)" stroke-width="1.4" stroke-dasharray="3,2"/>
+        <text x="177" y="36" fill="var(--text-muted)" font-size="8" text-anchor="middle">D1 OFF</text>
+      </g>
       <!-- Bloco C || Ro -->
       <rect x="206" y="54" width="54" height="68" rx="4" fill="none" stroke="#a371f7" stroke-width="1.5" stroke-dasharray="3,2"/>
       <text x="233" y="82" fill="#a371f7" font-size="9" font-weight="bold" text-anchor="middle">C supre</text>
@@ -1011,11 +1023,15 @@ export const SVGS_LISTA1_P2 = {
       <text x="352" y="36" fill="#2ea043" font-size="10" font-weight="bold" text-anchor="middle">+</text>
       <text x="404" y="36" fill="#f85149" font-size="10" font-weight="bold" text-anchor="middle">−</text>
       <text x="378" y="66" fill="#f85149" font-size="9.2" font-weight="bold" text-anchor="middle">vL = Vg − Vo</text>
-      <line x1="402" y1="48" x2="512" y2="48" stroke="#e3b341" stroke-width="2.2"/>
-      <text x="458" y="34" fill="#e3b341" font-size="9" font-weight="bold" text-anchor="middle">D1 ON (iD1 = iL)</text>
+      <line x1="402" y1="48" x2="444" y2="48" stroke="#e3b341" stroke-width="2.2"/>
+      <!-- Diodo D1 conduzindo (apontando para a direita) -->
+      <polygon points="444,40 444,56 462,48" fill="var(--input-bg)" stroke="#e3b341" stroke-width="2"/>
+      <line x1="462" y1="40" x2="462" y2="56" stroke="#e3b341" stroke-width="2.4"/>
+      <line x1="462" y1="48" x2="512" y2="48" stroke="#e3b341" stroke-width="2.2"/>
       <!-- Setas da corrente iL (fora das linhas, sentido horário) -->
-      <line x1="440" y1="39" x2="474" y2="39" stroke="#e3b341" stroke-width="1.6"/>
-      <polygon points="471,36 477,39 471,42" fill="#e3b341"/>
+      <line x1="438" y1="35" x2="472" y2="35" stroke="#e3b341" stroke-width="1.6"/>
+      <polygon points="469,32 475,35 469,38" fill="#e3b341"/>
+      <text x="454" y="68" fill="#e3b341" font-size="8.6" font-weight="bold" text-anchor="middle">D1 ON (iD1=iL)</text>
       <rect x="498" y="68" width="28" height="36" rx="3" fill="none" stroke="#2ea043" stroke-width="1.8"/>
       <text x="512" y="90" fill="#2ea043" font-size="9.5" font-weight="bold" text-anchor="middle">Vo</text>
       <text x="532" y="75" fill="#2ea043" font-size="9.5" font-weight="bold">+</text>
@@ -1219,6 +1235,15 @@ export const SVGS_LISTA1_P2 = {
       <!-- Seta retorno inferior -->
       <line x1="104" y1="138" x2="72" y2="138" stroke="#10b981" stroke-width="1.6"/>
       <polygon points="75,135 69,138 75,141" fill="#10b981"/>
+      <!-- Diodo D1 bloqueado na Etapa 1 (apontando para a esquerda, tracejado) -->
+      <g opacity="0.45">
+        <circle cx="140" cy="48" r="2.2" fill="var(--text-muted)"/>
+        <line x1="140" y1="48" x2="162" y2="48" stroke="var(--text-muted)" stroke-width="1.4" stroke-dasharray="3,2"/>
+        <line x1="162" y1="41" x2="162" y2="55" stroke="var(--text-muted)" stroke-width="1.8"/>
+        <polygon points="162,48 176,41 176,55" fill="var(--input-bg)" stroke="var(--text-muted)" stroke-width="1.6"/>
+        <line x1="176" y1="48" x2="200" y2="48" stroke="var(--text-muted)" stroke-width="1.4" stroke-dasharray="3,2"/>
+        <text x="169" y="36" fill="var(--text-muted)" font-size="8" text-anchor="middle">D1 OFF</text>
+      </g>
       <!-- Bloco C || Ro -->
       <rect x="200" y="54" width="60" height="68" rx="4" fill="none" stroke="#a371f7" stroke-width="1.5" stroke-dasharray="3,2"/>
       <text x="230" y="82" fill="#a371f7" font-size="9" font-weight="bold" text-anchor="middle">C supre</text>
@@ -1237,11 +1262,17 @@ export const SVGS_LISTA1_P2 = {
       <line x1="376" y1="76" x2="376" y2="98" stroke="#e3b341" stroke-width="1.6"/>
       <polygon points="373,95 376,101 379,95" fill="#e3b341"/>
       <text x="383" y="91" fill="#e3b341" font-size="8.8" font-weight="bold">iL</text>
-      <line x1="356" y1="48" x2="495" y2="48" stroke="#e3b341" stroke-width="2.2"/>
+      <!-- Diodo D1 conduzindo (catodo à esquerda, anodo à direita) -->
+      <line x1="356" y1="48" x2="416" y2="48" stroke="#e3b341" stroke-width="2.2"/>
+      <line x1="416" y1="40" x2="416" y2="56" stroke="#e3b341" stroke-width="2.4"/>
+      <polygon points="416,48 434,40 434,56" fill="var(--input-bg)" stroke="#e3b341" stroke-width="2"/>
+      <line x1="434" y1="48" x2="495" y2="48" stroke="#e3b341" stroke-width="2.2"/>
       <!-- Seta topo apontando para a esquerda (iD1 = iL) -->
-      <line x1="444" y1="39" x2="410" y2="39" stroke="#e3b341" stroke-width="1.6"/>
-      <polygon points="413,36 407,39 413,42" fill="#e3b341"/>
-      <text x="426" y="34" fill="#e3b341" font-size="8.8" font-weight="bold" text-anchor="middle">D1 ON (iD1 = iL)</text>
+      <line x1="444" y1="35" x2="408" y2="35" stroke="#e3b341" stroke-width="1.6"/>
+      <polygon points="411,32 405,35 411,38" fill="#e3b341"/>
+      <text x="425" y="68" fill="#e3b341" font-size="8.5" font-weight="bold" text-anchor="middle">D1 ON (iD1=iL)</text>
+      <text x="425" y="96" fill="var(--text-muted)" font-size="7.3" text-anchor="middle">Pol. física de L inverte</text>
+      <text x="425" y="106" fill="var(--text-muted)" font-size="7.3" text-anchor="middle">(− cima / + baixo) p/ D1</text>
       <rect x="479" y="68" width="32" height="36" rx="3" fill="none" stroke="#2ea043" stroke-width="1.8"/>
       <text x="495" y="90" fill="#2ea043" font-size="9.5" font-weight="bold" text-anchor="middle">|Vo|</text>
       <text x="518" y="74" fill="#f85149" font-size="10" font-weight="bold">−</text>
@@ -1447,11 +1478,15 @@ export const SVGS_LISTA1_P2 = {
       <text x="342" y="64" fill="#f85149" font-size="9.5" font-weight="bold" text-anchor="middle">iQ1 = 0</text>
       <text x="342" y="84" fill="#a371f7" font-size="9.2" font-weight="bold" text-anchor="middle">vL1 = −(N1/N2)Vo</text>
       <text x="342" y="104" fill="var(--text-muted)" font-size="8.8" text-anchor="middle">Fonte VG isolada</text>
-      <line x1="402" y1="46" x2="515" y2="46" stroke="#e3b341" stroke-width="2.2"/>
+      <!-- Diodo D conduzindo no secundário (apontando para a direita) -->
+      <line x1="402" y1="46" x2="447" y2="46" stroke="#e3b341" stroke-width="2.2"/>
+      <polygon points="447,38 447,54 465,46" fill="var(--input-bg)" stroke="#2ea043" stroke-width="2"/>
+      <line x1="465" y1="38" x2="465" y2="54" stroke="#2ea043" stroke-width="2.4"/>
+      <line x1="465" y1="46" x2="515" y2="46" stroke="#e3b341" stroke-width="2.2"/>
       <!-- Setas da corrente iD no secundário (fora das linhas) -->
-      <line x1="438" y1="38" x2="472" y2="38" stroke="#e3b341" stroke-width="1.6"/>
-      <polygon points="469,35 475,38 469,41" fill="#e3b341"/>
-      <text x="456" y="34" fill="#2ea043" font-size="8.8" font-weight="bold" text-anchor="middle">D ON (iD)</text>
+      <line x1="438" y1="34" x2="474" y2="34" stroke="#e3b341" stroke-width="1.6"/>
+      <polygon points="471,31 477,34 471,37" fill="#e3b341"/>
+      <text x="456" y="66" fill="#2ea043" font-size="8.6" font-weight="bold" text-anchor="middle">D ON (iD)</text>
       <path d="M402,54 A6,6 0 0 0 402,66 A6,6 0 0 0 402,78 A6,6 0 0 0 402,90 A6,6 0 0 0 402,102" fill="none" stroke="#f0883e" stroke-width="2.2"/>
       <line x1="402" y1="46" x2="402" y2="54" stroke="#e3b341" stroke-width="2.2"/>
       <line x1="402" y1="102" x2="402" y2="122" stroke="#e3b341" stroke-width="2.2"/>
@@ -2271,6 +2306,7 @@ const EXERCICIOS_LISTA1_P2 = [
             <li><strong>Regra de ouro:</strong> percorra a malha acompanhando a corrente \\(i_L\\); o sinal por onde você <strong>entra</strong> no componente é o sinal que vai na equação.</li>
             <li><strong>Etapa 1 (sentido horário):</strong> subindo por \\(V_g\\) você entra pelo <strong>−</strong> (\\(-V_g\\)), passa por \\(Q_1\\) fechada (\\(0\\text{ V}\\)) e descendo por \\(L\\) entra pelo <strong>+</strong> (\\(+v_L\\)) \\(\\Rightarrow -V_g + v_L = 0 \\Rightarrow v_L = V_g > 0\\).</li>
             <li><strong>Etapa 2 (sentido anti-horário):</strong> descendo por \\(L\\) entra pelo <strong>+</strong> (\\(+v_L\\)), segue pela base e sobe pela saída entrando pelo terminal <strong>+</strong> inferior da carga (\\(+|V_o|\\)) e volta por \\(D_1\\) (\\(0\\text{ V}\\)) \\(\\Rightarrow v_L + |V_o| = 0 \\Rightarrow v_L = -|V_o| = V_o < 0\\).</li>
+            <li><strong>Atenção à polaridade em \\(L\\) na Etapa 2:</strong> os sinais <strong>+</strong> (em cima) e <strong>−</strong> (embaixo) mantêm a convenção passiva fixa da Etapa 1 (por isso \\(v_L = -|V_o| < 0\\)). Fisicamente, a polaridade instantânea sobre o indutor inverte (<strong>−</strong> em cima e <strong>+</strong> embaixo) para polarizar diretamente o diodo \\(D_1\\).</li>
           </ol>
         </div>
       </div>
