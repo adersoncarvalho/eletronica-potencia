@@ -2409,9 +2409,14 @@ const EXERCICIOS_LISTA1_P2 = [
         <div class="math-block">\\[ i_{D1}(t) = i_C(t) + i_o(t) \\]</div>
         <div class="step-desc"><p>2. Aplicamos o <strong>valor médio em um período \\(T\\)</strong>. Pela regra do capacitor em regime permanente (balanço de carga), \\(\\langle i_C(t) \\rangle = 0\\) — logo \\(I_{D1} = I_o\\). Como \\(D_1\\) conduz \\(i_L\\) só durante a fração \\((1 - D)\\) do período:</p></div>
         <div class="math-block">\\[ I_o = I_{D1} = I_L(1 - D) \\implies I_L = \\frac{I_o}{1 - D} \\]</div>
-        <div class="step-desc"><p>3. <strong>Corrente média na entrada:</strong> a fonte só entrega corrente quando \\(Q_1\\) está fechada (fração \\(D\\) do período), logo \\(I_g = I_{Q1} = I_L \\cdot D\\).</p>
-        <p>4. <strong>Somando \\(I_g + I_o\\) e colocando \\(I_L\\) em evidência:</strong></p></div>
-        <div class="math-block">\\[ I_g + I_o = I_L \\cdot D + I_L(1 - D) = I_L(D + 1 - D) = I_L \\implies I_L = I_g + I_o = \\frac{P_o}{V_g} + \\frac{P_o}{|V_o|} \\]</div>
+        <div class="step-desc"><p>3. <strong>Corrente média na entrada:</strong> a fonte só entrega corrente quando \\(Q_1\\) está fechada (fração \\(D\\) do período):</p></div>
+        <div class="math-block">\\[ I_g = I_{Q1} = I_L \\cdot D \\]</div>
+        <div class="step-desc"><p>4. <strong>Somando \\(I_g\\) (passo 3) com \\(I_o\\) (passo 2):</strong></p></div>
+        <div class="math-block">\\[ I_g + I_o = I_L \\cdot D + I_L(1 - D) \\]</div>
+        <div class="step-desc"><p>5. <strong>Colocando \\(I_L\\) em evidência</strong> (os termos \\(+D\\) e \\(-D\\) se cancelam):</p></div>
+        <div class="math-block">\\[ I_g + I_o = I_L(D + 1 - D) = I_L \\cdot 1 \\implies I_L = I_g + I_o \\]</div>
+        <div class="step-desc"><p>6. <strong>Escrevendo em função da potência \\(P_o\\)</strong> (conversor ideal: \\(P_g = P_o \\Rightarrow I_g = P_o / V_g\\) e \\(I_o = P_o / |V_o|\\)):</p></div>
+        <div class="math-block">\\[ I_L = I_g + I_o = \\frac{P_o}{V_g} + \\frac{P_o}{|V_o|} \\]</div>
       </div>
       <div class="step-box">
         <div class="step-title">Item g) Ganho estático M = Vo/Vg pelo balanço volt-segundo</div>
