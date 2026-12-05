@@ -2558,8 +2558,8 @@ const EXERCICIOS_LISTA1_P2 = [
       </div>
       <div class="step-box">
         <div class="step-title">Item b) Razão Cíclica D, Correntes Io, Ig, IL, Resistência Ro e Regime</div>
-        <div class="step-desc"><p><strong>1. Como isolar \\(D\\) a partir do ganho estático do Buck-Boost:</strong></p></div>
-        <div class="math-block">\\[ \\frac{|V_o|}{V_g} = \\frac{D}{1 - D} \\]</div>
+        <div class="step-desc"><p><strong>1. Como isolar \\(D\\) a partir do ganho estático do Buck-Boost:</strong> partimos da equação completa (com o sinal negativo da polaridade invertida, onde \\(V_o = -|V_o| = -36\\text{ V}\\)) e multiplicamos os dois lados por \\((-1)\\), cancelando o sinal negativo:</p></div>
+        <div class="math-block">\\[ \\frac{V_o}{V_g} = -\\frac{D}{1 - D} \\implies \\frac{-|V_o|}{V_g} = -\\frac{D}{1 - D} \\implies \\frac{|V_o|}{V_g} = \\frac{D}{1 - D} \\]</div>
         <div class="step-desc"><p>• Multiplicando em cruz e aplicando a distributiva:</p></div>
         <div class="math-block">\\[ |V_o|(1 - D) = V_g \\cdot D \\implies |V_o| - |V_o|\\,D = V_g\\,D \\]</div>
         <div class="step-desc"><p>• Reunindo os termos com \\(D\\) do mesmo lado e colocando \\(D\\) em evidência:</p></div>
