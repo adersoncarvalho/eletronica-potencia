@@ -593,6 +593,68 @@ export const SVGS_LISTA1_P2 = {
     </svg>
   `,
 
+  no_saida_lkc_buckboost: `
+    <svg viewBox="0 0 540 165" class="study-svg" role="img" aria-label="Recorte do circuito Buck-Boost destacando o nó de saída com diodo D1 invertido para a LKC">
+      <rect x="6" y="6" width="528" height="153" rx="8" fill="var(--input-bg)" stroke="var(--card-border)"/>
+      <text x="270" y="24" fill="var(--text-title)" font-size="11" font-weight="bold" text-anchor="middle">Recorte do Circuito Buck-Boost — Nó de Saída (LKC: o que entra = o que sai)</text>
+
+      <!-- Fio vindo do nó Q1/L -->
+      <line x1="28" y1="62" x2="86" y2="62" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="4,3"/>
+      <text x="56" y="54" fill="var(--text-muted)" font-size="9" text-anchor="middle">para L / Q1</text>
+
+      <!-- Diodo D1 apontando para a ESQUERDA (catodo à esquerda) -->
+      <line x1="86" y1="49" x2="86" y2="75" stroke="#e3b341" stroke-width="2.8"/>
+      <polygon points="86,62 114,49 114,75" fill="none" stroke="#e3b341" stroke-width="2.4"/>
+      <text x="100" y="42" fill="#e3b341" font-size="11" font-weight="bold" text-anchor="middle">D1</text>
+
+      <!-- Fio do Nó de Saída até o Diodo com seta iD1(t) FORA da linha (para a esquerda) -->
+      <line x1="114" y1="62" x2="262" y2="62" stroke="#10b981" stroke-width="2.6"/>
+      <line x1="216" y1="51" x2="172" y2="51" stroke="#10b981" stroke-width="1.9"/>
+      <polygon points="176,47 167,51 176,55" fill="#10b981"/>
+      <text x="194" y="44" fill="#10b981" font-size="10.5" font-weight="bold" text-anchor="middle">iD1(t)</text>
+      <text x="194" y="76" fill="#10b981" font-size="9" text-anchor="middle">SAI do nó</text>
+
+      <!-- Nó de Saída destacado -->
+      <circle cx="262" cy="62" r="11" fill="rgba(245, 158, 11, 0.22)" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="3,2"/>
+      <circle cx="262" cy="62" r="4.5" fill="#f59e0b"/>
+      <text x="262" y="42" fill="#f59e0b" font-size="10" font-weight="bold" text-anchor="middle">Nó de Saída</text>
+
+      <!-- Ramo do Capacitor C (seta subindo FORA da linha, entrando no nó) -->
+      <line x1="262" y1="62" x2="262" y2="98" stroke="#a371f7" stroke-width="2.4"/>
+      <line x1="250" y1="92" x2="250" y2="74" stroke="#a371f7" stroke-width="1.8"/>
+      <polygon points="246,78 250,70 254,78" fill="#a371f7"/>
+      <line x1="244" y1="98" x2="280" y2="98" stroke="#38bdf8" stroke-width="2.6"/>
+      <line x1="244" y1="108" x2="280" y2="108" stroke="#38bdf8" stroke-width="2.6"/>
+      <line x1="262" y1="108" x2="262" y2="138" stroke="var(--text-main)" stroke-width="2"/>
+      <text x="290" y="107" fill="#38bdf8" font-size="11" font-weight="bold">C</text>
+      <text x="242" y="88" fill="#a371f7" font-size="10.5" font-weight="bold" text-anchor="end">iC(t)</text>
+      <text x="242" y="124" fill="#a371f7" font-size="8.8" text-anchor="end">entra no nó</text>
+      <text x="242" y="135" fill="#a371f7" font-size="8.5" text-anchor="end">(⟨iC⟩ = 0)</text>
+
+      <!-- Ramo da Carga Ro (seta para a esquerda FORA da linha, entrando no nó) -->
+      <line x1="262" y1="62" x2="405" y2="62" stroke="#e3b341" stroke-width="2.4"/>
+      <line x1="370" y1="51" x2="330" y2="51" stroke="#e3b341" stroke-width="1.9"/>
+      <polygon points="334,47 325,51 334,55" fill="#e3b341"/>
+      <line x1="405" y1="62" x2="405" y2="82" stroke="#e3b341" stroke-width="2.4"/>
+      <polyline points="405,82 397,87 413,94 397,101 413,108 397,115 413,122 405,127" fill="none" stroke="#e3b341" stroke-width="2.2"/>
+      <line x1="405" y1="127" x2="405" y2="138" stroke="var(--text-main)" stroke-width="2"/>
+      <text x="352" y="44" fill="#e3b341" font-size="10.5" font-weight="bold" text-anchor="middle">io(t) ≈ Io</text>
+      <text x="424" y="75" fill="#f85149" font-size="11" font-weight="bold">−</text>
+      <text x="424" y="106" fill="#e3b341" font-size="11" font-weight="bold">Ro</text>
+      <text x="424" y="134" fill="#2ea043" font-size="11" font-weight="bold">+</text>
+
+      <!-- Barra de retorno -->
+      <line x1="28" y1="138" x2="405" y2="138" stroke="var(--text-main)" stroke-width="2"/>
+      <circle cx="262" cy="138" r="3" fill="var(--text-title)"/>
+
+      <!-- Resumo visual da equação -->
+      <rect x="444" y="48" width="80" height="62" rx="6" fill="rgba(16, 185, 129, 0.12)" stroke="#10b981" stroke-width="1.3"/>
+      <text x="484" y="64" fill="#10b981" font-size="9" font-weight="bold" text-anchor="middle">LKC no nó:</text>
+      <text x="484" y="81" fill="var(--text-title)" font-size="9.5" font-weight="bold" text-anchor="middle">iD1 = iC + io</text>
+      <text x="484" y="99" fill="#a371f7" font-size="9.5" font-weight="bold" text-anchor="middle">iC = iD1 − Io</text>
+    </svg>
+  `,
+
   buck_onda_il_iq1_id1: `
     <svg viewBox="0 0 540 286" class="study-svg" role="img" aria-label="Três gráficos alinhados: iL(t), iQ1(t) e iD1(t) no Buck">
       <!-- 1. iL(t) -->
@@ -1739,6 +1801,7 @@ const EXERCICIOS_LISTA1_P2 = [
       </div>
       <div class="step-box">
         <div class="step-title">Item f) Valor médio de iL pela LKC no nó de saída</div>
+        ${SVGS_LISTA1_P2.no_saida_lkc_buck}
         <div class="step-desc">
           <p><strong>Passo a passo de como chegamos em \\(I_L = I_o\\):</strong></p>
           <p>1. <strong>Lei das Correntes de Kirchhoff (LKC) no nó de saída</strong> (onde o indutor encontra o capacitor \\(C\\) e a carga \\(R_o\\)): tudo o que entra no nó sai dividido entre o capacitor e a carga:</p>
@@ -2046,6 +2109,7 @@ const EXERCICIOS_LISTA1_P2 = [
       </div>
       <div class="step-box">
         <div class="step-title">Item f) Valor médio de iL pela corrente no diodo e relação com Ig</div>
+        ${SVGS_LISTA1_P2.no_saida_lkc_diodo}
         <div class="step-desc">
           <p><strong>Passo a passo de como chegamos em \\(I_L\\):</strong></p>
           <p>1. <strong>Lei das Correntes de Kirchhoff (LKC) no nó de saída:</strong> quem chega no nó de saída é a corrente do diodo \\(i_{D1}(t)\\), que se divide entre o capacitor e a carga:</p>
@@ -2337,6 +2401,7 @@ const EXERCICIOS_LISTA1_P2 = [
       </div>
       <div class="step-box">
         <div class="step-title">Item f) Valor médio de iL e demonstração de IL = Ig + Io</div>
+        ${SVGS_LISTA1_P2.no_saida_lkc_buckboost}
         <div class="step-desc">
           <p><strong>Passo a passo de como chegamos em \\(I_L = I_g + I_o\\):</strong></p>
           <p>1. <strong>Lei das Correntes de Kirchhoff (LKC) no nó de saída:</strong> quem chega ao conjunto \\(C \\parallel R_o\\) é a corrente do diodo \\(i_{D1}(t)\\), que se divide entre o capacitor e a carga:</p>
@@ -2416,7 +2481,7 @@ const EXERCICIOS_LISTA1_P2 = [
       </div>
       <div class="step-box">
         <div class="step-title">Item b) Equação de iC e etapa em que o capacitor alimenta a carga sozinho</div>
-        ${SVGS_LISTA1_P2.no_saida_lkc_diodo}
+        ${SVGS_LISTA1_P2.no_saida_lkc_buckboost}
         <div class="step-desc">
           <p><strong>Como chegamos em \\(i_C(t) = i_{D1}(t) - I_o\\) (olhando o nó destacado acima):</strong></p>
           <p>1. Pela <strong>LKC no nó de saída</strong>, a corrente do diodo \\(i_{D1}(t)\\) se divide entre o capacitor e a carga: \\(i_{D1}(t) = i_C(t) + i_o(t)\\).</p>
