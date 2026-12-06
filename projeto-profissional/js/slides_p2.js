@@ -4,7 +4,7 @@
 // ============================================================================
 
 import { SVGS_LISTA1_P2 } from './lista1_p2.js?v=6.3';
-import { SVGS_LISTA3_P2 } from './lista3_p2.js?v=3.7';
+import { SVGS_LISTA3_P2 } from './lista3_p2.js?v=3.8';
 
 const SVGS_SLIDES_P2 = {
   pwm_comparador: `

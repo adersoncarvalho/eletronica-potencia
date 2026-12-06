@@ -246,14 +246,14 @@ const EXERCICIOS_LISTA3_P2 = [
       <div class="step-box">
         <div class="step-title">Resposta Direta e Clara</div>
         <div class="step-desc">
-          <p>O gradador é um conversor CA-CA que controla o valor eficaz da tensão — e, consequentemente, a potência — entregue a uma carga alimentada pela rede alternada. Sua conversão é chamada de <strong>direta</strong> porque transforma CA em CA em um único estágio, sem precisar retificar para CC e depois inverter novamente para CA. A frequência fundamental da tensão na carga continua <strong>exatamente igual à frequência da rede</strong> (por exemplo, \\(60\\text{ Hz}\\)), alterando-se apenas o valor eficaz.</p>
+          <p>O gradador é um conversor CA-CA que controla o valor eficaz da tensão e a potência entregue a uma carga alimentada pela rede alternada. Sua conversão é <strong>direta</strong> porque transforma CA em CA em um único estágio, sem estágio CC intermediário. A frequência da tensão de saída continua <strong>igual à frequência da rede</strong> (por exemplo, \\(60\\text{ Hz}\\)), variando apenas o valor eficaz.</p>
         </div>
         <div class="study-memorize-box">
           <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
           <ol class="study-memorize-list">
-            <li><strong>O que controla:</strong> o valor eficaz da tensão \\(V_{o,\\text{ef}}\\) (e a potência na carga).</li>
-            <li><strong>Por que é direta:</strong> vai de CA para CA direto, sem estágio/barramento CC no meio.</li>
-            <li><strong>Frequência de saída:</strong> não muda — permanece igual à frequência da rede (\\(f_o = f_{\\text{rede}}\\)).</li>
+            <li><strong>O que controla:</strong> valor eficaz da tensão \\(V_{o,\\text{ef}}\\) e a potência na carga.</li>
+            <li><strong>Por que é direta:</strong> vai de CA para CA em um único estágio, sem barramento CC no meio.</li>
+            <li><strong>Frequência de saída:</strong> não muda, permanece igual à da rede (\\(f_o = f_{\\text{rede}}\\)).</li>
           </ol>
         </div>
       </div>
@@ -309,8 +309,8 @@ const EXERCICIOS_LISTA3_P2 = [
       <div class="step-box">
         <div class="step-title">Comparação Direta e Critério de Escolha</div>
         <div class="step-desc">
-          <p>O gradador com <strong>TRIAC</strong> é usado em circuitos com correntes de <strong>até 50 A</strong>, trazendo encapsulamento único e apenas <strong>1 terminal de controle (gatilho)</strong> — o que simplifica e barateia o disparo —, porém concentra toda a dissipação de potência dos dois semiciclos em um único componente. Já a estrutura com <strong>dois SCRs em antiparalelo</strong> é usada para <strong>correntes maiores (acima de 50 A)</strong>, <strong>facilita a dissipação de potência</strong> (cada tiristor conduz apenas um semiciclo) e permite controle independente de cada dispositivo, embora exija <strong>2 terminais de controle</strong> isolados.</p>
-          <p><strong>Quando escolher cada um:</strong> escolhe-se o <strong>TRIAC</strong> em aplicações de baixa/média potência (até 50 A) onde simplicidade e custo são prioritários (dimmers, ventiladores, pequenos aquecedores); escolhem-se <strong>dois SCRs em antiparalelo</strong> em aplicações industriais de alta corrente/potência (fornos industriais, soft-starters), onde maior capacidade de corrente e melhor dissipação térmica são indispensáveis.</p>
+          <p>O gradador com <strong>TRIAC</strong> atende correntes de <strong>até 50 A</strong>, possui encapsulamento único e apenas <strong>1 terminal de controle</strong>, o que simplifica e barateia o circuito, mas concentra toda a dissipação térmica em um só componente. Já o gradador com <strong>dois SCRs em antiparalelo</strong> suporta <strong>correntes maiores (acima de 50 A)</strong>, <strong>facilita a dissipação de potência</strong> (dividida entre dois tiristores) e oferece controle independente, mas exige <strong>2 terminais de controle</strong> isolados.</p>
+          <p><strong>Escolha:</strong> usa-se <strong>TRIAC</strong> em baixa/média potência (até 50 A) por custo e simplicidade (dimmers e pequenos aquecedores), e <strong>dois SCRs</strong> em alta potência industrial (fornos e soft-starters) pela maior corrente e melhor dissipação térmica.</p>
         </div>
         <div class="study-memorize-box">
           <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
@@ -352,8 +352,8 @@ const EXERCICIOS_LISTA3_P2 = [
       <div class="step-box">
         <div class="step-title">Funcionamento Detalhado Passo a Passo</div>
         <div class="step-desc">
-          <p>No controle por ângulo de fase, o circuito de controle detecta cada passagem por zero da tensão da rede e espera um <strong>ângulo de atraso \\(\\alpha\\)</strong> (entre \\(0^\\circ\\) e \\(180^\\circ\\)) antes de enviar o pulso de disparo ao gatilho. No semiciclo positivo, dispara-se em \\(\\omega t = \\alpha\\) e a carga recebe tensão até \\(\\pi\\), quando a corrente zera e o tiristor bloqueia naturalmente (comutação natural). No semiciclo negativo, repete-se o processo de forma simétrica em \\(\\omega t = \\pi + \\alpha\\) até \\(2\\pi\\).</p>
-          <p>Variando \\(\\alpha\\), controla-se a fração da senoide entregue à carga: para \\(\\alpha = 0^\\circ\\) a tensão é máxima (\\(100\\%\\)), e para \\(\\alpha = 180^\\circ\\) a saída é nula. A vantagem é o controle contínuo e rápido (muito usado em dimmers e motores); a desvantagem é que os degraus bruscos no meio da senoide geram <strong>conteúdo harmônico e interferência eletromagnética (EMI)</strong>.</p>
+          <p>No controle por ângulo de fase, o circuito aguarda um <strong>ângulo de atraso \\(\\alpha\\)</strong> (de \\(0^\\circ\\) a \\(180^\\circ\\)) após cada passagem por zero da rede antes de disparar o tiristor. No semiciclo positivo, o disparo ocorre em \\(\\omega t = \\alpha\\) e a condução segue até \\(\\pi\\), quando a corrente zera e a chave bloqueia naturalmente; no semiciclo negativo, repete-se de forma simétrica em \\(\\omega t = \\pi + \\alpha\\) até \\(2\\pi\\).</p>
+          <p>Quanto maior \\(\\alpha\\), menor a tensão eficaz entregue à carga (\\(\\alpha = 0^\\circ\\) entrega \\(100\\%\\) e \\(\\alpha = 180^\\circ\\) entrega \\(0\\%\\)). A resposta é rápida, mas o corte brusco da senoide gera <strong>harmônicos e interferência eletromagnética (EMI)</strong>.</p>
         </div>
         <div class="study-memorize-box">
           <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
@@ -395,8 +395,8 @@ const EXERCICIOS_LISTA3_P2 = [
       <div class="step-box">
         <div class="step-title">Funcionamento Detalhado Passo a Passo</div>
         <div class="step-desc">
-          <p>No controle por ciclos inteiros (também chamado de controle liga-desliga ou por trem de pulsos), o gradador não "fatia" a senoide no meio. Em vez disso, ele dispara sempre no <strong>cruzamento por zero</strong> da tensão da rede, deixando passar <strong>\\(N\\) ciclos completos</strong> para a carga (\\(t_{\\text{ON}} = N \\cdot T\\)) e depois mantendo a chave bloqueada durante <strong>\\(M\\) ciclos completos</strong> (\\(t_{\\text{OFF}} = M \\cdot T\\)), repetindo esse padrão com período de controle \\(T_c = (N + M)T\\).</p>
-          <p>Ajustando a proporção \\(N / (N + M)\\), varia-se o valor eficaz \\(V_{o,\\text{ef}} = V_{g,\\text{ef}}\\sqrt{N/(N+M)}\\) e a potência média entregue à carga. Como a comutação ocorre sempre em tensão zero, praticamente não há degraus bruscos, reduzindo drasticamente os <strong>harmônicos e o ruído eletromagnético (EMI)</strong>. Por outro lado, como a carga fica vários ciclos desligada, só é indicado para sistemas com <strong>alta inércia térmica</strong> (fornos e aquecedores), não servindo para iluminação (causaria pisca-pisca/flicker).</p>
+          <p>No controle por ciclos inteiros, o gradador não corta a senoide no meio. Ele dispara sempre no <strong>cruzamento por zero</strong> da tensão da rede, liberando <strong>\\(N\\) ciclos completos</strong> para a carga e bloqueando durante <strong>\\(M\\) ciclos completos</strong>, em um período total de controle \\(T_c = (N + M)T\\).</p>
+          <p>Variando a relação \\(N / (N + M)\\), ajusta-se a tensão eficaz \\(V_{o,\\text{ef}} = V_{g,\\text{ef}}\\sqrt{N/(N+M)}\\) e a potência média. Como o chaveamento ocorre sempre no zero, praticamente <strong>não há distorção harmônica</strong> e o fator de potência é unitário em carga resistiva, sendo ideal para sistemas de <strong>dinâmica lenta</strong> (fornos e aquecedores), mas inadequado para iluminação por causar cintilação.</p>
         </div>
         <div class="study-memorize-box">
           <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
