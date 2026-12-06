@@ -70,23 +70,23 @@ export const SVGS_LISTA3_P2 = {
       <line x1="372" y1="48" x2="372" y2="88" stroke="var(--text-main)" stroke-width="1.9"/>
       <line x1="444" y1="48" x2="444" y2="88" stroke="var(--text-main)" stroke-width="1.9"/>
 
-      <!-- SCR T1 (ramo superior, aponta para direita) -->
+      <!-- SCR T1 (ramo superior, aponta para direita — gatilho saindo do centro da barra do catodo) -->
       <line x1="372" y1="48" x2="396" y2="48" stroke="var(--text-main)" stroke-width="1.9"/>
       <polygon points="396,39 396,57 418,48" fill="#e3b341"/>
       <line x1="418" y1="39" x2="418" y2="57" stroke="#e3b341" stroke-width="2.5"/>
-      <polyline points="418,42 425,35 425,29" fill="none" stroke="#e3b341" stroke-width="1.8"/>
+      <polyline points="418,48 425,41 425,32" fill="none" stroke="#e3b341" stroke-width="1.8"/>
       <line x1="418" y1="48" x2="444" y2="48" stroke="var(--text-main)" stroke-width="1.9"/>
-      <text x="407" y="36" fill="#e3b341" font-size="9.5" font-weight="bold" text-anchor="middle">T1</text>
-      <text x="431" y="35" fill="#e3b341" font-size="8.5" font-weight="bold">G1</text>
+      <text x="407" y="34" fill="#e3b341" font-size="9.5" font-weight="bold" text-anchor="middle">T1</text>
+      <text x="431" y="36" fill="#e3b341" font-size="8.5" font-weight="bold">G1</text>
 
-      <!-- SCR T2 (ramo inferior, aponta para esquerda) -->
+      <!-- SCR T2 (ramo inferior, aponta para esquerda — gatilho saindo do centro da barra do catodo) -->
       <line x1="372" y1="88" x2="398" y2="88" stroke="var(--text-main)" stroke-width="1.9"/>
       <line x1="398" y1="79" x2="398" y2="97" stroke="#58a6ff" stroke-width="2.5"/>
       <polygon points="420,79 420,97 398,88" fill="#58a6ff"/>
-      <polyline points="398,94 391,101 391,107" fill="none" stroke="#58a6ff" stroke-width="1.8"/>
+      <polyline points="398,88 391,95 391,104" fill="none" stroke="#58a6ff" stroke-width="1.8"/>
       <line x1="420" y1="88" x2="444" y2="88" stroke="var(--text-main)" stroke-width="1.9"/>
       <text x="411" y="109" fill="#58a6ff" font-size="9.5" font-weight="bold" text-anchor="middle">T2</text>
-      <text x="386" y="109" fill="#58a6ff" font-size="8.5" font-weight="bold" text-anchor="end">G2</text>
+      <text x="386" y="107" fill="#58a6ff" font-size="8.5" font-weight="bold" text-anchor="end">G2</text>
 
       <!-- Seta de corrente io(t) FORA da linha -->
       <line x1="454" y1="57" x2="484" y2="57" stroke="#10b981" stroke-width="1.8"/>
