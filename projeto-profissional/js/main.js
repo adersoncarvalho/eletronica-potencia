@@ -55,7 +55,7 @@ import {
   renderizarSlidesP2,
   selecionarTopologiaSlidesP2,
   obterConfigSimulacaoSlidesP2
-} from './slides_p2.js?v=3.8';
+} from './slides_p2.js?v=3.9';
 
 import {
   renderizarAulasSala,
@@ -82,7 +82,7 @@ import {
   togglePassoIndividualLista3P2,
   filtrarLista3P2,
   obterConfigSimulacaoLista3P2
-} from './lista3_p2.js?v=3.5';
+} from './lista3_p2.js?v=3.6';
 
     // Submodelos por categoria
     const topologiasPorCategoria = {

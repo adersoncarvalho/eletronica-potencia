@@ -4,101 +4,104 @@
 
 export const SVGS_LISTA3_P2 = {
   gradador_circuitos: `
-    <svg viewBox="0 0 560 182" class="study-svg" role="img" aria-label="Circuitos do Gradador Monofásico com TRIAC e com dois SCRs em antiparalelo">
-      <!-- Estrutura 1: TRIAC -->
-      <rect x="6" y="6" width="268" height="170" rx="8" fill="var(--input-bg)" stroke="var(--card-border)"/>
-      <text x="140" y="23" fill="#58a6ff" font-size="11" font-weight="bold" text-anchor="middle">1) Gradador com TRIAC (1 gatilho)</text>
+    <svg viewBox="0 0 560 192" class="study-svg" role="img" aria-label="Circuitos do Gradador Monofásico com TRIAC e com dois SCRs em antiparalelo">
+      <!-- ==================== 1) TRIAC (padrão Slide 4) ==================== -->
+      <rect x="6" y="6" width="268" height="180" rx="8" fill="var(--input-bg)" stroke="var(--card-border)"/>
+      <text x="140" y="23" fill="#58a6ff" font-size="11" font-weight="bold" text-anchor="middle">1) Gradador com TRIAC (até 50 A)</text>
 
-      <!-- Fonte CA vg(t) -->
-      <circle cx="44" cy="94" r="17" fill="none" stroke="var(--accent)" stroke-width="2"/>
-      <path d="M35,94 Q39.5,86 44,94 Q48.5,102 53,94" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
-      <text x="44" y="124" fill="var(--text-title)" font-size="10" font-weight="bold" text-anchor="middle">vg(t)</text>
-      <line x1="44" y1="77" x2="44" y2="52" stroke="var(--text-main)" stroke-width="2"/>
-      <line x1="44" y1="52" x2="108" y2="52" stroke="var(--text-main)" stroke-width="2"/>
-      <line x1="44" y1="111" x2="44" y2="144" stroke="var(--text-main)" stroke-width="2"/>
-      <line x1="44" y1="144" x2="222" y2="144" stroke="var(--text-main)" stroke-width="2"/>
+      <!-- Fonte CA vG(t) -->
+      <circle cx="52" cy="100" r="15" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <path d="M44,100 Q48,92 52,100 Q56,108 60,100" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+      <text x="30" y="104" fill="var(--text-title)" font-size="10.5" font-weight="bold" text-anchor="end">vG(t)</text>
 
-      <!-- Símbolo TRIAC (dois diodos antiparalelos fundidos + gatilho G) -->
-      <line x1="108" y1="40" x2="108" y2="64" stroke="#f0883e" stroke-width="2.2"/>
-      <line x1="144" y1="40" x2="144" y2="64" stroke="#f0883e" stroke-width="2.2"/>
-      <polygon points="108,42 108,54 144,48" fill="none" stroke="#f0883e" stroke-width="1.9"/>
-      <polygon points="144,50 144,62 108,56" fill="none" stroke="#f0883e" stroke-width="1.9"/>
-      <line x1="144" y1="60" x2="156" y2="72" stroke="#f0883e" stroke-width="1.8"/>
-      <text x="160" y="76" fill="#f0883e" font-size="9.5" font-weight="bold">G</text>
-      <text x="126" y="34" fill="#f0883e" font-size="10" font-weight="bold" text-anchor="middle">TRIAC</text>
+      <!-- Fios da malha -->
+      <line x1="52" y1="85" x2="52" y2="62" stroke="var(--text-main)" stroke-width="2"/>
+      <line x1="52" y1="62" x2="118" y2="62" stroke="var(--text-main)" stroke-width="2"/>
+      <line x1="146" y1="62" x2="218" y2="62" stroke="var(--text-main)" stroke-width="2"/>
+      <line x1="52" y1="115" x2="52" y2="148" stroke="var(--text-main)" stroke-width="2"/>
+      <line x1="52" y1="148" x2="218" y2="148" stroke="var(--text-main)" stroke-width="2"/>
 
-      <!-- Conexão à carga Ro -->
-      <line x1="144" y1="52" x2="222" y2="52" stroke="var(--text-main)" stroke-width="2"/>
+      <!-- Símbolo clássico do TRIAC (dois triângulos preenchidos empilhados + gatilho G) -->
+      <line x1="118" y1="48" x2="118" y2="76" stroke="#f0883e" stroke-width="2.4"/>
+      <line x1="146" y1="48" x2="146" y2="76" stroke="#f0883e" stroke-width="2.4"/>
+      <!-- Triângulo superior apontando para a direita -->
+      <polygon points="118,48 118,62 146,55" fill="#f0883e"/>
+      <!-- Triângulo inferior apontando para a esquerda -->
+      <polygon points="146,62 146,76 118,69" fill="#f0883e"/>
+      <!-- Terminal de gatilho G (L descendo do lado esquerdo, como no Slide 4) -->
+      <polyline points="118,74 111,81 111,94" fill="none" stroke="#f0883e" stroke-width="2"/>
+      <text x="105" y="96" fill="#f0883e" font-size="9.5" font-weight="bold" text-anchor="end">G</text>
+      <text x="132" y="42" fill="#f0883e" font-size="10.5" font-weight="bold" text-anchor="middle">T1 (TRIAC)</text>
+
       <!-- Seta de corrente io(t) FORA da linha -->
-      <line x1="170" y1="41" x2="200" y2="41" stroke="#10b981" stroke-width="1.8"/>
-      <polygon points="196,37 204,41 196,45" fill="#10b981"/>
-      <text x="186" y="35" fill="#10b981" font-size="9.5" font-weight="bold" text-anchor="middle">io(t)</text>
+      <line x1="166" y1="51" x2="196" y2="51" stroke="#10b981" stroke-width="1.8"/>
+      <polygon points="192,47 200,51 192,55" fill="#10b981"/>
+      <text x="182" y="45" fill="#10b981" font-size="9.5" font-weight="bold" text-anchor="middle">io(t)</text>
 
-      <!-- Carga Ro -->
-      <line x1="222" y1="52" x2="222" y2="74" stroke="var(--text-main)" stroke-width="2"/>
-      <polyline points="222,74 215,79 229,85 215,91 229,97 215,103 229,109 222,114" fill="none" stroke="#2ea043" stroke-width="2"/>
-      <line x1="222" y1="114" x2="222" y2="144" stroke="var(--text-main)" stroke-width="2"/>
-      <text x="242" y="98" fill="#2ea043" font-size="10" font-weight="bold">Ro</text>
-      <text x="248" y="68" fill="#2ea043" font-size="10" font-weight="bold">+</text>
-      <text x="252" y="98" fill="var(--text-title)" font-size="9.5" font-weight="bold" opacity="0">v</text>
-      <text x="206" y="98" fill="var(--text-title)" font-size="9.5" font-weight="bold" text-anchor="end">vo(t)</text>
-      <text x="248" y="132" fill="#f85149" font-size="10" font-weight="bold">−</text>
-      <text x="140" y="165" fill="var(--text-muted)" font-size="9" text-anchor="middle">Compacto • baixa/média potência</text>
+      <!-- Carga Ro + polaridade vo -->
+      <line x1="218" y1="62" x2="218" y2="80" stroke="var(--text-main)" stroke-width="2"/>
+      <polyline points="218,80 211,85 225,91 211,97 225,103 211,109 225,115 218,120" fill="none" stroke="#2ea043" stroke-width="2.1"/>
+      <line x1="218" y1="120" x2="218" y2="148" stroke="var(--text-main)" stroke-width="2"/>
+      <text x="205" y="104" fill="#2ea043" font-size="10" font-weight="bold" text-anchor="end">Ro</text>
+      <text x="242" y="80" fill="#2ea043" font-size="11" font-weight="bold" text-anchor="middle">+</text>
+      <text x="242" y="104" fill="var(--text-title)" font-size="10.5" font-weight="bold" text-anchor="middle">vo</text>
+      <text x="242" y="128" fill="#f85149" font-size="11" font-weight="bold" text-anchor="middle">−</text>
+      <text x="140" y="172" fill="var(--text-muted)" font-size="9" text-anchor="middle">Encapsulamento único • 1 terminal de controle</text>
 
-      <!-- Estrutura 2: Dois SCRs em antiparalelo -->
-      <rect x="286" y="6" width="268" height="170" rx="8" fill="var(--input-bg)" stroke="var(--card-border)"/>
-      <text x="420" y="23" fill="#e3b341" font-size="11" font-weight="bold" text-anchor="middle">2) Gradador com 2 SCRs em Antiparalelo</text>
+      <!-- ==================== 2) DOIS SCRs EM ANTIPARALELO (padrão Slide 4) ==================== -->
+      <rect x="286" y="6" width="268" height="180" rx="8" fill="var(--input-bg)" stroke="var(--card-border)"/>
+      <text x="420" y="23" fill="#e3b341" font-size="11" font-weight="bold" text-anchor="middle">2) Gradador com 2 SCRs (&gt; 50 A)</text>
 
-      <!-- Fonte CA vg(t) -->
-      <circle cx="322" cy="94" r="17" fill="none" stroke="var(--accent)" stroke-width="2"/>
-      <path d="M313,94 Q317.5,86 322,94 Q326.5,102 331,94" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
-      <text x="322" y="124" fill="var(--text-title)" font-size="10" font-weight="bold" text-anchor="middle">vg(t)</text>
-      <line x1="322" y1="77" x2="322" y2="62" stroke="var(--text-main)" stroke-width="2"/>
-      <line x1="322" y1="62" x2="364" y2="62" stroke="var(--text-main)" stroke-width="2"/>
-      <line x1="322" y1="111" x2="322" y2="144" stroke="var(--text-main)" stroke-width="2"/>
-      <line x1="322" y1="144" x2="504" y2="144" stroke="var(--text-main)" stroke-width="2"/>
+      <!-- Fonte CA vG(t) -->
+      <circle cx="332" cy="100" r="15" fill="none" stroke="var(--accent)" stroke-width="2"/>
+      <path d="M324,100 Q328,92 332,100 Q336,108 340,100" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+      <text x="310" y="104" fill="var(--text-title)" font-size="10.5" font-weight="bold" text-anchor="end">vG(t)</text>
 
-      <!-- Ramo paralelo dos 2 SCRs -->
-      <circle cx="364" cy="62" r="3" fill="var(--text-title)"/>
-      <circle cx="438" cy="62" r="3" fill="var(--text-title)"/>
-      <!-- SCR1 (topo, aponta p/ direita — semiciclo +) -->
-      <line x1="364" y1="62" x2="364" y2="44" stroke="var(--text-main)" stroke-width="1.8"/>
-      <line x1="364" y1="44" x2="388" y2="44" stroke="var(--text-main)" stroke-width="1.8"/>
-      <polygon points="388,36 388,52 412,44" fill="none" stroke="#e3b341" stroke-width="2"/>
-      <line x1="412" y1="36" x2="412" y2="52" stroke="#e3b341" stroke-width="2.2"/>
-      <line x1="412" y1="44" x2="438" y2="44" stroke="var(--text-main)" stroke-width="1.8"/>
-      <line x1="438" y1="44" x2="438" y2="62" stroke="var(--text-main)" stroke-width="1.8"/>
-      <line x1="412" y1="39" x2="420" y2="31" stroke="#e3b341" stroke-width="1.5"/>
-      <text x="424" y="34" fill="#e3b341" font-size="8.5" font-weight="bold">G1</text>
-      <text x="378" y="38" fill="#e3b341" font-size="8.5" font-weight="bold">T1</text>
+      <!-- Fios da malha -->
+      <line x1="332" y1="85" x2="332" y2="68" stroke="var(--text-main)" stroke-width="2"/>
+      <line x1="332" y1="68" x2="372" y2="68" stroke="var(--text-main)" stroke-width="2"/>
+      <line x1="444" y1="68" x2="500" y2="68" stroke="var(--text-main)" stroke-width="2"/>
+      <line x1="332" y1="115" x2="332" y2="148" stroke="var(--text-main)" stroke-width="2"/>
+      <line x1="332" y1="148" x2="500" y2="148" stroke="var(--text-main)" stroke-width="2"/>
 
-      <!-- SCR2 (baixo, aponta p/ esquerda — semiciclo -) -->
-      <line x1="364" y1="62" x2="364" y2="80" stroke="var(--text-main)" stroke-width="1.8"/>
-      <line x1="364" y1="80" x2="388" y2="80" stroke="var(--text-main)" stroke-width="1.8"/>
-      <line x1="388" y1="72" x2="388" y2="88" stroke="#58a6ff" stroke-width="2.2"/>
-      <polygon points="412,72 412,88 388,80" fill="none" stroke="#58a6ff" stroke-width="2"/>
-      <line x1="412" y1="80" x2="438" y2="80" stroke="var(--text-main)" stroke-width="1.8"/>
-      <line x1="438" y1="80" x2="438" y2="62" stroke="var(--text-main)" stroke-width="1.8"/>
-      <line x1="388" y1="85" x2="380" y2="93" stroke="#58a6ff" stroke-width="1.5"/>
-      <text x="376" y="99" fill="#58a6ff" font-size="8.5" font-weight="bold" text-anchor="end">G2</text>
-      <text x="422" y="95" fill="#58a6ff" font-size="8.5" font-weight="bold">T2</text>
+      <!-- Retângulo paralelo dos 2 SCRs com nós -->
+      <circle cx="372" cy="68" r="3" fill="var(--text-title)"/>
+      <circle cx="444" cy="68" r="3" fill="var(--text-title)"/>
+      <line x1="372" y1="48" x2="372" y2="88" stroke="var(--text-main)" stroke-width="1.9"/>
+      <line x1="444" y1="48" x2="444" y2="88" stroke="var(--text-main)" stroke-width="1.9"/>
 
-      <!-- Conexão à carga Ro -->
-      <line x1="438" y1="62" x2="504" y2="62" stroke="var(--text-main)" stroke-width="2"/>
+      <!-- SCR T1 (ramo superior, aponta para direita) -->
+      <line x1="372" y1="48" x2="396" y2="48" stroke="var(--text-main)" stroke-width="1.9"/>
+      <polygon points="396,39 396,57 418,48" fill="#e3b341"/>
+      <line x1="418" y1="39" x2="418" y2="57" stroke="#e3b341" stroke-width="2.5"/>
+      <polyline points="418,42 425,35 425,29" fill="none" stroke="#e3b341" stroke-width="1.8"/>
+      <line x1="418" y1="48" x2="444" y2="48" stroke="var(--text-main)" stroke-width="1.9"/>
+      <text x="407" y="36" fill="#e3b341" font-size="9.5" font-weight="bold" text-anchor="middle">T1</text>
+      <text x="431" y="35" fill="#e3b341" font-size="8.5" font-weight="bold">G1</text>
+
+      <!-- SCR T2 (ramo inferior, aponta para esquerda) -->
+      <line x1="372" y1="88" x2="398" y2="88" stroke="var(--text-main)" stroke-width="1.9"/>
+      <line x1="398" y1="79" x2="398" y2="97" stroke="#58a6ff" stroke-width="2.5"/>
+      <polygon points="420,79 420,97 398,88" fill="#58a6ff"/>
+      <polyline points="398,94 391,101 391,107" fill="none" stroke="#58a6ff" stroke-width="1.8"/>
+      <line x1="420" y1="88" x2="444" y2="88" stroke="var(--text-main)" stroke-width="1.9"/>
+      <text x="411" y="109" fill="#58a6ff" font-size="9.5" font-weight="bold" text-anchor="middle">T2</text>
+      <text x="386" y="109" fill="#58a6ff" font-size="8.5" font-weight="bold" text-anchor="end">G2</text>
+
       <!-- Seta de corrente io(t) FORA da linha -->
-      <line x1="454" y1="51" x2="484" y2="51" stroke="#10b981" stroke-width="1.8"/>
-      <polygon points="480,47 488,51 480,55" fill="#10b981"/>
-      <text x="470" y="45" fill="#10b981" font-size="9.5" font-weight="bold" text-anchor="middle">io(t)</text>
+      <line x1="454" y1="57" x2="484" y2="57" stroke="#10b981" stroke-width="1.8"/>
+      <polygon points="480,53 488,57 480,61" fill="#10b981"/>
+      <text x="470" y="51" fill="#10b981" font-size="9.5" font-weight="bold" text-anchor="middle">io(t)</text>
 
-      <!-- Carga Ro -->
-      <line x1="504" y1="62" x2="504" y2="78" stroke="var(--text-main)" stroke-width="2"/>
-      <polyline points="504,78 497,83 511,89 497,95 511,101 497,107 511,113 504,118" fill="none" stroke="#2ea043" stroke-width="2"/>
-      <line x1="504" y1="118" x2="504" y2="144" stroke="var(--text-main)" stroke-width="2"/>
-      <text x="524" y="102" fill="#2ea043" font-size="10" font-weight="bold">Ro</text>
-      <text x="532" y="74" fill="#2ea043" font-size="10" font-weight="bold">+</text>
-      <text x="488" y="102" fill="var(--text-title)" font-size="9.5" font-weight="bold" text-anchor="end">vo(t)</text>
-      <text x="532" y="134" fill="#f85149" font-size="10" font-weight="bold">−</text>
-      <text x="420" y="165" fill="var(--text-muted)" font-size="9" text-anchor="middle">Alta corrente • melhor dissipação térmica</text>
+      <!-- Carga Ro + polaridade vo -->
+      <line x1="500" y1="68" x2="500" y2="82" stroke="var(--text-main)" stroke-width="2"/>
+      <polyline points="500,82 493,87 507,93 493,99 507,105 493,111 507,117 500,122" fill="none" stroke="#2ea043" stroke-width="2.1"/>
+      <line x1="500" y1="122" x2="500" y2="148" stroke="var(--text-main)" stroke-width="2"/>
+      <text x="487" y="106" fill="#2ea043" font-size="10" font-weight="bold" text-anchor="end">Ro</text>
+      <text x="524" y="82" fill="#2ea043" font-size="11" font-weight="bold" text-anchor="middle">+</text>
+      <text x="524" y="106" fill="var(--text-title)" font-size="10.5" font-weight="bold" text-anchor="middle">vo</text>
+      <text x="524" y="130" fill="#f85149" font-size="11" font-weight="bold" text-anchor="middle">−</text>
+      <text x="420" y="172" fill="var(--text-muted)" font-size="9" text-anchor="middle">Facilita dissipação • controle independente</text>
     </svg>
   `,
 
