@@ -246,7 +246,7 @@ const EXERCICIOS_LISTA3_P2 = [
       <div class="step-box">
         <div class="step-title">Resposta Direta e Clara</div>
         <div class="step-desc">
-          <p>O gradador é um conversor CA-CA que controla o valor eficaz da tensão e a potência entregue a uma carga alimentada pela rede alternada. Sua conversão é <strong>direta</strong> porque transforma CA em CA em um único estágio, sem estágio CC intermediário. A frequência da tensão de saída continua <strong>igual à frequência da rede</strong> (por exemplo, \\(60\\text{ Hz}\\)), variando apenas o valor eficaz.</p>
+          <p>O gradador é um conversor CA-CA que controla o valor eficaz da tensão na carga. A conversão é <strong>direta</strong> porque vai de CA para CA em um único estágio, sem estágio CC intermediário, e a frequência de saída continua <strong>igual à da rede</strong>.</p>
         </div>
         <div class="study-memorize-box">
           <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
@@ -277,8 +277,8 @@ const EXERCICIOS_LISTA3_P2 = [
       <div class="step-box">
         <div class="step-title">Duas Aplicações Práticas e a Grandeza Física Controlada</div>
         <div class="step-desc">
-          <p><strong>1. Dimmer de iluminação (lâmpadas incandescentes/halógenas):</strong> ao variar o valor eficaz da tensão \\(V_{o,\\text{ef}}\\) aplicada ao filamento, varia-se a potência elétrica consumida, controlando a <strong>intensidade luminosa (brilho)</strong> emitida pela lâmpada.</p>
-          <p><strong>2. Controle de aquecimento resistivo (chuveiros eletrônicos, fornos e aquecedores):</strong> como a potência dissipada na resistência é \\(P = V_{o,\\text{ef}}^2 / R\\), variar a tensão eficaz altera diretamente o calor gerado, controlando a <strong>temperatura</strong> da água ou do forno.</p>
+          <p><strong>1. Dimmer de iluminação:</strong> variar o valor eficaz da tensão controla a <strong>intensidade luminosa (brilho)</strong> da lâmpada.</p>
+          <p><strong>2. Aquecimento resistivo (fornos e chuveiros):</strong> variar a tensão eficaz altera a potência dissipada (\\(P = V_{o,\\text{ef}}^2 / R\\)) e controla a <strong>temperatura</strong>.</p>
         </div>
         <div class="study-memorize-box">
           <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
@@ -309,8 +309,7 @@ const EXERCICIOS_LISTA3_P2 = [
       <div class="step-box">
         <div class="step-title">Comparação Direta e Critério de Escolha</div>
         <div class="step-desc">
-          <p>O gradador com <strong>TRIAC</strong> atende correntes de <strong>até 50 A</strong>, possui encapsulamento único e apenas <strong>1 terminal de controle</strong>, o que simplifica e barateia o circuito, mas concentra toda a dissipação térmica em um só componente. Já o gradador com <strong>dois SCRs em antiparalelo</strong> suporta <strong>correntes maiores (acima de 50 A)</strong>, <strong>facilita a dissipação de potência</strong> (dividida entre dois tiristores) e oferece controle independente, mas exige <strong>2 terminais de controle</strong> isolados.</p>
-          <p><strong>Escolha:</strong> usa-se <strong>TRIAC</strong> em baixa/média potência (até 50 A) por custo e simplicidade (dimmers e pequenos aquecedores), e <strong>dois SCRs</strong> em alta potência industrial (fornos e soft-starters) pela maior corrente e melhor dissipação térmica.</p>
+          <p>O <strong>TRIAC</strong> opera até <strong>50 A</strong>, usa <strong>1 terminal de controle</strong> e concentra a dissipação em um só componente; já <strong>dois SCRs em antiparalelo</strong> suportam <strong>correntes maiores (&gt; 50 A)</strong>, usam <strong>2 terminais de controle</strong> isolados e <strong>facilitam a dissipação de potência</strong> entre duas peças. Escolhe-se o <strong>TRIAC</strong> em baixa/média potência (custo e simplicidade) e <strong>dois SCRs</strong> em alta potência industrial (maior corrente e dissipação térmica).</p>
         </div>
         <div class="study-memorize-box">
           <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
@@ -352,8 +351,7 @@ const EXERCICIOS_LISTA3_P2 = [
       <div class="step-box">
         <div class="step-title">Funcionamento Detalhado Passo a Passo</div>
         <div class="step-desc">
-          <p>No controle por ângulo de fase, o circuito aguarda um <strong>ângulo de atraso \\(\\alpha\\)</strong> (de \\(0^\\circ\\) a \\(180^\\circ\\)) após cada passagem por zero da rede antes de disparar o tiristor. No semiciclo positivo, o disparo ocorre em \\(\\omega t = \\alpha\\) e a condução segue até \\(\\pi\\), quando a corrente zera e a chave bloqueia naturalmente; no semiciclo negativo, repete-se de forma simétrica em \\(\\omega t = \\pi + \\alpha\\) até \\(2\\pi\\).</p>
-          <p>Quanto maior \\(\\alpha\\), menor a tensão eficaz entregue à carga (\\(\\alpha = 0^\\circ\\) entrega \\(100\\%\\) e \\(\\alpha = 180^\\circ\\) entrega \\(0\\%\\)). A resposta é rápida, mas o corte brusco da senoide gera <strong>harmônicos e interferência eletromagnética (EMI)</strong>.</p>
+          <p>O disparo do tiristor é atrasado em um ângulo \\(\\alpha\\) (\\(0^\\circ\\) a \\(180^\\circ\\)) após cada passagem por zero da rede (\\(\\alpha\\) no semiciclo positivo e \\(\\pi + \\alpha\\) no negativo), bloqueando naturalmente quando a corrente zera. Quanto maior \\(\\alpha\\), menor a tensão eficaz na carga; a resposta é rápida, mas o corte da senoide gera harmônicos e EMI.</p>
         </div>
         <div class="study-memorize-box">
           <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
@@ -395,8 +393,7 @@ const EXERCICIOS_LISTA3_P2 = [
       <div class="step-box">
         <div class="step-title">Funcionamento Detalhado Passo a Passo</div>
         <div class="step-desc">
-          <p>No controle por ciclos inteiros, o gradador não corta a senoide no meio. Ele dispara sempre no <strong>cruzamento por zero</strong> da tensão da rede, liberando <strong>\\(N\\) ciclos completos</strong> para a carga e bloqueando durante <strong>\\(M\\) ciclos completos</strong>, em um período total de controle \\(T_c = (N + M)T\\).</p>
-          <p>Variando a relação \\(N / (N + M)\\), ajusta-se a tensão eficaz \\(V_{o,\\text{ef}} = V_{g,\\text{ef}}\\sqrt{N/(N+M)}\\) e a potência média. Como o chaveamento ocorre sempre no zero, praticamente <strong>não há distorção harmônica</strong> e o fator de potência é unitário em carga resistiva, sendo ideal para sistemas de <strong>dinâmica lenta</strong> (fornos e aquecedores), mas inadequado para iluminação por causar cintilação.</p>
+          <p>O gradador chaveia sempre no cruzamento por zero, liberando \\(N\\) ciclos inteiros ligados e bloqueando \\(M\\) ciclos inteiros desligados. Variando a razão \\(N/(N+M)\\), controla-se a tensão eficaz e a potência média sem distorção harmônica e com fator de potência unitário, sendo ideal para sistemas lentos (fornos e aquecedores) e inadequado para iluminação.</p>
         </div>
         <div class="study-memorize-box">
           <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
