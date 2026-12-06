@@ -140,23 +140,18 @@ const EXERCICIOS_LISTA2_P2 = [
         <div class="math-block">\\[ V_{Q1,\\text{máx}} = V_G + \\frac{N_1}{N_2}V_o = \\frac{V_G}{1-D} = \\frac{80}{0{,}57} = 140{,}35\\text{ V} \\qquad V_{D,\\text{máx}} = V_o + \\frac{N_2}{N_1}V_G = \\frac{V_o}{D} = \\frac{12}{0{,}43} = 27{,}91\\text{ V} \\]</div>
       </div>
       <div class="step-box">
-        <div class="step-title">6. Qual é a Diferença entre o Conversor Flyback e o Conversor Buck-Boost?</div>
+        <div class="step-title">6. Diferença entre o Conversor Flyback e o Conversor Buck-Boost</div>
         <div class="step-desc">
-          <p>O <strong>Flyback</strong> é derivado diretamente do <strong>Buck-Boost</strong> — ambos têm o mesmo princípio de operação (armazenam energia no campo magnético em \\(t_{\\text{on}}\\) e transferem para a carga em \\(t_{\\text{off}}\\)). As diferenças fundamentais são:</p>
-          <ul class="study-items">
-            <li><strong>Isolamento galvânico e elemento magnético:</strong> o <strong>Buck-Boost</strong> usa um único indutor (<em>não isolado</em>, entrada e saída compartilham referência); o <strong>Flyback</strong> substitui esse indutor por um <strong>transformador de alta frequência com indutor acoplado</strong> (\\(N_1:N_2\\) com entreferro), proporcionando <strong>isolamento galvânico</strong> entre entrada e saída.</li>
-            <li><strong>Ganho estático e faixa de razão cíclica:</strong> no Buck-Boost, \\(\\frac{V_o}{V_G} = \\frac{D}{1-D}\\) depende apenas de \\(D\\) (exigindo \\(D\\) muito baixo ou muito alto em grandes relações de tensão). No Flyback, \\(\\frac{V_o}{V_G} = \\frac{N_2}{N_1}\\cdot\\frac{D}{1-D}\\), permitindo ajustar a relação de espiras \\(N_1/N_2\\) para trabalhar com um \\(D\\) confortável (como \\(0{,}43\\) neste exercício de \\(80\\text{ V} \\to 12\\text{ V}\\)).</li>
-            <li><strong>Polaridade da tensão de saída:</strong> o Buck-Boost sempre <strong>inverte</strong> a polaridade de \\(V_o\\) em relação a \\(V_G\\); no Flyback, como o secundário é isolado, a polaridade de saída pode ser definida livremente (positiva ou negativa).</li>
-            <li><strong>Múltiplas saídas:</strong> o Flyback permite obter várias tensões de saída isoladas apenas adicionando mais enrolamentos secundários no mesmo núcleo, o que não é possível no Buck-Boost básico.</li>
-            <li><strong>Aspecto prático (dispersão):</strong> no Flyback surge a <em>indutância de dispersão</em> do transformador, exigindo circuito grampeador/<strong>Snubber RCD</strong> para proteger \\(Q_1\\) contra picos de sobretensão na abertura.</li>
-          </ul>
+          <p>O <strong>Flyback</strong> é a versão <strong>isolada</strong> do <strong>Buck-Boost</strong>: ambos seguem o mesmo princípio de operação — armazenam energia no campo magnético em \\(t_{\\text{on}}\\) (enquanto \\(C\\) sustenta a carga) e transferem essa energia para a saída em \\(t_{\\text{off}}\\) —, porém o Flyback substitui o indutor único do Buck-Boost por um <strong>transformador de alta frequência com indutor acoplado</strong> (\\(N_1:N_2\\) com entreferro), garantindo <strong>isolamento galvânico</strong> entre entrada e saída.</p>
+          <p>Com a relação de espiras, o ganho estático passa de \\(\\frac{V_o}{V_G} = \\frac{D}{1-D}\\) (Buck-Boost) para \\(\\frac{V_o}{V_G} = \\frac{N_2}{N_1}\\cdot\\frac{D}{1-D}\\), permitindo ajustar grandes relações de tensão sem exigir razões cíclicas extremas (como \\(80\\text{ V} \\to 12\\text{ V}\\) com \\(D = 0{,}43\\)). Além disso, diferente do Buck-Boost (que sempre inverte a polaridade de \\(V_o\\)), o Flyback permite escolher livremente a polaridade da saída e obter <strong>múltiplas saídas isoladas</strong> adicionando enrolamentos secundários no mesmo núcleo, exigindo apenas um <strong>Snubber RCD</strong> na prática para absorver a indutância de dispersão na abertura de \\(Q_1\\).</p>
         </div>
         <div class="study-memorize-box">
-          <div class="study-memorize-label">Resumo Rápido para Responder na Prova</div>
+          <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
           <ol class="study-memorize-list">
-            <li><strong>Essência:</strong> Flyback = Buck-Boost <strong>isolado</strong> (indutor vira transformador / indutor acoplado \\(N_1:N_2\\)).</li>
-            <li><strong>Vantagens do Flyback:</strong> isolamento galvânico, ganho ajustável por \\(N_2/N_1\\) (evita \\(D\\) extremo), saída sem inversão obrigatória de polaridade e permite múltiplas saídas.</li>
-            <li><strong>O que é igual:</strong> armazena energia em \\(t_{\\text{on}}\\), transfere em \\(t_{\\text{off}}\\), mesmas formas de onda e mesma fórmula de \\(C\\).</li>
+            <li><strong>Elemento magnético:</strong> Buck-Boost = indutor simples (não isolado); Flyback = transformador/indutor acoplado \\(N_1:N_2\\) com entreferro (isolamento galvânico).</li>
+            <li><strong>Ganho estático:</strong> Buck-Boost = \\(\\frac{D}{1-D}\\); Flyback = \\(\\frac{N_2}{N_1}\\cdot\\frac{D}{1-D}\\) (evita \\(D\\) extremo).</li>
+            <li><strong>Saída:</strong> Buck-Boost sempre inverte polaridade e tem 1 saída; Flyback tem polaridade livre e permite múltiplas saídas isoladas.</li>
+            <li><strong>O que é igual:</strong> Armazena energia em \\(t_{\\text{on}}\\), entrega em \\(t_{\\text{off}}\\), mesmas formas de onda (\\(v_C\\) = reta + parábola) e mesma fórmula de \\(C\\).</li>
           </ol>
         </div>
       </div>
