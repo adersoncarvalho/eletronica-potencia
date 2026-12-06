@@ -3,7 +3,8 @@
 // Resumo didático de conceitos, etapas, gráficos e equações por topologia
 // ============================================================================
 
-import { SVGS_LISTA1_P2 } from './lista1_p2.js?v=4.9';
+import { SVGS_LISTA1_P2 } from './lista1_p2.js?v=6.3';
+import { SVGS_LISTA3_P2 } from './lista3_p2.js?v=3.5';
 
 const SVGS_SLIDES_P2 = {
   pwm_comparador: `
@@ -586,6 +587,97 @@ const TOPOLOGIAS_SLIDES_P2 = [
           <p>• <strong>Indutor \\(L\\):</strong> em <strong>Boost, Buck-Boost e Flyback</strong> a fórmula também é idêntica: \\(L = \\frac{V_g D}{f_s \\Delta i_L}\\). Apenas no <strong>Buck</strong> entra \\((V_g - V_o)\\) no numerador.</p>
           <p>• <strong>Picos de \\(v_C(t)\\):</strong> no <strong>Buck</strong>, mínimo em \\(DT/2\\) e máximo em \\((1+D)T/2\\). Em <strong>Boost, Buck-Boost e Flyback</strong>, máximo em \\(0\\) e \\(T\\) e mínimo em \\(DT\\).</p>
         </div>
+      </div>
+    `
+  },
+  {
+    id: "gradador_fase",
+    sigla: "CA-1",
+    nomeCurto: "Gradador — Ângulo de Fase",
+    subtitulo: "Conversor CA-CA • Slides 1–15",
+    grupo: "sala",
+    tag: "Conversor CA-CA • Direto",
+    titulo: "Conversores CA-CA: Gradador Monofásico (Ângulo de Fase — Cargas R e RL)",
+    resumoDireto: "Conversor CA-CA direto (sem estágio CC intermediário) que controla o valor eficaz da tensão na carga atrasando o disparo do TRIAC ou dos dois SCRs em um ângulo \\(\\alpha\\) a cada semiciclo. Mantém a frequência da rede.",
+    memorial: `
+      <div class="study-memorial-grid">
+        <div class="study-memorial-item"><span class="mem-desc">Tensão eficaz na carga resistiva (\\(\\alpha\\) em rad)</span>\\( V_{R,\\text{ef}} = \\dfrac{V_p}{\\sqrt{2}}\\sqrt{1 - \\dfrac{\\alpha}{\\pi} + \\dfrac{\\operatorname{sen}(2\\alpha)}{2\\pi}} \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Corrente eficaz na carga resistiva</span>\\( I_{R,\\text{ef}} = \\dfrac{V_{R,\\text{ef}}}{R} = \\dfrac{V_p}{R\\sqrt{2}}\\sqrt{1 - \\dfrac{\\alpha}{\\pi} + \\dfrac{\\operatorname{sen}(2\\alpha)}{2\\pi}} \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Corrente média e eficaz em cada tiristor (SCR)</span>\\( I_{T,\\text{med}} = \\dfrac{V_p}{2\\pi R}(1 + \\cos\\alpha) \\qquad I_{T,\\text{ef}} = \\dfrac{V_p}{2R}\\sqrt{1 - \\dfrac{\\alpha}{\\pi} + \\dfrac{\\operatorname{sen}(2\\alpha)}{2\\pi}} \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Potência aparente e Fator de Potência</span>\\( S = V_{g,\\text{ef}} \\cdot I_{R,\\text{ef}} \\qquad F_P = \\dfrac{P_R}{S} \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Carga RL (ângulo de extinção \\(\\beta\\) e ábaco \\(I_{\\text{efp}}\\))</span>\\( V_{o,\\text{ef}} = V_p\\sqrt{\\dfrac{\\beta - \\alpha}{2\\pi} + \\dfrac{\\operatorname{sen}(2\\alpha) - \\operatorname{sen}(2\\beta)}{2\\pi}} \\qquad I_{o,\\text{ef}} = \\dfrac{V_p}{\\sqrt{R^2 + X_L^2}} I_{\\text{efp}} \\)</div>
+      </div>
+    `,
+    blocos: `
+      <div class="step-box">
+        <div class="step-title">1. Conceito, Aplicações e Estruturas (Slides 2 a 4)</div>
+        <div class="step-desc">
+          <p><strong>Gradadores (Variadores de Tensão Alternada):</strong> conversores estáticos destinados a controlar o fluxo de energia variando o <strong>valor eficaz</strong> da tensão aplicada à carga, com <strong>conversão CA direta</strong> (sem estágio CC intermediário).</p>
+          <p><strong>Aplicações citadas nos slides:</strong> controle de intensidade luminosa de lâmpadas incandescentes; controle de temperatura (aquecimento, chuveiros, fornos); partida suave de motores de indução (<em>soft-starters</em>).</p>
+          <p><strong>TRIAC vs. 2 SCRs em antiparalelo:</strong> circuitos com correntes de <strong>até 50 A</strong> usam <strong>TRIAC</strong> (encapsulamento único, 1 terminal de controle). Para correntes maiores (<strong>&gt; 50 A</strong>) usam-se <strong>dois SCRs em antiparalelo</strong> (facilita a dissipação de potência e permite controle independente de cada dispositivo).</p>
+        </div>
+        ${SVGS_LISTA3_P2.gradador_circuitos}
+      </div>
+
+      <div class="step-box">
+        <div class="step-title">2. Princípio de Operação em Duas Etapas e Harmônicos (Slides 5 e 8)</div>
+        <div class="step-desc">
+          <p>Equivalente a um retificador controlado de meia onda em cada semiciclo: na <strong>Etapa 1</strong> (\\(\\alpha\\) a \\(\\pi\\)), \\(T_1\\) conduz o semiciclo positivo; na <strong>Etapa 2</strong> (\\(\\pi + \\alpha\\) a \\(2\\pi\\)), \\(T_2\\) conduz o semiciclo negativo. O corte abrupto da senoide introduz <strong>componentes harmônicas</strong> (\\(I_3, I_5, I_7\\ldots\\)), causando aumento das perdas (\\(I_{\\text{ef}} = \\sqrt{I_0^2 + \\sum I_n^2/2}\\)).</p>
+        </div>
+        ${SVGS_LISTA3_P2.controle_angulo_fase}
+      </div>
+
+      <div class="step-box">
+        <div class="step-title">3. Exercício Resolvido dos Slides 9–11 (Carga Resistiva R)</div>
+        <div class="step-desc"><p><strong>Dados:</strong> \\(V_{g,\\text{ef}} = 220\\text{ V}\\) (\\(V_p = 220\\sqrt{2}\\)), \\(f = 60\\text{ Hz}\\), \\(R = 15\\,\\Omega\\), \\(\\alpha = 90^\\circ = \\pi/2\\text{ rad}\\).</p></div>
+        <div class="math-block">\\[ V_{R,\\text{ef}} = \\frac{V_p}{\\sqrt{2}}\\sqrt{1 - \\frac{\\pi/2}{\\pi} + \\frac{\\operatorname{sen}(\\pi)}{2\\pi}} = 220\\sqrt{0{,}5} = 155{,}6\\text{ V} \\qquad I_{R,\\text{ef}} = \\frac{155{,}6}{15} = 10{,}37\\text{ A} \\]</div>
+        <div class="math-block">\\[ P_R = R \\cdot I_{R,\\text{ef}}^2 = 15 \\cdot (10{,}37)^2 = 1613{,}33\\text{ W} \\qquad I_{T,\\text{med}} = \\frac{220\\sqrt{2}}{2\\pi \\cdot 15}(1 + \\cos(\\pi/2)) = 3{,}30\\text{ A} \\]</div>
+        <div class="math-block">\\[ I_{T,\\text{ef}} = \\frac{220\\sqrt{2}}{2 \\cdot 15}\\sqrt{0{,}5} = 7{,}33\\text{ A} \\qquad S = 220 \\cdot 10{,}37 = 2281{,}4\\text{ VA} \\qquad F_P = \\frac{1613{,}33}{2281{,}4} = 0{,}707 \\]</div>
+      </div>
+
+      <div class="step-box">
+        <div class="step-title">4. Operação com Carga RL e Exercício do Slide 15 (Uso do Ábaco)</div>
+        <div class="step-desc">
+          <p>Com carga indutiva \\(RL\\), a corrente não zera em \\(\\pi\\) — ela continua conduzindo até o <strong>ângulo de extinção \\(\\beta\\)</strong>. Como a integral da corrente é complexa, usa-se a tabela/ábaco de \\(I_{\\text{efp}}(\\alpha, \\cos\\phi)\\).</p>
+          <p><strong>Exercício do Slide 15:</strong> \\(R = 10\\,\\Omega\\), \\(L = 0{,}02\\text{ H}\\), \\(V_g = 127\\text{ V}\\), \\(f = 60\\text{ Hz}\\), \\(\\alpha = 100^\\circ\\):</p>
+        </div>
+        <div class="math-block">\\[ X_L = 2\\pi f L = 2\\pi \\cdot 60 \\cdot 0{,}02 = 7{,}54\\,\\Omega \\qquad Z = \\sqrt{10^2 + 7{,}54^2} = 12{,}52\\,\\Omega \\]</div>
+        <div class="math-block">\\[ \\phi = \\arctan\\left(\\frac{7{,}54}{10}\\right) = 37{,}0^\\circ \\implies \\cos\\phi = 0{,}80 \\xrightarrow{\\text{Tabela (Slide 14), } \\alpha=100^\\circ} I_{\\text{efp}} = 0{,}3665 \\]</div>
+        <div class="math-block">\\[ I_{o,\\text{ef}} = \\frac{127\\sqrt{2}}{12{,}52}\\cdot 0{,}3665 = 5{,}25\\text{ A} \\qquad P_R = 10\\cdot(5{,}25)^2 = 276\\text{ W} \\qquad S = 127\\cdot 5{,}25 = 667\\text{ VA} \\implies F_P = \\frac{276}{667} = 0{,}41 \\]</div>
+      </div>
+    `
+  },
+  {
+    id: "gradador_ciclos",
+    sigla: "CA-2",
+    nomeCurto: "Gradador — Ciclos Inteiros",
+    subtitulo: "Conversor CA-CA • Slides 16–18",
+    grupo: "sala",
+    tag: "Conversor CA-CA • Direto",
+    titulo: "Conversores CA-CA: Controle por Ciclos Inteiros (Trem de Pulsos)",
+    resumoDireto: "Libera N ciclos completos da rede e bloqueia M ciclos completos chaveando sempre no zero. Não gera distorção harmônica e mantém fator de potência unitário em carga resistiva, sendo ideal para sistemas de dinâmica lenta.",
+    memorial: `
+      <div class="study-memorial-grid">
+        <div class="study-memorial-item"><span class="mem-desc">Tensão eficaz na carga (\\(N\\) ligados, \\(M\\) desligados)</span>\\( V_{o,\\text{ef}} = V_{g,\\text{ef}}\\sqrt{\\dfrac{N}{N + M}} = \\dfrac{V_p}{\\sqrt{2}}\\sqrt{\\dfrac{N}{N + M}} \\)</div>
+        <div class="study-memorial-item"><span class="mem-desc">Corrente eficaz e potência média (carga \\(R\\))</span>\\( I_{o,\\text{ef}} = \\dfrac{V_{o,\\text{ef}}}{R} \\qquad P_o = \\dfrac{V_{o,\\text{ef}}^2}{R} = P_{\\text{máx}}\\cdot\\dfrac{N}{N + M} \\)</div>
+      </div>
+    `,
+    blocos: `
+      <div class="step-box">
+        <div class="step-title">1. Características Principais (Slide 16)</div>
+        <div class="step-desc">
+          <p>• <strong>Aplicação:</strong> sistemas de <strong>dinâmica lenta</strong> (fornos, aquecedores, estufas térmicas).</p>
+          <p>• <strong>Qualidade de energia:</strong> como o disparo e o bloqueio ocorrem sempre no cruzamento por zero da senoide, <strong>não há distorção harmônica</strong>.</p>
+          <p>• <strong>Fator de Potência:</strong> <strong>unitário</strong> (para carga resistiva pura).</p>
+        </div>
+        ${SVGS_LISTA3_P2.controle_ciclos_inteiros}
+      </div>
+
+      <div class="step-box">
+        <div class="step-title">2. Exercício Resolvido dos Slides 17–18</div>
+        <div class="step-desc"><p><strong>Dados:</strong> gradador com controle por ciclos inteiros, \\(V_{g,\\text{ef}} = 220\\text{ V}\\), \\(R = 25\\,\\Omega\\), \\(f = 60\\text{ Hz}\\), \\(T = N + M = 6\\) ciclos, \\(N = 3\\), \\(M = 3\\).</p></div>
+        <div class="math-block">\\[ V_{o,\\text{ef}} = V_{g,\\text{ef}}\\sqrt{\\frac{N}{N + M}} = 220\\sqrt{\\frac{3}{6}} = 220 \\cdot 0{,}7071 = 155{,}56\\text{ V} \\]</div>
+        <div class="math-block">\\[ I_{o,\\text{ef}} = \\frac{V_{o,\\text{ef}}}{R} = \\frac{155{,}56}{25} = 6{,}22\\text{ A} \\quad (\\approx 6{,}2\\text{ A nos slides}) \\]</div>
       </div>
     `
   }

@@ -73,7 +73,7 @@ import {
   togglePassoIndividualLista2P2,
   filtrarLista2P2,
   obterConfigSimulacaoLista2P2
-} from './lista2_p2.js?v=3.9';
+} from './lista2_p2.js?v=4.0';
 
 import {
   renderizarLista3P2,

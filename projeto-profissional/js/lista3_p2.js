@@ -2,7 +2,7 @@
 // MÓDULO DE ESTUDO — LISTA 3 P2 (CONVERSORES CA-CA — GRADADORES MONOFÁSICOS)
 // ============================================================================
 
-const SVGS_LISTA3_P2 = {
+export const SVGS_LISTA3_P2 = {
   gradador_circuitos: `
     <svg viewBox="0 0 560 182" class="study-svg" role="img" aria-label="Circuitos do Gradador Monofásico com TRIAC e com dois SCRs em antiparalelo">
       <!-- Estrutura 1: TRIAC -->
@@ -298,24 +298,24 @@ const EXERCICIOS_LISTA3_P2 = [
     `,
     resultado: `
       <div class="study-res-grid">
-        <div><strong>TRIAC:</strong> baixa/média corrente • <strong>1 gatilho</strong> (simples/barato) • dissipação concentrada em 1 invólucro.</div>
-        <div><strong>2 SCRs antiparalelo:</strong> alta corrente/potência • <strong>2 gatilhos isolados</strong> • dissipação dividida entre 2 dispositivos.</div>
+        <div><strong>TRIAC:</strong> correntes de <strong>até 50 A</strong> • <strong>1 gatilho</strong> (encapsulamento único, simples/barato) • dissipação concentrada em 1 invólucro.</div>
+        <div><strong>2 SCRs antiparalelo:</strong> correntes <strong>acima de 50 A</strong> • <strong>2 gatilhos</strong> (controle independente) • facilita a dissipação de potência (dividida em 2 peças).</div>
       </div>
     `,
     passos: `
       <div class="step-box">
         <div class="step-title">Comparação Direta e Critério de Escolha</div>
         <div class="step-desc">
-          <p>O gradador com <strong>TRIAC</strong> atende faixas de <strong>baixa e média corrente</strong>, usa apenas <strong>1 terminal de controle (gatilho)</strong> — o que simplifica e barateia o circuito de disparo —, mas concentra toda a dissipação térmica dos dois semiciclos em um único componente. Já a estrutura com <strong>dois SCRs em antiparalelo</strong> suporta <strong>altas correntes e potências</strong> e divide a dissipação de calor entre dois tiristores separados (cada um conduz apenas um semiciclo), porém exige <strong>2 terminais de controle</strong> com circuitos de disparo isolados entre si.</p>
-          <p><strong>Quando escolher cada um:</strong> escolhe-se o <strong>TRIAC</strong> em aplicações residenciais ou de baixa/média potência onde simplicidade e custo são prioritários (dimmers, ventiladores, pequenos aquecedores); escolhem-se <strong>dois SCRs em antiparalelo</strong> em aplicações industriais de alta potência/corrente (fornos industriais, soft-starters), onde maior robustez e melhor dissipação térmica são indispensáveis.</p>
+          <p>O gradador com <strong>TRIAC</strong> é usado em circuitos com correntes de <strong>até 50 A</strong>, trazendo encapsulamento único e apenas <strong>1 terminal de controle (gatilho)</strong> — o que simplifica e barateia o disparo —, porém concentra toda a dissipação de potência dos dois semiciclos em um único componente. Já a estrutura com <strong>dois SCRs em antiparalelo</strong> é usada para <strong>correntes maiores (acima de 50 A)</strong>, <strong>facilita a dissipação de potência</strong> (cada tiristor conduz apenas um semiciclo) e permite controle independente de cada dispositivo, embora exija <strong>2 terminais de controle</strong> isolados.</p>
+          <p><strong>Quando escolher cada um:</strong> escolhe-se o <strong>TRIAC</strong> em aplicações de baixa/média potência (até 50 A) onde simplicidade e custo são prioritários (dimmers, ventiladores, pequenos aquecedores); escolhem-se <strong>dois SCRs em antiparalelo</strong> em aplicações industriais de alta corrente/potência (fornos industriais, soft-starters), onde maior capacidade de corrente e melhor dissipação térmica são indispensáveis.</p>
         </div>
         <div class="study-memorize-box">
           <div class="study-memorize-label">Resumo Rápido para Lembrar na Prova</div>
           <ol class="study-memorize-list">
-            <li><strong>Faixa de corrente:</strong> TRIAC = baixa/média; 2 SCRs = alta corrente/potência (industrial).</li>
-            <li><strong>Terminais de controle:</strong> TRIAC = 1 gatilho (simples); 2 SCRs = 2 gatilhos isolados (mais complexo).</li>
-            <li><strong>Dissipação térmica:</strong> TRIAC = calor todo em 1 chip; 2 SCRs = calor dividido entre 2 peças (melhor).</li>
-            <li><strong>Escolha:</strong> TRIAC = barato/compacto (baixa potência); 2 SCRs = robusto/industrial (alta potência).</li>
+            <li><strong>Faixa de corrente:</strong> TRIAC = até 50 A; 2 SCRs = correntes maiores (&gt; 50 A).</li>
+            <li><strong>Terminais de controle:</strong> TRIAC = 1 gatilho (encapsulamento único); 2 SCRs = 2 gatilhos isolados (controle independente).</li>
+            <li><strong>Dissipação de potência:</strong> TRIAC = calor concentrado em 1 peça; 2 SCRs = facilita a dissipação (dividido entre 2 tiristores).</li>
+            <li><strong>Escolha:</strong> TRIAC = baixa/média potência (compacto/barato); 2 SCRs = alta potência industrial.</li>
           </ol>
         </div>
       </div>
