@@ -82,7 +82,7 @@ import {
   togglePassoIndividualLista3P2,
   filtrarLista3P2,
   obterConfigSimulacaoLista3P2
-} from './lista3_p2.js?v=3.3';
+} from './lista3_p2.js?v=3.4';
 
     // Submodelos por categoria
     const topologiasPorCategoria = {
